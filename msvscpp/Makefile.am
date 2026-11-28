@@ -27,6 +27,7 @@ MSVSCPP_FILES = \
 	esedb_test_page_tree_value/esedb_test_page_tree_value.vcproj \
 	esedb_test_page_value/esedb_test_page_value.vcproj \
 	esedb_test_record/esedb_test_record.vcproj \
+	esedb_test_record_value/esedb_test_record_value.vcproj \
 	esedb_test_root_page_header/esedb_test_root_page_header.vcproj \
 	esedb_test_space_tree/esedb_test_space_tree.vcproj \
 	esedb_test_space_tree_value/esedb_test_space_tree_value.vcproj \
@@ -37,6 +38,7 @@ MSVSCPP_FILES = \
 	esedb_test_tools_output/esedb_test_tools_output.vcproj \
 	esedb_test_tools_signal/esedb_test_tools_signal.vcproj \
 	esedb_test_tools_windows_search_compression/esedb_test_tools_windows_search_compression.vcproj \
+	esedb_test_value_data_handle/esedb_test_value_data_handle.vcproj \
 	esedbexport/esedbexport.vcproj \
 	esedbinfo/esedbinfo.vcproj \
 	libbfio/libbfio.vcproj \
