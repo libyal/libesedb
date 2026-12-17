@@ -654,7 +654,7 @@ int libesedb_data_definition_read_record(
 		{
 			if( libesedb_table_definition_get_column_catalog_definition_by_index(
 			     table_definition,
-			     column_catalog_definition_index,
+			     column_catalog_definition_index - number_of_template_table_column_catalog_definitions,
 			     &column_catalog_definition,
 			     error ) != 1 )
 			{
@@ -1032,23 +1032,49 @@ int libesedb_data_definition_read_record(
 			{
 				if( tagged_data_types_offset == 0 )
 				{
-					tagged_data_types_offset       = variable_size_data_type_value_offset;
-					tagged_data_type_value_offset  = variable_size_data_type_value_offset;
+					tagged_data_types_offset      = variable_size_data_type_value_offset;
+					tagged_data_type_value_offset = variable_size_data_type_value_offset;
+
+					if( tagged_data_types_offset > record_data_size )
+					{
+						libcerror_error_set(
+						 error,
+						 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+						 LIBCERROR_ARGUMENT_ERROR_VALUE_OUT_OF_BOUNDS,
+						 "%s: invalid tagged data types offset value out of bounds.",
+						 function );
+
+						goto on_error;
+					}
 					remaining_definition_data_size = record_data_size - (size_t) tagged_data_types_offset;
 
-					byte_stream_copy_to_uint16_little_endian(
-					 &( record_data[ tagged_data_type_value_offset ] ),
-					 tagged_data_type_identifier );
+					if( remaining_definition_data_size > 0 )
+					{
+						if( remaining_definition_data_size < 4 )
+						{
+							libcerror_error_set(
+							 error,
+							 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+							 LIBCERROR_ARGUMENT_ERROR_VALUE_OUT_OF_BOUNDS,
+							 "%s: invalid tagged data types remaining data size value out of bounds.",
+							 function );
 
-					tagged_data_type_value_offset += 2;
+							goto on_error;
+						}
+						byte_stream_copy_to_uint16_little_endian(
+						 &( record_data[ tagged_data_type_value_offset ] ),
+						 tagged_data_type_identifier );
 
-					byte_stream_copy_to_uint16_little_endian(
-					 &( record_data[ tagged_data_type_value_offset ] ),
-					 tagged_data_type_size );
+						tagged_data_type_value_offset += 2;
 
-					tagged_data_type_value_offset += 2;
+						byte_stream_copy_to_uint16_little_endian(
+						 &( record_data[ tagged_data_type_value_offset ] ),
+						 tagged_data_type_size );
 
-					remaining_definition_data_size -= 4;
+						tagged_data_type_value_offset += 2;
+
+						remaining_definition_data_size -= 4;
+					}
 				}
 				if( ( remaining_definition_data_size > 0 )
 				 && ( column_catalog_definition->identifier == tagged_data_type_identifier ) )
@@ -1106,6 +1132,17 @@ int libesedb_data_definition_read_record(
 							 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 							 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
 							 "%s: unable to set tagged data type flags in tagged data type definition.",
+							 function );
+
+							goto on_error;
+						}
+						if( ( tagged_data_type_size & 0x5fff ) == 0 )
+						{
+							libcerror_error_set(
+							 error,
+							 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+							 LIBCERROR_ARGUMENT_ERROR_VALUE_OUT_OF_BOUNDS,
+							 "%s: invalid tagged data type size value out of bounds.",
 							 function );
 
 							goto on_error;
@@ -1192,7 +1229,8 @@ int libesedb_data_definition_read_record(
 					}
 					if( remaining_definition_data_size > 0 )
 					{
-						if( tagged_data_type_value_offset >= record_data_size )
+						if( ( remaining_definition_data_size < 4 )
+						 || ( tagged_data_type_value_offset > ( record_data_size - 4 ) ) )
 						{
 							libcerror_error_set(
 							 error,
@@ -1243,7 +1281,7 @@ int libesedb_data_definition_read_record(
 
 					if( remaining_definition_data_size > 0 )
 					{
-						if( record_data_size < 4 )
+						if( remaining_definition_data_size < 4 )
 						{
 							libcerror_error_set(
 							 error,
@@ -1266,7 +1304,8 @@ int libesedb_data_definition_read_record(
 
 						tagged_data_type_offset_data += 2;
 
-						if( tagged_data_type_offset == 0 )
+						if( ( ( tagged_data_type_offset & tagged_data_type_offset_bitmask ) < 4 )
+						 || ( (size_t) ( tagged_data_type_offset & tagged_data_type_offset_bitmask ) > remaining_definition_data_size ) )
 						{
 							libcerror_error_set(
 							 error,
@@ -1277,7 +1316,7 @@ int libesedb_data_definition_read_record(
 
 							goto on_error;
 						}
-						tagged_data_type_offset_data_size = ( tagged_data_type_offset & 0x3fff ) - 4;
+						tagged_data_type_offset_data_size = ( tagged_data_type_offset & tagged_data_type_offset_bitmask ) - 4;
 
 						remaining_definition_data_size -= 4;
 
@@ -1324,7 +1363,8 @@ int libesedb_data_definition_read_record(
 
 					if( tagged_data_type_offset_data_size > 0 )
 					{
-						if( tagged_data_type_offset_data_size < 4 )
+						if( ( tagged_data_type_offset_data_size < 4 )
+						 || ( remaining_definition_data_size < 4 ) )
 						{
 							libcerror_error_set(
 							 error,
@@ -2014,6 +2054,18 @@ int libesedb_data_definition_read_long_value_segment(
 		}
 		uncompressed_segment_size = (uint32_t) long_value_segment_data_size;
 	}
+	if( ( uncompressed_segment_size == 0 )
+	 || ( uncompressed_segment_size > ( UINT32_MAX - long_value_segment_offset ) ) )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid uncompressed segment size value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
 	if( libfdata_list_append_element_with_mapped_size(
 	     data_segments_list,
 	     &element_index,
@@ -2031,17 +2083,6 @@ int libesedb_data_definition_read_long_value_segment(
 		 "%s: unable to append long value segment at offset: 0x%08" PRIx64 " to data segments list.",
 		 function,
 		 long_value_segment_offset );
-
-		return( -1 );
-	}
-	if( long_value_segment_data_size > ( UINT32_MAX - long_value_segment_offset ) )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
-		 "%s: invalid long value segment data size value out of bounds.",
-		 function );
 
 		return( -1 );
 	}

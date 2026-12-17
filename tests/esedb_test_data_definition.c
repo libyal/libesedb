@@ -916,6 +916,62 @@ int esedb_test_data_definition_read_record_linear(
 	 next_segment_offset,
 	 (uint32_t) 24 );
 
+	/* Test error cases: zero-size segment and offset overflow
+	 */
+	data_definition->page_value_index = 1;
+	data_definition->data_offset      = 40 + 24;
+	data_definition->data_size        = 0;
+
+	result = libesedb_data_definition_read_long_value_segment(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          24,
+	          data_segments_list,
+	          &next_segment_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	data_definition->page_value_index = 2;
+	data_definition->data_offset      = 40 + 24;
+	data_definition->data_size        = 8;
+
+	result = libesedb_data_definition_read_long_value_segment(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          UINT32_MAX,
+	          data_segments_list,
+	          &next_segment_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Clean up
 	 */
 	result = libfdata_list_free(

@@ -87,6 +87,17 @@ int libesedb_value_data_handle_read_value_entries(
 	}
 	if( ( data_flags & LIBESEDB_VALUE_FLAG_MULTI_VALUE ) != 0 )
 	{
+		if( data_size < 2 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+			 LIBCERROR_ARGUMENT_ERROR_VALUE_TOO_SMALL,
+			 "%s: invalid data size value too small.",
+			 function );
+
+			return( -1 );
+		}
 #if defined( HAVE_DEBUG_OUTPUT )
 		if( libcnotify_verbose != 0 )
 		{
@@ -122,19 +133,21 @@ int libesedb_value_data_handle_read_value_entries(
 #endif
 		value_entry_offset = value_16bit & 0x7fff;
 
-		number_of_value_entry_offsets = value_entry_offset / 2;
-
-		if( number_of_value_entry_offsets == 0 )
+		if( ( value_entry_offset < 2 )
+		 || ( (size_t) value_entry_offset > data_size ) )
 		{
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
-			 "%s: missing value entries.",
-			 function );
+			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+			 "%s: invalid value offset: %" PRIu16 " value out of bounds.",
+			 function,
+			 value_entry_offset_index );
 
 			return( -1 );
 		}
+		number_of_value_entry_offsets = value_entry_offset / 2;
+
 		for( value_entry_offset_index = 1;
 		     value_entry_offset_index < number_of_value_entry_offsets;
 		     value_entry_offset_index++ )
@@ -158,13 +171,14 @@ int libesedb_value_data_handle_read_value_entries(
 #endif
 			value_16bit &= 0x7fff;
 
-			if( value_16bit < value_entry_offset )
+			if( ( value_16bit < value_entry_offset )
+			 || ( (size_t) value_16bit > data_size ) )
 			{
 				libcerror_error_set(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
-				 "%s: invalid value offset: %" PRIu16 " value is smaller than previous.",
+				 "%s: invalid value offset: %" PRIu16 " value out of bounds.",
 				 function,
 				 value_entry_offset_index );
 

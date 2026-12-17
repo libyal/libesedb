@@ -31,6 +31,14 @@ extern "C" {
 
 #if !defined( LIBESEDB_HAVE_BFIO )
 
+/* Checks if a file has an ESE database file signature using a Basic File IO (bfio) handle
+ * Returns 1 if true, 0 if not or -1 on error
+ */
+LIBESEDB_EXTERN \
+int libesedb_check_file_signature_file_io_handle(
+     libbfio_handle_t *file_io_handle,
+     libesedb_error_t **error );
+
 /* Opens a file using a Basic File IO (bfio) handle
  * Returns 1 if successful or -1 on error
  */
@@ -47,8 +55,21 @@ int LLVMFuzzerTestOneInput(
      const uint8_t *data,
      size_t size )
 {
-	libbfio_handle_t *file_io_handle = NULL;
-	libesedb_file_t *file            = NULL;
+	uint16_t utf16_table_name[ 11 ] = {
+		'M', 'S', 'y', 's', 'O', 'b', 'j', 'e', 'c', 't', 's'
+	};
+
+	libbfio_handle_t *file_io_handle  = NULL;
+	libesedb_file_t *file             = NULL;
+	libesedb_table_t *table           = NULL;
+	uint32_t creation_format_revision = 0;
+	uint32_t creation_format_version  = 0;
+	uint32_t database_state           = 0;
+	uint32_t file_type                = 0;
+	uint32_t format_revision          = 0;
+	uint32_t format_version           = 0;
+	uint32_t page_size                = 0;
+	int number_of_tables              = 0;
 
 	if( libbfio_memory_range_initialize(
 	     &file_io_handle,
@@ -64,6 +85,10 @@ int LLVMFuzzerTestOneInput(
 	{
 		goto on_error_libbfio;
 	}
+	libesedb_check_file_signature_file_io_handle(
+	 file_io_handle,
+	 NULL );
+
 	if( libesedb_file_initialize(
 	     &file,
 	     NULL ) != 1 )
@@ -78,6 +103,64 @@ int LLVMFuzzerTestOneInput(
 	{
 		goto on_error_libesedb;
 	}
+	libesedb_file_get_type(
+	 file,
+	 &file_type,
+	 NULL );
+
+	libesedb_file_get_format_version(
+	 file,
+	 &format_version,
+	 &format_revision,
+	 NULL );
+
+	libesedb_file_get_creation_format_version(
+	 file,
+	 &creation_format_version,
+	 &creation_format_revision,
+	 NULL );
+
+	libesedb_file_get_database_state(
+	 file,
+	 &database_state,
+	 NULL );
+
+	libesedb_file_get_page_size(
+	 file,
+	 &page_size,
+	 NULL );
+
+	libesedb_file_get_number_of_tables(
+	 file,
+	 &number_of_tables,
+	 NULL );
+
+	if( libesedb_file_get_table_by_utf8_name(
+	     file,
+	     (const uint8_t *) "MSysObjects",
+	     11,
+	     &table,
+	     NULL ) == 1 )
+	{
+		libesedb_table_free(
+		 &table,
+		 NULL );
+	}
+	if( libesedb_file_get_table_by_utf16_name(
+	     file,
+	     utf16_table_name,
+	     11,
+	     &table,
+	     NULL ) == 1 )
+	{
+		libesedb_table_free(
+		 &table,
+		 NULL );
+	}
+	libesedb_file_signal_abort(
+	 file,
+	 NULL );
+
 	libesedb_file_close(
 	 file,
 	 NULL );
@@ -96,4 +179,3 @@ on_error_libbfio:
 }
 
 } /* extern "C" */
-

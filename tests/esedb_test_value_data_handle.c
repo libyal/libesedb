@@ -394,6 +394,66 @@ int esedb_test_value_data_handle_read_value_entries(
 	 */
 	result = libesedb_value_data_handle_read_value_entries(
 	          data_handle,
+	          esedb_test_value_data_handle_multi_value_data,
+	          1,
+	          0,
+	          (uint32_t) LIBESEDB_VALUE_FLAG_MULTI_VALUE,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_value_data_handle_read_value_entries(
+	          data_handle,
+	          esedb_test_value_data_handle_multi_value_data,
+	          2,
+	          0,
+	          (uint32_t) LIBESEDB_VALUE_FLAG_MULTI_VALUE,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_value_data_handle_read_value_entries(
+	          data_handle,
+	          esedb_test_value_data_handle_multi_value_data,
+	          5,
+	          0,
+	          (uint32_t) LIBESEDB_VALUE_FLAG_MULTI_VALUE,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_value_data_handle_read_value_entries(
+	          data_handle,
 	          esedb_test_value_data_handle_missing_value_entries_data,
 	          2,
 	          0,

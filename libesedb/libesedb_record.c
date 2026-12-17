@@ -3286,6 +3286,17 @@ int libesedb_record_get_long_value_data_segments_list(
 
 				goto on_error;
 			}
+			if( next_long_value_segment_offset <= long_value_segment_offset )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid next long value segment offset value out of bounds.",
+				 function );
+
+				goto on_error;
+			}
 			long_value_segment_offset = next_long_value_segment_offset;
 
 			if( libesedb_data_definition_free(
@@ -3745,7 +3756,8 @@ int libesedb_record_get_multi_value(
 
 			return( -1 );
 		}
-		if( value_data_size > (size_t) UINT16_MAX )
+		if( ( value_data_size < 2 )
+		 || ( value_data_size > (size_t) UINT16_MAX ) )
 		{
 			libcerror_error_set(
 			 error,
@@ -3791,19 +3803,21 @@ int libesedb_record_get_multi_value(
 #endif
 		value_entry_offset = value_16bit & 0x7fff;
 
-		number_of_value_entries = value_entry_offset / 2;
-
-		if( number_of_value_entries == 0 )
+		if( ( value_entry_offset < 2 )
+		 || ( (size_t) value_entry_offset > value_data_size ) )
 		{
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
-			 "%s: missing value entries.",
-			 function );
+			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+			 "%s: invalid value offset: %" PRIu16 " value out of bounds.",
+			 function,
+			 value_entry_offset_index );
 
 			return( -1 );
 		}
+		number_of_value_entries = value_entry_offset / 2;
+
 		for( value_entry_offset_index = 1;
 		     value_entry_offset_index < number_of_value_entries;
 		     value_entry_offset_index++ )
@@ -3827,13 +3841,14 @@ int libesedb_record_get_multi_value(
 #endif
 			value_16bit &= 0x7fff;
 
-			if( value_16bit < value_entry_offset )
+			if( ( value_16bit < value_entry_offset )
+			 || ( (size_t) value_16bit > value_data_size ) )
 			{
 				libcerror_error_set(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
-				 "%s: invalid value offset: %" PRIu16 " value is smaller than previous.",
+				 "%s: invalid value offset: %" PRIu16 " value out of bounds.",
 				 function,
 				 value_entry_offset_index );
 
