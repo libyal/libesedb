@@ -94,7 +94,12 @@ int log_handle_initialize(
 		 "%s: unable to clear log handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *log_handle );
+
+		*log_handle = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

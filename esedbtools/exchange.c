@@ -51,7 +51,7 @@ enum EXPORT_EXCHANGE_KNOWN_COLUMN_TYPES
 	EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_MAPI_ENTRYID,
 	EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_MAPI_MULTI_VALUE,
 	EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_SID,
-	EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_STRING,
+	EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_STRING
 };
 
 /* Exports a binary data table record value
@@ -119,7 +119,7 @@ int exchange_export_record_binary_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -179,18 +179,18 @@ int exchange_export_record_binary_data(
 		{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libesedb_record_get_utf16_column_name(
-				  record,
-				  record_value_entry,
-				  (uint16_t *) column_name,
-				  256,
-				  error );
+			          record,
+			          record_value_entry,
+			          (uint16_t *) column_name,
+			          256,
+			          error );
 #else
 			result = libesedb_record_get_utf8_column_name(
-				  record,
-				  record_value_entry,
-				  (uint8_t *) column_name,
-				  256,
-				  error );
+			          record,
+			          record_value_entry,
+			          (uint8_t *) column_name,
+			          256,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -214,7 +214,8 @@ int exchange_export_record_binary_data(
 			 value_data_size,
 			 0 );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		export_binary_data(
 		 value_data,
 		 value_data_size,
@@ -269,7 +270,7 @@ int exchange_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 "",
+		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -308,7 +309,7 @@ int exchange_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -390,7 +391,7 @@ int exchange_export_record_value_32bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -470,7 +471,7 @@ int exchange_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 "",
+		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -510,7 +511,7 @@ int exchange_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -592,7 +593,7 @@ int exchange_export_record_value_64bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -610,7 +611,8 @@ int exchange_export_record_value_64bit(
 				 value_data,
 				 value_64bit );
 			}
-/* TODO for now print as hexadecimal */
+			/* TODO for now print as hexadecimal
+			 */
 			fprintf(
 			 record_file_stream,
 			 "0x%" PRIx64 "",
@@ -703,7 +705,7 @@ int exchange_export_record_value_filetime(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -785,7 +787,7 @@ int exchange_export_record_value_filetime(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -956,7 +958,7 @@ int exchange_export_record_value_guid(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1065,18 +1067,18 @@ int exchange_export_record_value_guid(
 				}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libfguid_identifier_copy_to_utf16_string(
-					  guid,
-					  (uint16_t *) guid_string,
-					  48,
-					  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-					  error );
+				          guid,
+				          (uint16_t *) guid_string,
+				          48,
+				          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+				          error );
 #else
 				result = libfguid_identifier_copy_to_utf8_string(
-					  guid,
-					  (uint8_t *) guid_string,
-					  48,
-					  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-					  error );
+				          guid,
+				          (uint8_t *) guid_string,
+				          48,
+				          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -1209,7 +1211,7 @@ int exchange_export_record_value_mapi_entryid(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1290,18 +1292,18 @@ int exchange_export_record_value_mapi_entryid(
 			{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libesedb_record_get_utf16_column_name(
-					  record,
-					  record_value_entry,
-					  (uint16_t *) column_name,
-					  256,
-					  error );
+				          record,
+				          record_value_entry,
+				          (uint16_t *) column_name,
+				          256,
+				          error );
 #else
 				result = libesedb_record_get_utf8_column_name(
-					  record,
-					  record_value_entry,
-					  (uint8_t *) column_name,
-					  256,
-					  error );
+				          record,
+				          record_value_entry,
+				          (uint8_t *) column_name,
+				          256,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -1330,14 +1332,15 @@ int exchange_export_record_value_mapi_entryid(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 					 LIBCERROR_RUNTIME_ERROR_PRINT_FAILED,
-					 "%s: unable to print entry identifier value: %d\n",
+					 "%s: unable to print entry identifier value: %d.",
 					 function,
 					 record_value_entry );
 
 					goto on_error;
 				}
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) && defined( HAVE_LOCAL_LIBFMAPI ) */
+
 #if defined( HAVE_DEBUG_OUTPUT )
 			fprintf(
 			 record_file_stream,
@@ -1442,7 +1445,7 @@ int exchange_export_record_value_mapi_multi_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1514,7 +1517,8 @@ int exchange_export_record_value_mapi_multi_value(
 
 		goto on_error;
 	}
-/* TODO handle 0x10 flag */
+	/* TODO handle 0x10 flag
+	 */
 	if( ( ( value_data_flags & LIBESEDB_VALUE_FLAG_MULTI_VALUE ) != 0 )
 	 && ( ( value_data_flags & 0x10 ) == 0 ) )
 	{
@@ -1523,18 +1527,18 @@ int exchange_export_record_value_mapi_multi_value(
 		{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libesedb_record_get_utf16_column_name(
-				  record,
-				  record_value_entry,
-				  (uint16_t *) column_name,
-				  256,
-				  error );
+			          record,
+			          record_value_entry,
+			          (uint16_t *) column_name,
+			          256,
+			          error );
 #else
 			result = libesedb_record_get_utf8_column_name(
-				  record,
-				  record_value_entry,
-				  (uint8_t *) column_name,
-				  256,
-				  error );
+			          record,
+			          record_value_entry,
+			          (uint8_t *) column_name,
+			          256,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -1553,7 +1557,8 @@ int exchange_export_record_value_mapi_multi_value(
 			 function,
 			 column_name );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) && defined( HAVE_LOCAL_LIBFMAPI ) */
+
 		if( libesedb_record_get_multi_value(
 		     record,
 		     record_value_entry,
@@ -1585,7 +1590,7 @@ int exchange_export_record_value_mapi_multi_value(
 			goto on_error;
 		}
 		for( multi_value_entry = 0;
-	 	     multi_value_entry < number_of_multi_values;
+		     multi_value_entry < number_of_multi_values;
 		     multi_value_entry++ )
 		{
 			if( libesedb_multi_value_get_value_data_size(
@@ -1639,7 +1644,8 @@ int exchange_export_record_value_mapi_multi_value(
 
 					goto on_error;
 				}
-/* TODO print entry index */
+				/* TODO print entry index
+				 */
 				libcnotify_print_data(
 				 multi_value_data,
 				 multi_value_data_size,
@@ -1762,7 +1768,7 @@ int exchange_export_record_value_sid(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1868,10 +1874,10 @@ int exchange_export_record_value_sid(
 				goto on_error;
 			}
 			result = libfwnt_security_identifier_get_string_size(
-				  sid,
-				  &sid_string_size,
-				  0,
-				  error );
+			          sid,
+			          &sid_string_size,
+			          0,
+			          error );
 
 			if( result != 1 )
 			{
@@ -2029,7 +2035,7 @@ int exchange_export_record_value_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2085,7 +2091,8 @@ int exchange_export_record_value_string(
 			goto on_error;
 		}
 	}
-/* TODO UTF-16 string also possible ? */
+	/* TODO UTF-16 string also possible ?
+	 */
 	export_narrow_text(
 	 (char *) value_data,
 	 value_data_size,
@@ -2380,77 +2387,78 @@ int exchange_export_record_folders(
 						known_column_type = EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_GUID;
 					}
 				}
-				/* TODO add support for multi value entry identifiers MN36d8 and MN36e4 */
+				/* TODO add support for multi value entry identifiers MN36d8 and MN36e4
+				 */
 			}
 		}
 		if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_32BIT )
 		{
 			result = exchange_export_record_value_32bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_64BIT )
 		{
 			result = exchange_export_record_value_64bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = exchange_export_record_value_filetime(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_GUID )
 		{
 			result = exchange_export_record_value_guid(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_MAPI_ENTRYID )
 		{
 			result = exchange_export_record_value_mapi_entryid(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_SID )
 		{
 			result = exchange_export_record_value_sid(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_STRING )
 		{
 			result = exchange_export_record_value_string(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -2711,71 +2719,71 @@ int exchange_export_record_global(
 		if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_BINARY_DATA )
 		{
 			result = exchange_export_record_binary_data(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_32BIT )
 		{
 			result = exchange_export_record_value_32bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_64BIT )
 		{
 			result = exchange_export_record_value_64bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = exchange_export_record_value_filetime(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_GUID )
 		{
 			result = exchange_export_record_value_guid(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_MAPI_MULTI_VALUE )
 		{
 			result = exchange_export_record_value_mapi_multi_value(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_STRING )
 		{
 			result = exchange_export_record_value_string(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -3019,63 +3027,63 @@ int exchange_export_record_mailbox(
 		if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_32BIT )
 		{
 			result = exchange_export_record_value_32bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_64BIT )
 		{
 			result = exchange_export_record_value_64bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = exchange_export_record_value_filetime(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_GUID )
 		{
 			result = exchange_export_record_value_guid(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_SID )
 		{
 			result = exchange_export_record_value_sid(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_STRING )
 		{
 			result = exchange_export_record_value_string(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -3311,63 +3319,63 @@ int exchange_export_record_msg(
 		if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_32BIT )
 		{
 			result = exchange_export_record_value_32bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_64BIT )
 		{
 			result = exchange_export_record_value_64bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = exchange_export_record_value_filetime(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_GUID )
 		{
 			result = exchange_export_record_value_guid(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_SID )
 		{
 			result = exchange_export_record_value_sid(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_STRING )
 		{
 			result = exchange_export_record_value_string(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -3594,38 +3602,38 @@ int exchange_export_record_per_user_read(
 		if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_INTEGER_64BIT )
 		{
 			result = exchange_export_record_value_64bit(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = exchange_export_record_value_filetime(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_GUID )
 		{
 			result = exchange_export_record_value_guid(
-				  record,
-				  value_entry,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_entry,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == EXPORT_EXCHANGE_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_entry,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_entry,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{

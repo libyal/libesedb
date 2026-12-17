@@ -88,7 +88,12 @@ int libesedb_page_tree_key_initialize(
 		 "%s: unable to clear page tree key.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *page_tree_key );
+
+		*page_tree_key = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -551,7 +556,8 @@ int libesedb_page_tree_key_compare(
 			if( ( first_page_tree_key->type == LIBESEDB_KEY_TYPE_INDEX_VALUE )
 			 && ( second_page_tree_key->type == LIBESEDB_KEY_TYPE_LEAF ) )
 			{
-/* TODO does not hold for branch page_tree_keys in Win XP search database */
+				/* TODO does not hold for branch page_tree_keys in Win XP search database
+				 */
 				if( ( first_page_tree_key_data_index == 1 )
 				 && ( ( first_page_tree_key_data & 0x80 ) != 0 )
 				 && ( ( first_page_tree_key_data & 0x7f ) == second_page_tree_key->data[ second_page_tree_key_data_index ] ) )
@@ -617,7 +623,8 @@ int libesedb_page_tree_key_compare(
 		}
 		else
 		{
-/* TODO make sure this works */
+			/* TODO make sure this works
+			 */
 			result = LIBFDATA_COMPARE_EQUAL;
 		}
 	}

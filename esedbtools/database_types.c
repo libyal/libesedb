@@ -85,7 +85,7 @@ int database_type_determine(
 	database_type_descriptor_t *database_type_descriptor = NULL;
 	const system_character_t *known_table_name           = NULL;
 	system_character_t *table_name                       = NULL;
-	static char *function                                = "export_handle_determine_database_type";
+	static char *function                                = "database_type_determine";
 	size_t known_table_name_length                       = 0;
 	size_t table_name_length                             = 0;
 	int database_type_index                              = 0;

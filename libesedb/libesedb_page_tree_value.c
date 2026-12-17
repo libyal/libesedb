@@ -87,7 +87,12 @@ int libesedb_page_tree_value_initialize(
 		 "%s: unable to clear page tree value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *page_tree_value );
+
+		*page_tree_value = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -297,7 +302,8 @@ int libesedb_page_tree_value_read_data(
 		libcnotify_printf(
 		 "%s: page tree value data:\n",
 		 function );
-/* TODO consider changing to libcnotify_print_data_truncated with trailing ... or equivalent */
+		/* TODO consider changing to libcnotify_print_data_truncated with trailing ... or equivalent
+		 */
 		libcnotify_print_data(
 		 page_tree_value->data,
 		 debug_size,

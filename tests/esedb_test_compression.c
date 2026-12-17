@@ -923,7 +923,8 @@ int esedb_test_compression_get_utf8_string_size(
 	 "error",
 	 error );
 
-/* TODO add test with LZXPRESS compressed string */
+	/* TODO add test with LZXPRESS compressed string
+	 */
 
 	/* Test error cases
 	 */
@@ -1049,7 +1050,8 @@ int esedb_test_compression_copy_to_utf8_string(
 	 result,
 	 0 );
 
-/* TODO add test with LZXPRESS compressed string */
+	/* TODO add test with LZXPRESS compressed string
+	 */
 
 	/* Test error cases
 	 */
@@ -1172,7 +1174,8 @@ int esedb_test_compression_get_utf16_string_size(
 	 "error",
 	 error );
 
-/* TODO add test with LZXPRESS compressed string */
+	/* TODO add test with LZXPRESS compressed string
+	 */
 
 	/* Test error cases
 	 */
@@ -1298,7 +1301,8 @@ int esedb_test_compression_copy_to_utf16_string(
 	 result,
 	 0 );
 
-/* TODO add test with LZXPRESS compressed string */
+	/* TODO add test with LZXPRESS compressed string
+	 */
 
 	/* Test error cases
 	 */
@@ -1457,6 +1461,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
+#endif
 }
 

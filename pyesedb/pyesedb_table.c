@@ -41,7 +41,8 @@
 
 PyMethodDef pyesedb_table_object_methods[] = {
 
-	/* Functions to access the table values */
+	/* Functions to access the table values
+	 */
 
 	{ "get_identifier",
 	  (PyCFunction) pyesedb_table_get_identifier,
@@ -64,7 +65,8 @@ PyMethodDef pyesedb_table_object_methods[] = {
 	  "\n"
 	  "Retrieves the template name." },
 
-	/* Functions to access the columns */
+	/* Functions to access the columns
+	 */
 
 	{ "get_number_of_columns",
 	  (PyCFunction) pyesedb_table_get_number_of_columns,
@@ -80,7 +82,8 @@ PyMethodDef pyesedb_table_object_methods[] = {
 	  "\n"
 	  "Retrieves a specific column" },
 
-	/* Functions to access the records */
+	/* Functions to access the records
+	 */
 
 	{ "get_number_of_records",
 	  (PyCFunction) pyesedb_table_get_number_of_records,
@@ -518,10 +521,10 @@ PyObject *pyesedb_table_get_name(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libesedb_table_get_utf8_name(
-		  pyesedb_table->table,
-		  name,
-		  name_size,
-		  &error );
+	          pyesedb_table->table,
+	          name,
+	          name_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -543,9 +546,9 @@ PyObject *pyesedb_table_get_name(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) name,
-			 (Py_ssize_t) name_size - 1,
-			 NULL );
+	                 (char *) name,
+	                 (Py_ssize_t) name_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 name );
@@ -631,10 +634,10 @@ PyObject *pyesedb_table_get_template_name(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libesedb_table_get_utf8_template_name(
-		  pyesedb_table->table,
-		  template_name,
-		  template_name_size,
-		  &error );
+	          pyesedb_table->table,
+	          template_name,
+	          template_name_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -656,9 +659,9 @@ PyObject *pyesedb_table_get_template_name(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) template_name,
-			 (Py_ssize_t) template_name_size - 1,
-			 NULL );
+	                 (char *) template_name,
+	                 (Py_ssize_t) template_name_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 template_name );
@@ -976,7 +979,7 @@ PyObject *pyesedb_table_get_record_by_index(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libesedb_table_get_record(
-	           ( (pyesedb_table_t *) pyesedb_table )->table,
+	          ( (pyesedb_table_t *) pyesedb_table )->table,
 	          record_index,
 	          &record,
 	          &error );

@@ -60,7 +60,8 @@ PyMethodDef pyesedb_file_object_methods[] = {
 	  "\n"
 	  "Signals the file to abort the current activity." },
 
-	/* Functions to access the file */
+	/* Functions to access the file
+	 */
 
 	{ "open",
 	  (PyCFunction) pyesedb_file_open,
@@ -83,7 +84,8 @@ PyMethodDef pyesedb_file_object_methods[] = {
 	  "\n"
 	  "Closes a file." },
 
-	/* Functions to access the file values */
+	/* Functions to access the file values
+	 */
 
 	{ "get_type",
 	  (PyCFunction) pyesedb_file_get_type,
@@ -113,7 +115,8 @@ PyMethodDef pyesedb_file_object_methods[] = {
 	  "\n"
 	  "Retrieves the page size." },
 
-	/* Functions to access the tables */
+	/* Functions to access the tables
+	 */
 
 	{ "get_number_of_tables",
 	  (PyCFunction) pyesedb_file_get_number_of_tables,
@@ -508,7 +511,7 @@ PyObject *pyesedb_file_open(
 	if( result == -1 )
 	{
 		pyesedb_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type unicode.",
 		 function );
 
@@ -531,7 +534,7 @@ PyObject *pyesedb_file_open(
 
 		result = libesedb_file_open_wide(
 		          pyesedb_file->file,
-	                  filename_wide,
+		          filename_wide,
 		          LIBESEDB_OPEN_READ,
 		          &error );
 
@@ -556,16 +559,16 @@ PyObject *pyesedb_file_open(
 		}
 #if PY_MAJOR_VERSION >= 3
 		filename_narrow = PyBytes_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 #else
 		filename_narrow = PyString_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 #endif
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libesedb_file_open(
 		          pyesedb_file->file,
-	                  filename_narrow,
+		          filename_narrow,
 		          LIBESEDB_OPEN_READ,
 		          &error );
 
@@ -573,7 +576,8 @@ PyObject *pyesedb_file_open(
 
 		Py_DecRef(
 		 utf8_string_object );
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 		if( result != 1 )
 		{
 			pyesedb_error_raise(
@@ -596,17 +600,17 @@ PyObject *pyesedb_file_open(
 
 #if PY_MAJOR_VERSION >= 3
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyBytes_Type );
+	          string_object,
+	          (PyObject *) &PyBytes_Type );
 #else
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyString_Type );
+	          string_object,
+	          (PyObject *) &PyString_Type );
 #endif
 	if( result == -1 )
 	{
 		pyesedb_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type string.",
 		 function );
 
@@ -618,16 +622,16 @@ PyObject *pyesedb_file_open(
 
 #if PY_MAJOR_VERSION >= 3
 		filename_narrow = PyBytes_AsString(
-				   string_object );
+		                   string_object );
 #else
 		filename_narrow = PyString_AsString(
-				   string_object );
+		                   string_object );
 #endif
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libesedb_file_open(
 		          pyesedb_file->file,
-	                  filename_narrow,
+		          filename_narrow,
 		          LIBESEDB_OPEN_READ,
 		          &error );
 

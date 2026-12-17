@@ -611,7 +611,7 @@ int libesedb_compression_get_utf8_string_size(
 		goto on_error;
 	}
 	uncompressed_data = (uint8_t *) memory_allocate(
-					 sizeof( uint8_t ) * uncompressed_data_size );
+	                                 sizeof( uint8_t ) * uncompressed_data_size );
 
 	if( uncompressed_data == NULL )
 	{
@@ -660,11 +660,11 @@ int libesedb_compression_get_utf8_string_size(
 	  ||  ( ( compressed_data[ 0 ] & 0x10 ) == 0 ) ) )
 	{
 		result = libuna_utf8_string_size_from_utf16_stream(
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  LIBUNA_ENDIAN_LITTLE,
-			  utf8_string_size,
-			  error );
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          LIBUNA_ENDIAN_LITTLE,
+		          utf8_string_size,
+		          error );
 
 		if( result != 1 )
 		{
@@ -690,10 +690,10 @@ int libesedb_compression_get_utf8_string_size(
 	if( result != 1 )
 	{
 		result = libuna_utf8_string_size_from_utf8_stream(
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  utf8_string_size,
-			  error );
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          utf8_string_size,
+		          error );
 
 		if( result != 1 )
 		{
@@ -811,7 +811,7 @@ int libesedb_compression_copy_to_utf8_string(
 		goto on_error;
 	}
 	uncompressed_data = (uint8_t *) memory_allocate(
-					 sizeof( uint8_t ) * uncompressed_data_size );
+	                                 sizeof( uint8_t ) * uncompressed_data_size );
 
 	if( uncompressed_data == NULL )
 	{
@@ -860,12 +860,12 @@ int libesedb_compression_copy_to_utf8_string(
 	  ||  ( ( compressed_data[ 0 ] & 0x10 ) == 0 ) ) )
 	{
 		result = libuna_utf8_string_copy_from_utf16_stream(
-			  utf8_string,
-			  utf8_string_size,
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  LIBUNA_ENDIAN_LITTLE,
-			  error );
+		          utf8_string,
+		          utf8_string_size,
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          LIBUNA_ENDIAN_LITTLE,
+		          error );
 
 		if( result != 1 )
 		{
@@ -891,11 +891,11 @@ int libesedb_compression_copy_to_utf8_string(
 	if( result != 1 )
 	{
 		result = libuna_utf8_string_copy_from_utf8_stream(
-			  utf8_string,
-			  utf8_string_size,
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  error );
+		          utf8_string,
+		          utf8_string_size,
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          error );
 
 		if( result != 1 )
 		{
@@ -1012,7 +1012,7 @@ int libesedb_compression_get_utf16_string_size(
 		goto on_error;
 	}
 	uncompressed_data = (uint8_t *) memory_allocate(
-					 sizeof( uint8_t ) * uncompressed_data_size );
+	                                 sizeof( uint8_t ) * uncompressed_data_size );
 
 	if( uncompressed_data == NULL )
 	{
@@ -1061,11 +1061,11 @@ int libesedb_compression_get_utf16_string_size(
 	  ||  ( ( compressed_data[ 0 ] & 0x10 ) == 0 ) ) )
 	{
 		result = libuna_utf16_string_size_from_utf16_stream(
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  LIBUNA_ENDIAN_LITTLE,
-			  utf16_string_size,
-			  error );
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          LIBUNA_ENDIAN_LITTLE,
+		          utf16_string_size,
+		          error );
 
 		if( result != 1 )
 		{
@@ -1091,10 +1091,10 @@ int libesedb_compression_get_utf16_string_size(
 	if( result != 1 )
 	{
 		result = libuna_utf16_string_size_from_utf8_stream(
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  utf16_string_size,
-			  error );
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          utf16_string_size,
+		          error );
 
 		if( result != 1 )
 		{
@@ -1212,7 +1212,7 @@ int libesedb_compression_copy_to_utf16_string(
 		goto on_error;
 	}
 	uncompressed_data = (uint8_t *) memory_allocate(
-					 sizeof( uint8_t ) * uncompressed_data_size );
+	                                 sizeof( uint8_t ) * uncompressed_data_size );
 
 	if( uncompressed_data == NULL )
 	{
@@ -1261,12 +1261,12 @@ int libesedb_compression_copy_to_utf16_string(
 	  ||  ( ( compressed_data[ 0 ] & 0x10 ) == 0 ) ) )
 	{
 		result = libuna_utf16_string_copy_from_utf16_stream(
-			  utf16_string,
-			  utf16_string_size,
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  LIBUNA_ENDIAN_LITTLE,
-			  error );
+		          utf16_string,
+		          utf16_string_size,
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          LIBUNA_ENDIAN_LITTLE,
+		          error );
 
 		if( result != 1 )
 		{
@@ -1292,11 +1292,11 @@ int libesedb_compression_copy_to_utf16_string(
 	if( result != 1 )
 	{
 		result = libuna_utf16_string_copy_from_utf8_stream(
-			  utf16_string,
-			  utf16_string_size,
-			  uncompressed_data,
-			  uncompressed_data_size,
-			  error );
+		          utf16_string,
+		          utf16_string_size,
+		          uncompressed_data,
+		          uncompressed_data_size,
+		          error );
 
 		if( result != 1 )
 		{

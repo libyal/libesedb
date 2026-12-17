@@ -114,7 +114,10 @@ int libesedb_multi_value_initialize(
 		 "%s: unable to clear internal multi value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_multi_value );
+
+		return( -1 );
 	}
 	internal_multi_value->column_catalog_definition = column_catalog_definition;
 	internal_multi_value->record_value              = record_value;
@@ -214,7 +217,7 @@ int libesedb_multi_value_get_number_of_values(
      libcerror_error_t **error )
 {
 	libesedb_internal_multi_value_t *internal_multi_value = NULL;
-	static char *function                                 = "libesedb_multi_value_get_number_of_entries";
+	static char *function                                 = "libesedb_multi_value_get_number_of_values";
 
 	if( multi_value == NULL )
 	{
@@ -244,7 +247,8 @@ int libesedb_multi_value_get_number_of_values(
 	return( 1 );
 }
 
-/* TODO deprecate */
+/* TODO deprecate
+ */
 
 /* Retrieves a specific value of the multi value
  * Returns 1 if successful or -1 on error
@@ -1000,18 +1004,18 @@ int libesedb_multi_value_get_value_utf8_string_size(
 			return( -1 );
 		}
 		result = libesedb_compression_get_utf8_string_size(
-			  entry_data,
-			  entry_data_size,
-			  utf8_string_size,
-			  error );
+		          entry_data,
+		          entry_data_size,
+		          utf8_string_size,
+		          error );
 	}
 	else
 	{
 		result = libfvalue_value_get_utf8_string_size(
-			  internal_multi_value->record_value,
-			  multi_value_index,
-			  utf8_string_size,
-			  error );
+		          internal_multi_value->record_value,
+		          multi_value_index,
+		          utf8_string_size,
+		          error );
 	}
 	if( result != 1 )
 	{
@@ -1124,20 +1128,20 @@ int libesedb_multi_value_get_value_utf8_string(
 			return( -1 );
 		}
 		result = libesedb_compression_copy_to_utf8_string(
-			  entry_data,
-			  entry_data_size,
-			  utf8_string,
-			  utf8_string_size,
-			  error );
+		          entry_data,
+		          entry_data_size,
+		          utf8_string,
+		          utf8_string_size,
+		          error );
 	}
 	else
 	{
 		result = libfvalue_value_copy_to_utf8_string(
-			  internal_multi_value->record_value,
-			  multi_value_index,
-			  utf8_string,
-			  utf8_string_size,
-			  error );
+		          internal_multi_value->record_value,
+		          multi_value_index,
+		          utf8_string,
+		          utf8_string_size,
+		          error );
 	}
 	if( result != 1 )
 	{
@@ -1249,18 +1253,18 @@ int libesedb_multi_value_get_value_utf16_string_size(
 			return( -1 );
 		}
 		result = libesedb_compression_get_utf16_string_size(
-			  entry_data,
-			  entry_data_size,
-			  utf16_string_size,
-			  error );
+		          entry_data,
+		          entry_data_size,
+		          utf16_string_size,
+		          error );
 	}
 	else
 	{
 		result = libfvalue_value_get_utf16_string_size(
-			  internal_multi_value->record_value,
-			  multi_value_index,
-			  utf16_string_size,
-			  error );
+		          internal_multi_value->record_value,
+		          multi_value_index,
+		          utf16_string_size,
+		          error );
 	}
 	if( result != 1 )
 	{
@@ -1373,20 +1377,20 @@ int libesedb_multi_value_get_value_utf16_string(
 			return( -1 );
 		}
 		result = libesedb_compression_copy_to_utf16_string(
-			  entry_data,
-			  entry_data_size,
-			  utf16_string,
-			  utf16_string_size,
-			  error );
+		          entry_data,
+		          entry_data_size,
+		          utf16_string,
+		          utf16_string_size,
+		          error );
 	}
 	else
 	{
 		result = libfvalue_value_copy_to_utf16_string(
-			  internal_multi_value->record_value,
-			  multi_value_index,
-			  utf16_string,
-			  utf16_string_size,
-			  error );
+		          internal_multi_value->record_value,
+		          multi_value_index,
+		          utf16_string,
+		          utf16_string_size,
+		          error );
 	}
 	if( result != 1 )
 	{

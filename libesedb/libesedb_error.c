@@ -77,7 +77,7 @@ int libesedb_error_sprint(
  */
 int libesedb_error_backtrace_fprint(
      libesedb_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

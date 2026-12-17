@@ -26,8 +26,8 @@
 #include "libesedb_catalog_definition.h"
 #include "libesedb_data_definition.h"
 #include "libesedb_definitions.h"
-#include "libesedb_io_handle.h"
 #include "libesedb_index.h"
+#include "libesedb_io_handle.h"
 #include "libesedb_libbfio.h"
 #include "libesedb_libcerror.h"
 #include "libesedb_libcnotify.h"
@@ -135,7 +135,8 @@ int libesedb_index_initialize(
 
 		return( -1 );
 	}
-	/* TODO (template) table definition required ? */
+	/* TODO (template) table definition required ?
+	 */
 
 	if( libesedb_page_tree_initialize(
 	     &( internal_index->index_page_tree ),
@@ -283,7 +284,7 @@ int libesedb_index_get_utf8_name_size(
      libcerror_error_t **error )
 {
 	libesedb_internal_index_t *internal_index = NULL;
-	static char *function                     = "libesedb_index_get_utf8_string_size";
+	static char *function                     = "libesedb_index_get_utf8_name_size";
 
 	if( index == NULL )
 	{
@@ -338,7 +339,7 @@ int libesedb_index_get_utf8_name(
      libcerror_error_t **error )
 {
 	libesedb_internal_index_t *internal_index = NULL;
-	static char *function                     = "libesedb_index_get_utf8_string";
+	static char *function                     = "libesedb_index_get_utf8_name";
 
 	if( index == NULL )
 	{
@@ -393,7 +394,7 @@ int libesedb_index_get_utf16_name_size(
      libcerror_error_t **error )
 {
 	libesedb_internal_index_t *internal_index = NULL;
-	static char *function                     = "libesedb_index_get_utf16_string_size";
+	static char *function                     = "libesedb_index_get_utf16_name_size";
 
 	if( index == NULL )
 	{
@@ -448,7 +449,7 @@ int libesedb_index_get_utf16_name(
      libcerror_error_t **error )
 {
 	libesedb_internal_index_t *internal_index = NULL;
-	static char *function                     = "libesedb_index_get_utf16_string";
+	static char *function                     = "libesedb_index_get_utf16_name";
 
 	if( index == NULL )
 	{

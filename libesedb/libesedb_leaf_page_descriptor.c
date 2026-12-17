@@ -85,7 +85,12 @@ int libesedb_leaf_page_descriptor_initialize(
 		 "%s: unable to clear page value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *leaf_page_descriptor );
+
+		*leaf_page_descriptor = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

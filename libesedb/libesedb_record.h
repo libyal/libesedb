@@ -169,7 +169,8 @@ int libesedb_record_get_utf16_column_name(
      size_t utf16_string_size,
      libcerror_error_t **error );
 
-/* TODO deprecate */
+/* TODO deprecate
+ */
 LIBESEDB_EXTERN \
 int libesedb_record_get_value(
      libesedb_record_t *record,

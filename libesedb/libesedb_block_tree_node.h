@@ -26,8 +26,8 @@
 #include <types.h>
 
 #include "libesedb_block_descriptor.h"
-#include "libesedb_libcerror.h"
 #include "libesedb_libcdata.h"
+#include "libesedb_libcerror.h"
 
 #if defined( __cplusplus )
 extern "C" {

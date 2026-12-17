@@ -91,7 +91,12 @@ int libesedb_file_header_initialize(
 		 "%s: unable to clear file header.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *file_header );
+
+		*file_header = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -720,7 +725,8 @@ int libesedb_file_header_read_data(
 
 		return( -1 );
 	}
-/* TODO add more values to internal structures */
+	/* TODO add more values to internal structures
+	 */
 
 	return( 1 );
 }

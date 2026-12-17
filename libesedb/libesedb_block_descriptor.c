@@ -84,7 +84,12 @@ int libesedb_block_descriptor_initialize(
 		 "%s: unable to clear block descriptor.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *block_descriptor );
+
+		*block_descriptor = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

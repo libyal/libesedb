@@ -86,7 +86,8 @@ int libesedb_multi_value_get_value_data(
      size_t value_data_size,
      libcerror_error_t **error );
 
-/* TODO deprecate */
+/* TODO deprecate
+ */
 LIBESEDB_EXTERN \
 int libesedb_multi_value_get_value(
      libesedb_multi_value_t *multi_value,

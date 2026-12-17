@@ -326,7 +326,7 @@ int libesedb_record_get_column_catalog_definition(
      libesedb_catalog_definition_t **column_catalog_definition,
      libcerror_error_t **error )
 {
-	static char *function                = "libesedb_record_get_column_identifier";
+	static char *function                = "libesedb_record_get_column_catalog_definition";
 	int template_table_number_of_columns = 0;
 
 	if( internal_record == NULL )
@@ -3358,7 +3358,7 @@ int libesedb_record_get_long_value(
 	libesedb_internal_record_t *internal_record              = NULL;
 	libfdata_list_t *data_segments_list                      = NULL;
 	libfvalue_value_t *record_value                          = NULL;
-	uint8_t* value_data                                      = NULL;
+	uint8_t *value_data                                      = NULL;
 	static char *function                                    = "libesedb_record_get_long_value";
 	size_t value_data_size                                   = 0;
 	uint32_t data_flags                                      = 0;
@@ -3507,11 +3507,11 @@ int libesedb_record_get_long_value(
 		goto on_error;
 	}
 	result = libesedb_record_get_long_value_data_segments_list(
-		  internal_record,
-		  value_data,
-		  value_data_size,
-		  &data_segments_list,
-		  error );
+	          internal_record,
+	          value_data,
+	          value_data_size,
+	          &data_segments_list,
+	          error );
 
 	if( result == -1 )
 	{

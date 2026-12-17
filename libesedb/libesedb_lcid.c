@@ -470,5 +470,5 @@ const char *libesedb_lcid_language_tag_get_description(
 	 ( libesedb_lcid_language_tags[ iterator ] ).description );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 

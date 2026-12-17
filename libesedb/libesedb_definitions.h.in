@@ -54,16 +54,19 @@
 enum LIBESEDB_ACCESS_FLAGS
 {
 	LIBESEDB_ACCESS_FLAG_READ					= 0x01,
-/* Reserved: not supported yet */
+	/* Reserved: not supported yet
+	 */
 	LIBESEDB_ACCESS_FLAG_WRITE					= 0x02
 };
 
 /* The file access macros
  */
 #define LIBESEDB_OPEN_READ						( LIBESEDB_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBESEDB_OPEN_WRITE						( LIBESEDB_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBESEDB_OPEN_READ_WRITE					( LIBESEDB_ACCESS_FLAG_READ | LIBESEDB_ACCESS_FLAG_WRITE )
 
 /* The file types
@@ -200,14 +203,14 @@ enum LIBESEDB_KEY_TYPES
 enum LIBESEDB_TAGGED_DATA_TYPES_FORMATS
 {
 	LIBESEDB_TAGGED_DATA_TYPES_FORMAT_LINEAR,
-	LIBESEDB_TAGGED_DATA_TYPES_FORMAT_INDEX,
+	LIBESEDB_TAGGED_DATA_TYPES_FORMAT_INDEX
 };
 
 /* The record flags
  */
 enum LIBESEDB_RECORD_FLAGS
 {
-	LIBESEDB_RECORD_FLAG_IS_CORRUPTED				= 0x01,
+	LIBESEDB_RECORD_FLAG_IS_CORRUPTED				= 0x01
 };
 
 /* The file attribute flags

@@ -88,7 +88,12 @@ int libesedb_root_page_header_initialize(
 		 "%s: unable to clear root page header.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *root_page_header );
+
+		*root_page_header = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

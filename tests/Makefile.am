@@ -200,14 +200,34 @@ esedb_test_compression_LDADD = \
 
 esedb_test_data_definition_SOURCES = \
 	esedb_test_data_definition.c \
+	esedb_test_functions.c esedb_test_functions.h \
+	esedb_test_libbfio.h \
+	esedb_test_libcdata.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
+	esedb_test_libfcache.h \
+	esedb_test_libfdata.h \
+	esedb_test_libfvalue.h \
 	esedb_test_macros.h \
 	esedb_test_memory.c esedb_test_memory.h \
 	esedb_test_unused.h
 
 esedb_test_data_definition_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libesedb/libesedb.la \
+	@LIBFVALUE_LIBADD@ \
+	@LIBFWNT_LIBADD@ \
+	@LIBFGUID_LIBADD@ \
+	@LIBFDATETIME_LIBADD@ \
 	@LIBCERROR_LIBADD@
 
 esedb_test_data_segment_SOURCES = \
@@ -238,13 +258,27 @@ esedb_test_data_segment_LDADD = \
 
 esedb_test_database_SOURCES = \
 	esedb_test_database.c \
+	esedb_test_functions.c esedb_test_functions.h \
+	esedb_test_libbfio.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
+	esedb_test_libfcache.h \
+	esedb_test_libfdata.h \
 	esedb_test_macros.h \
 	esedb_test_memory.c esedb_test_memory.h \
 	esedb_test_unused.h
 
 esedb_test_database_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -308,14 +342,28 @@ esedb_test_file_header_LDADD = \
 	@LIBCERROR_LIBADD@
 
 esedb_test_index_SOURCES = \
+	esedb_test_functions.c esedb_test_functions.h \
 	esedb_test_index.c \
+	esedb_test_libbfio.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
+	esedb_test_libfcache.h \
+	esedb_test_libfdata.h \
 	esedb_test_macros.h \
 	esedb_test_memory.c esedb_test_memory.h \
 	esedb_test_unused.h
 
 esedb_test_index_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -437,14 +485,28 @@ esedb_test_page_header_LDADD = \
 	@LIBCERROR_LIBADD@
 
 esedb_test_page_tree_SOURCES = \
+	esedb_test_functions.c esedb_test_functions.h \
+	esedb_test_libbfio.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
+	esedb_test_libfcache.h \
+	esedb_test_libfdata.h \
 	esedb_test_macros.h \
 	esedb_test_memory.c esedb_test_memory.h \
 	esedb_test_page_tree.c \
 	esedb_test_unused.h
 
 esedb_test_page_tree_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -486,15 +548,35 @@ esedb_test_page_value_LDADD = \
 	@LIBCERROR_LIBADD@
 
 esedb_test_record_SOURCES = \
+	esedb_test_functions.c esedb_test_functions.h \
+	esedb_test_libbfio.h \
+	esedb_test_libcdata.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
+	esedb_test_libfcache.h \
+	esedb_test_libfdata.h \
+	esedb_test_libfvalue.h \
 	esedb_test_macros.h \
 	esedb_test_memory.c esedb_test_memory.h \
 	esedb_test_record.c \
 	esedb_test_unused.h
 
 esedb_test_record_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libesedb/libesedb.la \
+	@LIBFVALUE_LIBADD@ \
+	@LIBFWNT_LIBADD@ \
+	@LIBFGUID_LIBADD@ \
+	@LIBFDATETIME_LIBADD@ \
 	@LIBCERROR_LIBADD@
 
 esedb_test_record_value_SOURCES = \
@@ -530,14 +612,28 @@ esedb_test_root_page_header_LDADD = \
 	@LIBCERROR_LIBADD@
 
 esedb_test_space_tree_SOURCES = \
+	esedb_test_functions.c esedb_test_functions.h \
+	esedb_test_libbfio.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
+	esedb_test_libfcache.h \
+	esedb_test_libfdata.h \
 	esedb_test_macros.h \
 	esedb_test_memory.c esedb_test_memory.h \
 	esedb_test_space_tree.c \
 	esedb_test_unused.h
 
 esedb_test_space_tree_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -580,14 +676,28 @@ esedb_test_support_LDADD = \
 	@LIBCERROR_LIBADD@
 
 esedb_test_table_SOURCES = \
+	esedb_test_functions.c esedb_test_functions.h \
+	esedb_test_libbfio.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
+	esedb_test_libfcache.h \
+	esedb_test_libfdata.h \
 	esedb_test_macros.h \
 	esedb_test_memory.c esedb_test_memory.h \
 	esedb_test_table.c \
 	esedb_test_unused.h
 
 esedb_test_table_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 

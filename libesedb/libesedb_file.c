@@ -29,10 +29,10 @@
 #include "libesedb_database.h"
 #include "libesedb_debug.h"
 #include "libesedb_definitions.h"
-#include "libesedb_i18n.h"
-#include "libesedb_io_handle.h"
 #include "libesedb_file.h"
 #include "libesedb_file_header.h"
+#include "libesedb_i18n.h"
+#include "libesedb_io_handle.h"
 #include "libesedb_libbfio.h"
 #include "libesedb_libcerror.h"
 #include "libesedb_libcnotify.h"
@@ -654,7 +654,7 @@ on_error:
 	{
 		libbfio_handle_close(
 		 file_io_handle,
-		 error );
+		 NULL );
 
 		internal_file->file_io_handle_opened_in_library = 0;
 	}
@@ -716,7 +716,8 @@ int libesedb_file_close(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( internal_file->file_io_handle_opened_in_library != 0 )
 	{
 		if( libbfio_handle_close(
@@ -1218,7 +1219,8 @@ int libesedb_file_open_read(
 
 		goto on_error;
 	}
-/* TODO add clone function ? */
+	/* TODO add clone function ?
+	 */
 	if( libfdata_vector_initialize(
 	     &( internal_file->pages_vector ),
 	     (size64_t) internal_file->io_handle->page_size,
@@ -1386,7 +1388,8 @@ int libesedb_file_open_read(
 
 			goto on_error;
 		}
-/* TODO compare contents of catalogs ? */
+	/* TODO compare contents of catalogs ?
+	 */
 	}
 	internal_file->io_handle->abort = 0;
 

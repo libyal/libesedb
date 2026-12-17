@@ -38,16 +38,19 @@
 enum LIBESEDB_ACCESS_FLAGS
 {
 	LIBESEDB_ACCESS_FLAG_READ			= 0x01,
-/* Reserved: not supported yet */
+	/* Reserved: not supported yet
+	 */
 	LIBESEDB_ACCESS_FLAG_WRITE			= 0x02
 };
 
 /* The file access macros
  */
 #define LIBESEDB_OPEN_READ				( LIBESEDB_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBESEDB_OPEN_WRITE				( LIBESEDB_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBESEDB_OPEN_READ_WRITE			( LIBESEDB_ACCESS_FLAG_READ | LIBESEDB_ACCESS_FLAG_WRITE )
 
 /* The file types
@@ -96,7 +99,7 @@ enum LIBESEDB_VALUE_FLAGS
 	LIBESEDB_VALUE_FLAG_VARIABLE_SIZE		= 0x01,
 	LIBESEDB_VALUE_FLAG_COMPRESSED			= 0x02,
 	LIBESEDB_VALUE_FLAG_LONG_VALUE			= 0x04,
-	LIBESEDB_VALUE_FLAG_MULTI_VALUE			= 0x08,
+	LIBESEDB_VALUE_FLAG_MULTI_VALUE			= 0x08
 };
 
 #endif /* !defined( _LIBESEDB_DEFINITIONS_H ) */

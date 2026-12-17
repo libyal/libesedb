@@ -54,7 +54,7 @@ const char *libesedb_lcid_language_tag_get_identifier(
 const char *libesedb_lcid_language_tag_get_description(
              uint16_t lcid_language_tag );
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #if defined( __cplusplus )
 }

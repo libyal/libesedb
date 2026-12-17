@@ -754,7 +754,8 @@ int libesedb_page_tree_get_key(
 			 (size_t) header_page_value->size,
 			 LIBCNOTIFY_PRINT_DATA_FLAG_GROUP_DATA );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		if( page_tree_value->common_key_size > header_page_value->size )
 		{
 			libcerror_error_set(
@@ -1022,7 +1023,8 @@ int libesedb_page_tree_get_first_leaf_page_number_from_page(
 #endif
 		if( ( page_value->flags & LIBESEDB_PAGE_TAG_FLAG_IS_DEFUNCT ) != 0 )
 		{
-/* TODO are defunct data definition of any value recovering */
+			/* TODO are defunct data definition of any value recovering
+			 */
 #if defined( HAVE_DEBUG_OUTPUT )
 			if( libcnotify_verbose != 0 )
 			{
@@ -1101,7 +1103,8 @@ int libesedb_page_tree_get_first_leaf_page_number_from_page(
 
 			goto on_error;
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		if( page_tree_value->data_size < 4 )
 		{
 			libcerror_error_set(
@@ -1143,7 +1146,8 @@ int libesedb_page_tree_get_first_leaf_page_number_from_page(
 			libcnotify_printf(
 			 "\n" );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 #if ( SIZEOF_INT <= 4 )
 		if( ( child_page_number < 1 )
 		 || ( child_page_number > (uint32_t) INT_MAX ) )
@@ -1399,7 +1403,8 @@ int libesedb_page_tree_get_get_first_leaf_page_number(
 			return( -1 );
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) && defined( TODO ) */
+
 	if( libesedb_page_tree_get_first_leaf_page_number_from_page(
 	     page_tree,
 	     file_io_handle,
@@ -1652,7 +1657,8 @@ int libesedb_page_tree_get_number_of_leaf_values_from_leaf_page(
 #endif
 		if( ( page_value->flags & LIBESEDB_PAGE_TAG_FLAG_IS_DEFUNCT ) != 0 )
 		{
-/* TODO are defunct data definition of any value recovering */
+			/* TODO are defunct data definition of any value recovering
+			 */
 #if defined( HAVE_DEBUG_OUTPUT )
 			if( libcnotify_verbose != 0 )
 			{
@@ -1807,7 +1813,7 @@ int libesedb_page_tree_get_number_of_leaf_values(
 				 function,
 				 leaf_page_number );
 
-				 goto on_error;
+				goto on_error;
 			}
 			if( ( page_flags & LIBESEDB_PAGE_FLAG_IS_LEAF ) != 0 )
 			{
@@ -2200,7 +2206,8 @@ int libesedb_page_tree_get_leaf_value_by_index_from_page(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 #if ( SIZEOF_INT <= 4 )
 			if( ( child_page_number < 1 )
 			 || ( child_page_number > (uint32_t) INT_MAX ) )
@@ -2489,9 +2496,9 @@ int libesedb_page_tree_get_leaf_value_by_index(
 
 		goto on_error;
 	}
-        /* Use a local cache to prevent cache invalidation of the root page
-         * when reading child pages.
-         */
+	/* Use a local cache to prevent cache invalidation of the root page
+	 * when reading child pages.
+	 */
 	if( libfcache_cache_initialize(
 	     &base_page_cache,
 	     1,
@@ -2937,7 +2944,8 @@ int libesedb_page_tree_get_leaf_value_by_key_from_page(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 #if ( SIZEOF_INT <= 4 )
 			if( ( child_page_number < 1 )
 			 || ( child_page_number > (uint32_t) INT_MAX ) )
@@ -3244,8 +3252,9 @@ on_error:
 	return( -1 );
 }
 
-#ifdef TODO
-/* TODO refactor */
+#if defined( TODO )
+	/* TODO refactor
+	 */
 
 	if( ( page_flags & LIBESEDB_PAGE_FLAG_IS_LEAF ) != 0 )
 	{

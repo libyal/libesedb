@@ -21,15 +21,13 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
 #endif
 
-#if defined( HAVE_STRING_H ) || defined( WINAPI )
-#include <string.h>
-#endif
 
 #include "esedb_test_libcerror.h"
 #include "esedb_test_libesedb.h"
@@ -279,9 +277,14 @@ int esedb_test_value_data_handle_read_value_entries(
 	 value_entry_data_size,
 	 (size_t) 2 );
 
+	result = memory_compare(
+	          value_entry_data,
+	          (uint8_t *) "\x11\x22",
+	          2 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( value_entry_data, (uint8_t *) "\x11\x22", 2 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -310,9 +313,14 @@ int esedb_test_value_data_handle_read_value_entries(
 	 value_entry_data_size,
 	 (size_t) 1 );
 
+	result = memory_compare(
+	          value_entry_data,
+	          (uint8_t *) "\x33",
+	          1 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 1",
-	 memcmp( value_entry_data, (uint8_t *) "\x33", 1 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(

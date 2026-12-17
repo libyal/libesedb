@@ -343,11 +343,11 @@ int libesedb_data_segment_read_element_data(
 	}
 #endif
 	read_count = libbfio_handle_read_buffer_at_offset(
-		      file_io_handle,
-		      data_segment->data,
-		      data_segment->data_size,
-		      element_offset,
-		      error );
+	              file_io_handle,
+	              data_segment->data,
+	              data_segment->data_size,
+	              element_offset,
+	              error );
 
 	if( read_count == -1 )
 	{

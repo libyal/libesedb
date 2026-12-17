@@ -36,7 +36,8 @@
 
 PyMethodDef pyesedb_multi_value_object_methods[] = {
 
-	/* Functions to access the values */
+	/* Functions to access the values
+	 */
 
 	{ "get_number_of_values",
 	  (PyCFunction) pyesedb_multi_value_get_number_of_values,
@@ -476,11 +477,11 @@ PyObject *pyesedb_multi_value_get_value_data(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libesedb_multi_value_get_value_data(
-		  pyesedb_multi_value->multi_value,
-		  multi_value_index,
-		  value_data,
-		  value_data_size,
-		  &error );
+	          pyesedb_multi_value->multi_value,
+	          multi_value_index,
+	          value_data,
+	          value_data_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -500,12 +501,12 @@ PyObject *pyesedb_multi_value_get_value_data(
 	}
 #if PY_MAJOR_VERSION >= 3
 	string_object = PyBytes_FromStringAndSize(
-			 (char *) value_data,
-			 (Py_ssize_t) value_data_size );
+	                 (char *) value_data,
+	                 (Py_ssize_t) value_data_size );
 #else
 	string_object = PyString_FromStringAndSize(
-			 (char *) value_data,
-			 (Py_ssize_t) value_data_size );
+	                 (char *) value_data,
+	                 (Py_ssize_t) value_data_size );
 #endif
 	PyMem_Free(
 	 value_data );
@@ -586,10 +587,10 @@ PyObject *pyesedb_multi_value_get_value_data_as_floating_point(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libesedb_multi_value_get_value_floating_point_32bit(
-				  pyesedb_multi_value->multi_value,
-				  multi_value_index,
-				  &value_32bit,
-				  &error );
+			          pyesedb_multi_value->multi_value,
+			          multi_value_index,
+			          &value_32bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -601,10 +602,10 @@ PyObject *pyesedb_multi_value_get_value_data_as_floating_point(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libesedb_multi_value_get_value_floating_point_64bit(
-				  pyesedb_multi_value->multi_value,
-				  multi_value_index,
-				  &value_64bit,
-				  &error );
+			          pyesedb_multi_value->multi_value,
+			          multi_value_index,
+			          &value_64bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -708,10 +709,10 @@ PyObject *pyesedb_multi_value_get_value_data_as_integer(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libesedb_multi_value_get_value_8bit(
-				  pyesedb_multi_value->multi_value,
-				  multi_value_index,
-				  &value_8bit,
-				  &error );
+			          pyesedb_multi_value->multi_value,
+			          multi_value_index,
+			          &value_8bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -726,10 +727,10 @@ PyObject *pyesedb_multi_value_get_value_data_as_integer(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libesedb_multi_value_get_value_16bit(
-				  pyesedb_multi_value->multi_value,
-				  multi_value_index,
-				  &value_16bit,
-				  &error );
+			          pyesedb_multi_value->multi_value,
+			          multi_value_index,
+			          &value_16bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -753,10 +754,10 @@ PyObject *pyesedb_multi_value_get_value_data_as_integer(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libesedb_multi_value_get_value_32bit(
-				  pyesedb_multi_value->multi_value,
-				  multi_value_index,
-				  &value_32bit,
-				  &error );
+			          pyesedb_multi_value->multi_value,
+			          multi_value_index,
+			          &value_32bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -781,10 +782,10 @@ PyObject *pyesedb_multi_value_get_value_data_as_integer(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libesedb_multi_value_get_value_64bit(
-				  pyesedb_multi_value->multi_value,
-				  multi_value_index,
-				  &value_64bit,
-				  &error );
+			          pyesedb_multi_value->multi_value,
+			          multi_value_index,
+			          &value_64bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -957,11 +958,11 @@ PyObject *pyesedb_multi_value_get_value_data_as_string(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libesedb_multi_value_get_value_utf8_string(
-		  pyesedb_multi_value->multi_value,
-		  multi_value_index,
-		  value_string,
-		  value_string_size,
-		  &error );
+	          pyesedb_multi_value->multi_value,
+	          multi_value_index,
+	          value_string,
+	          value_string_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -984,9 +985,9 @@ PyObject *pyesedb_multi_value_get_value_data_as_string(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) value_string,
-			 (Py_ssize_t) value_string_size - 1,
-			 NULL );
+	                 (char *) value_string,
+	                 (Py_ssize_t) value_string_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 value_string );

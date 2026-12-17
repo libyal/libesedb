@@ -50,13 +50,13 @@ enum WINDOWS_SEARCH_KNOWN_COLUMN_TYPES
 	WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_INTEGER_64BIT,
 	WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_FILETIME,
 	WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_STRING_COMPRESSED,
-	WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_STRING_UTF16_LITTLE_ENDIAN,
+	WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_STRING_UTF16_LITTLE_ENDIAN
 };
 
 enum WINDOWS_SEARCH_FORMATS
 {
 	WINDOWS_SEARCH_FORMAT_DECIMAL,
-	WINDOWS_SEARCH_FORMAT_HEXADECIMAL,
+	WINDOWS_SEARCH_FORMAT_HEXADECIMAL
 };
 
 /* Decode data using Windows Search encoding
@@ -198,7 +198,7 @@ int windows_search_export_compressed_string_value(
 	decoded_value_data_size = value_data_size;
 
 	decoded_value_data = (uint8_t *) memory_allocate(
-					  sizeof( uint8_t ) * decoded_value_data_size );
+	                                  sizeof( uint8_t ) * decoded_value_data_size );
 
 	if( decoded_value_data == NULL )
 	{
@@ -384,7 +384,7 @@ int windows_search_export_compressed_string_value(
 		if( value_utf16_stream_size > 0 )
 		{
 			value_utf16_stream = (uint8_t *) memory_allocate(
-							  sizeof( uint8_t ) * value_utf16_stream_size );
+			                                  sizeof( uint8_t ) * value_utf16_stream_size );
 
 			if( value_utf16_stream == NULL )
 			{
@@ -436,18 +436,18 @@ int windows_search_export_compressed_string_value(
 			}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libuna_utf16_string_size_from_utf16_stream(
-				  value_utf16_stream,
-				  value_utf16_stream_size,
-				  LIBUNA_ENDIAN_LITTLE,
-				  &value_string_size,
-				  error );
+			          value_utf16_stream,
+			          value_utf16_stream_size,
+			          LIBUNA_ENDIAN_LITTLE,
+			          &value_string_size,
+			          error );
 #else
 			result = libuna_utf8_string_size_from_utf16_stream(
-				  value_utf16_stream,
-				  value_utf16_stream_size,
-				  LIBUNA_ENDIAN_LITTLE,
-				  &value_string_size,
-				  error );
+			          value_utf16_stream,
+			          value_utf16_stream_size,
+			          LIBUNA_ENDIAN_LITTLE,
+			          &value_string_size,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -461,7 +461,7 @@ int windows_search_export_compressed_string_value(
 				goto on_error;
 			}
 			value_string = system_string_allocate(
-					value_string_size );
+			                value_string_size );
 
 			if( value_string == NULL )
 			{
@@ -476,20 +476,20 @@ int windows_search_export_compressed_string_value(
 			}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libuna_utf16_string_copy_from_utf16_stream(
-				  (uint16_t *) value_string,
-				  value_string_size,
-				  value_utf16_stream,
-				  value_utf16_stream_size,
-				  LIBUNA_ENDIAN_LITTLE,
-				  error );
+			          (uint16_t *) value_string,
+			          value_string_size,
+			          value_utf16_stream,
+			          value_utf16_stream_size,
+			          LIBUNA_ENDIAN_LITTLE,
+			          error );
 #else
 			result = libuna_utf8_string_copy_from_utf16_stream(
-				  (uint8_t *) value_string,
-				  value_string_size,
-				  value_utf16_stream,
-				  value_utf16_stream_size,
-				  LIBUNA_ENDIAN_LITTLE,
-				  error );
+			          (uint8_t *) value_string,
+			          value_string_size,
+			          value_utf16_stream,
+			          value_utf16_stream_size,
+			          LIBUNA_ENDIAN_LITTLE,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -668,7 +668,7 @@ int windows_search_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 "",
+		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -707,7 +707,7 @@ int windows_search_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -789,7 +789,7 @@ int windows_search_export_record_value_32bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -870,7 +870,7 @@ int windows_search_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 "",
+		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -883,7 +883,7 @@ int windows_search_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported format: 0x%02" PRIx8 "",
+		 "%s: unsupported format: 0x%02" PRIx8 ".",
 		 function,
 		 format );
 
@@ -924,7 +924,7 @@ int windows_search_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1006,7 +1006,7 @@ int windows_search_export_record_value_64bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -1137,7 +1137,7 @@ int windows_search_export_record_value_filetime(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1219,7 +1219,7 @@ int windows_search_export_record_value_filetime(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -1397,7 +1397,7 @@ int windows_search_export_record_value_compressed_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1589,7 +1589,8 @@ int windows_search_export_record_value_compressed_string(
 			}
 		}
 	}
-/* TODO handle 0x10 flag */
+	/* TODO handle 0x10 flag
+	 */
 	else if( ( ( value_data_flags & LIBESEDB_VALUE_FLAG_MULTI_VALUE ) != 0 )
 	      && ( ( value_data_flags & 0x10 ) == 0 ) )
 	{
@@ -1624,7 +1625,7 @@ int windows_search_export_record_value_compressed_string(
 			goto on_error;
 		}
 		for( multi_value_iterator = 0;
-	 	     multi_value_iterator < number_of_multi_values;
+		     multi_value_iterator < number_of_multi_values;
 		     multi_value_iterator++ )
 		{
 			if( libesedb_multi_value_get_value_data_size(
@@ -1678,7 +1679,8 @@ int windows_search_export_record_value_compressed_string(
 
 					goto on_error;
 				}
-/* TODO what about non string multi values ? */
+				/* TODO what about non string multi values ?
+				 */
 				if( windows_search_export_compressed_string_value(
 				     multi_value_data,
 				     multi_value_data_size,
@@ -1834,7 +1836,7 @@ int windows_search_export_record_value_utf16_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2425,16 +2427,16 @@ int windows_search_export_record_systemindex_0a(
 					known_column_type = WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_FILETIME;
 				}
 				else if( system_string_compare(
-					  column_name,
+				          column_name,
 				          _SYSTEM_STRING( "System_DateImported" ),
-					  19 ) == 0 )
+				          19 ) == 0 )
 				{
 					known_column_type = WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_FILETIME;
 				}
 				else if( system_string_compare(
-					  column_name,
+				          column_name,
 				          _SYSTEM_STRING( "System_DateModified" ),
-					  19 ) == 0 )
+				          19 ) == 0 )
 				{
 					known_column_type = WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_FILETIME;
 				}
@@ -2842,49 +2844,49 @@ int windows_search_export_record_systemindex_0a(
 		if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_INTEGER_32BIT )
 		{
 			result = windows_search_export_record_value_32bit(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_INTEGER_64BIT )
 		{
 			result = windows_search_export_record_value_64bit(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  format,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          format,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = windows_search_export_record_value_filetime(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_STRING_COMPRESSED )
 		{
 			result = windows_search_export_record_value_compressed_string(
-				  record,
-				  value_iterator,
-				  ascii_codepage,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_iterator,
+			          ascii_codepage,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		else if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_iterator,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_iterator,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -3075,9 +3077,9 @@ int windows_search_export_record_systemindex_gthr(
 					known_column_type = WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_STRING_UTF16_LITTLE_ENDIAN;
 				}
 				else if( system_string_compare(
-					 column_name,
-					 _SYSTEM_STRING( "FileName2" ),
-					 9 ) == 0 )
+				          column_name,
+				          _SYSTEM_STRING( "FileName2" ),
+				          9 ) == 0 )
 				{
 					known_column_type = WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_STRING_UTF16_LITTLE_ENDIAN;
 				}
@@ -3098,29 +3100,29 @@ int windows_search_export_record_systemindex_gthr(
 		if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = windows_search_export_record_value_filetime(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_STRING_UTF16_LITTLE_ENDIAN )
 		{
 			result = windows_search_export_record_value_utf16_string(
-				  record,
-				  value_iterator,
-				  LIBUNA_ENDIAN_LITTLE,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          LIBUNA_ENDIAN_LITTLE,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == WINDOWS_SEARCH_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_iterator,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_iterator,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{

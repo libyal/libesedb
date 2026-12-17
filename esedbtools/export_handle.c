@@ -30,9 +30,9 @@
 #include "database_types.h"
 #include "esedbtools_libcdata.h"
 #include "esedbtools_libcerror.h"
+#include "esedbtools_libcfile.h"
 #include "esedbtools_libclocale.h"
 #include "esedbtools_libcnotify.h"
-#include "esedbtools_libcfile.h"
 #include "esedbtools_libcpath.h"
 #include "esedbtools_libesedb.h"
 #include "esedbtools_libfdatetime.h"
@@ -106,7 +106,12 @@ int export_handle_initialize(
 		 "%s: unable to clear export handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *export_handle );
+
+		*export_handle = NULL;
+
+		return( -1 );
 	}
 	if( libesedb_file_initialize(
 	     &( ( *export_handle )->input_file ),
@@ -353,7 +358,7 @@ int export_handle_set_target_path(
 
 #if defined( WINAPI )
 	system_character_t *full_target_path = NULL;
-        size_t full_target_path_size         = 0;
+	size_t full_target_path_size         = 0;
 	int result                           = 0;
 #endif
 
@@ -394,20 +399,20 @@ int export_handle_set_target_path(
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcpath_path_get_full_path_wide(
 	          target_path,
-                  target_path_length,
-                  &full_target_path,
-                  &full_target_path_size,
-                  error );
+	          target_path_length,
+	          &full_target_path,
+	          &full_target_path_size,
+	          error );
 #else
 	result = libcpath_path_get_full_path(
 	          target_path,
-                  target_path_length,
-                  &full_target_path,
-                  &full_target_path_size,
-                  error );
+	          target_path_length,
+	          &full_target_path,
+	          &full_target_path_size,
+	          error );
 #endif
-        if( result == -1 )
-        {
+	if( result == -1 )
+	{
 		libcerror_error_set(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
@@ -416,13 +421,14 @@ int export_handle_set_target_path(
 		 function );
 
 		goto on_error;
-        }
-        else if( result != 0 )
-        {
-                target_path        = full_target_path;
-                target_path_length = full_target_path_size - 1;
-        }
-#endif
+	}
+	else if( result != 0 )
+	{
+		target_path        = full_target_path;
+		target_path_length = full_target_path_size - 1;
+	}
+#endif /* defined( WINAPI ) */
+
 	if( target_path_length > 0 )
 	{
 		export_handle->target_path = system_string_allocate(
@@ -684,12 +690,12 @@ int export_handle_create_items_export_path(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcfile_file_exists_wide(
-		  export_handle->items_export_path,
-		  error );
+	          export_handle->items_export_path,
+	          error );
 #else
 	result = libcfile_file_exists(
-		  export_handle->items_export_path,
-		  error );
+	          export_handle->items_export_path,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -1400,7 +1406,8 @@ int export_handle_export_table(
 
 			goto on_error;
 		}
-/* TODO move to separate export table functions */
+		/* TODO move to separate export table functions
+		 */
 		known_table = 0;
 
 		switch( database_type )
@@ -1416,10 +1423,10 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = exchange_export_record_msg(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				else if( table_name_length == 6 )
@@ -1432,10 +1439,10 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = exchange_export_record_global(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				else if( table_name_length == 7 )
@@ -1448,23 +1455,23 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = exchange_export_record_folders(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 					else if( system_string_compare(
-						  table_name,
-						  _SYSTEM_STRING( "Mailbox" ),
-						  7 ) == 0 )
+					          table_name,
+					          _SYSTEM_STRING( "Mailbox" ),
+					          7 ) == 0 )
 					{
 						known_table = 1;
 
 						result = exchange_export_record_mailbox(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				else if( table_name_length == 11 )
@@ -1477,10 +1484,10 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = exchange_export_record_per_user_read(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				break;
@@ -1498,10 +1505,10 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = srumdb_export_record_guid(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				break;
@@ -1517,10 +1524,10 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = webcache_export_record_containers(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				if( table_name_length >= 10 )
@@ -1533,10 +1540,10 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = webcache_export_record_container(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				break;
@@ -1552,11 +1559,11 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = windows_search_export_record_systemindex_0a(
-							  record,
-							  export_handle->ascii_codepage,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          export_handle->ascii_codepage,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				else if( table_name_length == 16 )
@@ -1569,10 +1576,10 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = windows_search_export_record_systemindex_gthr(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				break;
@@ -1588,23 +1595,23 @@ int export_handle_export_table(
 						known_table = 1;
 
 						result = windows_security_export_record_smtblsection(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 					else if( system_string_compare(
-						  table_name,
-						  _SYSTEM_STRING( "SmTblVersion" ),
-						  12 ) == 0 )
+					          table_name,
+					          _SYSTEM_STRING( "SmTblVersion" ),
+					          12 ) == 0 )
 					{
 						known_table = 1;
 
 						result = windows_security_export_record_smtblversion(
-							  record,
-							  table_file_stream,
-							  log_handle,
-							  error );
+						          record,
+						          table_file_stream,
+						          log_handle,
+						          error );
 					}
 				}
 				break;
@@ -1889,14 +1896,14 @@ int export_handle_export_indexes(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libesedb_index_get_utf16_name_size(
-			  index,
-			  &index_name_size,
-			  error );
+		          index,
+		          &index_name_size,
+		          error );
 #else
 		result = libesedb_index_get_utf8_name_size(
-			  index,
-			  &index_name_size,
-			  error );
+		          index,
+		          &index_name_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1936,16 +1943,16 @@ int export_handle_export_indexes(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libesedb_index_get_utf16_name(
-			  index,
-			  (uint16_t *) index_name,
-			  index_name_size,
-			  error );
+		          index,
+		          (uint16_t *) index_name,
+		          index_name_size,
+		          error );
 #else
 		result = libesedb_index_get_utf8_name(
-			  index,
-			  (uint8_t *) index_name,
-			  index_name_size,
-			  error );
+		          index,
+		          (uint8_t *) index_name,
+		          index_name_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1964,7 +1971,8 @@ int export_handle_export_indexes(
 		 index_iterator + 1,
 		 index_name );
 
-		/* TODO want to change this to an export index name or refactor */
+		/* TODO want to change this to an export index name or refactor
+		 */
 		if( index_name == NULL )
 		{
 			fprintf(
@@ -2175,7 +2183,7 @@ int export_handle_export_index(
 
 	item_filename = NULL;
 
-#ifdef TODO
+#if defined( TODO )
 	/* Write the column names to the index file
 	 */
 	if( libesedb_index_get_number_of_columns(
@@ -2419,7 +2427,7 @@ on_error:
 		 &record,
 		 NULL );
 	}
-#ifdef TODO
+#if defined( TODO )
 	if( value_string != NULL )
 	{
 		memory_free(
@@ -2656,16 +2664,16 @@ int export_handle_export_record_value(
 			case LIBESEDB_COLUMN_TYPE_LARGE_TEXT:
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libesedb_record_get_value_utf16_string_size(
-					  record,
-					  record_value_entry,
-					  &value_string_size,
-					  error );
+				          record,
+				          record_value_entry,
+				          &value_string_size,
+				          error );
 #else
 				result = libesedb_record_get_value_utf8_string_size(
-					  record,
-					  record_value_entry,
-					  &value_string_size,
-					  error );
+				          record,
+				          record_value_entry,
+				          &value_string_size,
+				          error );
 #endif
 				if( result == -1 )
 				{
@@ -2752,10 +2760,10 @@ int export_handle_export_record_value(
 
 			case LIBESEDB_COLUMN_TYPE_LARGE_BINARY_DATA:
 				result = libesedb_record_get_value_binary_data_size(
-					  record,
-					  record_value_entry,
-					  &binary_data_size,
-					  error );
+				          record,
+				          record_value_entry,
+				          &binary_data_size,
+				          error );
 
 				if( result == -1 )
 				{
@@ -2860,12 +2868,14 @@ int export_handle_export_record_value(
 			return( -1 );
 		}
 	}
-/* TODO handle 0x10 flags */
+	/* TODO handle 0x10 flags
+	 */
 	else if( ( ( value_data_flags & LIBESEDB_VALUE_FLAG_MULTI_VALUE ) != 0 )
 	      && ( ( value_data_flags & LIBESEDB_VALUE_FLAG_LONG_VALUE ) == 0 )
 	      && ( ( value_data_flags & 0x10 ) == 0 ) )
 	{
-/* TODO what about non string multi values ? */
+		/* TODO what about non string multi values ?
+		 */
 		if( libesedb_record_get_multi_value(
 		     record,
 		     record_value_entry,
@@ -2897,7 +2907,7 @@ int export_handle_export_record_value(
 			goto on_error;
 		}
 		for( multi_value_iterator = 0;
-	 	     multi_value_iterator < number_of_multi_values;
+		     multi_value_iterator < number_of_multi_values;
 		     multi_value_iterator++ )
 		{
 			if( ( column_type == LIBESEDB_COLUMN_TYPE_TEXT )
@@ -2905,16 +2915,16 @@ int export_handle_export_record_value(
 			{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libesedb_multi_value_get_value_utf16_string_size(
-					  multi_value,
-					  multi_value_iterator,
-					  &value_string_size,
-					  error );
+				          multi_value,
+				          multi_value_iterator,
+				          &value_string_size,
+				          error );
 #else
 				result = libesedb_multi_value_get_value_utf8_string_size(
-					  multi_value,
-					  multi_value_iterator,
-					  &value_string_size,
-					  error );
+				          multi_value,
+				          multi_value_iterator,
+				          &value_string_size,
+				          error );
 #endif
 
 				if( result == -1 )
@@ -2934,7 +2944,7 @@ int export_handle_export_record_value(
 				else if( result != 0 )
 				{
 					value_string = system_string_allocate(
-							value_string_size );
+					                value_string_size );
 
 					if( value_string == NULL )
 					{
@@ -2949,18 +2959,18 @@ int export_handle_export_record_value(
 					}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 					result = libesedb_multi_value_get_value_utf16_string(
-						  multi_value,
-						  multi_value_iterator,
-						  (uint16_t *) value_string,
-						  value_string_size,
-						  error );
+					          multi_value,
+					          multi_value_iterator,
+					          (uint16_t *) value_string,
+					          value_string_size,
+					          error );
 #else
 					result = libesedb_multi_value_get_value_utf8_string(
-						  multi_value,
-						  multi_value_iterator,
-						  (uint8_t *) value_string,
-						  value_string_size,
-						  error );
+					          multi_value,
+					          multi_value_iterator,
+					          (uint8_t *) value_string,
+					          value_string_size,
+					          error );
 #endif
 					if( result != 1 )
 					{
@@ -3014,7 +3024,7 @@ int export_handle_export_record_value(
 				if( multi_value_data_size > 0 )
 				{
 					multi_value_data = (uint8_t *) memory_allocate(
-									sizeof( uint8_t ) * multi_value_data_size );
+					                                sizeof( uint8_t ) * multi_value_data_size );
 
 					if( multi_value_data == NULL )
 					{
@@ -3229,10 +3239,10 @@ int export_handle_export_basic_record_value(
 	{
 		case LIBESEDB_COLUMN_TYPE_BOOLEAN:
 			result = libesedb_record_get_value_boolean(
-				  record,
-				  record_value_entry,
-				  &value_8bit,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_8bit,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3265,10 +3275,10 @@ int export_handle_export_basic_record_value(
 
 		case LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED:
 			result = libesedb_record_get_value_8bit(
-				  record,
-				  record_value_entry,
-				  &value_8bit,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_8bit,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3294,10 +3304,10 @@ int export_handle_export_basic_record_value(
 		case LIBESEDB_COLUMN_TYPE_INTEGER_16BIT_SIGNED:
 		case LIBESEDB_COLUMN_TYPE_INTEGER_16BIT_UNSIGNED:
 			result = libesedb_record_get_value_16bit(
-				  record,
-				  record_value_entry,
-				  &value_16bit,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_16bit,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3333,10 +3343,10 @@ int export_handle_export_basic_record_value(
 		case LIBESEDB_COLUMN_TYPE_INTEGER_32BIT_SIGNED:
 		case LIBESEDB_COLUMN_TYPE_INTEGER_32BIT_UNSIGNED:
 			result = libesedb_record_get_value_32bit(
-				  record,
-				  record_value_entry,
-				  &value_32bit,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_32bit,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3372,10 +3382,10 @@ int export_handle_export_basic_record_value(
 		case LIBESEDB_COLUMN_TYPE_CURRENCY:
 		case LIBESEDB_COLUMN_TYPE_INTEGER_64BIT_SIGNED:
 			result = libesedb_record_get_value_64bit(
-				  record,
-				  record_value_entry,
-				  &value_64bit,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_64bit,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3410,10 +3420,10 @@ int export_handle_export_basic_record_value(
 
 		case LIBESEDB_COLUMN_TYPE_DATE_TIME:
 			result = libesedb_record_get_value_filetime(
-				  record,
-				  record_value_entry,
-				  &value_64bit,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_64bit,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3458,18 +3468,18 @@ int export_handle_export_basic_record_value(
 				}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libfdatetime_filetime_copy_to_utf16_string(
-					  filetime,
-					  (uint16_t *) filetime_string,
-					  32,
-					  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-					  error );
+				          filetime,
+				          (uint16_t *) filetime_string,
+				          32,
+				          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+				          error );
 #else
 				result = libfdatetime_filetime_copy_to_utf8_string(
-					  filetime,
-					  (uint8_t *) filetime_string,
-					  32,
-					  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-					  error );
+				          filetime,
+				          (uint8_t *) filetime_string,
+				          32,
+				          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -3504,10 +3514,10 @@ int export_handle_export_basic_record_value(
 
 		case LIBESEDB_COLUMN_TYPE_FLOAT_32BIT:
 			result = libesedb_record_get_value_floating_point_32bit(
-				  record,
-				  record_value_entry,
-				  &value_float,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_float,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3532,10 +3542,10 @@ int export_handle_export_basic_record_value(
 
 		case LIBESEDB_COLUMN_TYPE_DOUBLE_64BIT:
 			result = libesedb_record_get_value_floating_point_64bit(
-				  record,
-				  record_value_entry,
-				  &value_double,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_double,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3562,16 +3572,16 @@ int export_handle_export_basic_record_value(
 		case LIBESEDB_COLUMN_TYPE_LARGE_TEXT:
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libesedb_record_get_value_utf16_string_size(
-				  record,
-				  record_value_entry,
-				  &value_string_size,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_string_size,
+			          error );
 #else
 			result = libesedb_record_get_value_utf8_string_size(
-				  record,
-				  record_value_entry,
-				  &value_string_size,
-				  error );
+			          record,
+			          record_value_entry,
+			          &value_string_size,
+			          error );
 #endif
 			if( result == -1 )
 			{
@@ -3617,18 +3627,18 @@ int export_handle_export_basic_record_value(
 					}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 					result = libesedb_record_get_value_utf16_string(
-						  record,
-						  record_value_entry,
-						  (uint16_t *) value_string,
-						  value_string_size,
-						  error );
+					          record,
+					          record_value_entry,
+					          (uint16_t *) value_string,
+					          value_string_size,
+					          error );
 #else
 					result = libesedb_record_get_value_utf8_string(
-						  record,
-						  record_value_entry,
-						  (uint8_t *) value_string,
-						  value_string_size,
-						  error );
+					          record,
+					          record_value_entry,
+					          (uint8_t *) value_string,
+					          value_string_size,
+					          error );
 #endif
 					if( result != 1 )
 					{
@@ -3891,14 +3901,14 @@ int export_handle_export_long_record_value(
 		case LIBESEDB_COLUMN_TYPE_LARGE_TEXT:
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libesedb_long_value_get_utf16_string_size(
-				  long_value,
-				  &value_string_size,
-				  error );
+			          long_value,
+			          &value_string_size,
+			          error );
 #else
 			result = libesedb_long_value_get_utf8_string_size(
-				  long_value,
-				  &value_string_size,
-				  error );
+			          long_value,
+			          &value_string_size,
+			          error );
 #endif
 			if( result == -1 )
 			{
@@ -3944,16 +3954,16 @@ int export_handle_export_long_record_value(
 					}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 					result = libesedb_long_value_get_utf16_string(
-						  long_value,
-						  (uint16_t *) value_string,
-						  value_string_size,
-						  error );
+					          long_value,
+					          (uint16_t *) value_string,
+					          value_string_size,
+					          error );
 #else
 					result = libesedb_long_value_get_utf8_string(
-						  long_value,
-						  (uint8_t *) value_string,
-						  value_string_size,
-						  error );
+					          long_value,
+					          (uint8_t *) value_string,
+					          value_string_size,
+					          error );
 #endif
 					if( result != 1 )
 					{
@@ -4430,7 +4440,8 @@ int export_handle_export_file(
 		 export_handle->notify_stream,
 		 ".\n" );
 
-/* TODO move into export_handle_export_table */
+		/* TODO move into export_handle_export_table
+		 */
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		if( libcpath_path_get_sanitized_filename_wide(

@@ -21,15 +21,13 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
 #endif
 
-#if defined( HAVE_STRING_H ) || defined( WINAPI )
-#include <string.h>
-#endif
 
 #include "esedb_test_functions.h"
 #include "esedb_test_libcerror.h"
@@ -71,19 +69,19 @@ char esedb_test_long_value_expected_utf8_string[ 27 ] = "abcdefghijklmnopqrstuvw
 int esedb_test_long_value_initialize(
      void )
 {
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 #if defined( HAVE_ESEDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests                 = 2;
-	int number_of_memset_fail_tests                 = 1;
-	int test_number                                 = 0;
+	int number_of_malloc_fail_tests                          = 2;
+	int number_of_memset_fail_tests                          = 1;
+	int test_number                                          = 0;
 #endif
 
 	/* Test regular cases
@@ -551,20 +549,20 @@ on_error:
 int esedb_test_long_value_get_data_size(
      void )
 {
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size64_t data_size                              = 0;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	size64_t data_size                                       = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 #if defined( HAVE_ESEDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests                 = 10;
-	int number_of_memset_fail_tests                 = 1;
-	int test_number                                 = 0;
+	int number_of_malloc_fail_tests                          = 10;
+	int number_of_memset_fail_tests                          = 1;
+	int test_number                                          = 0;
 #endif
 
 	/* Initialize test
@@ -962,14 +960,14 @@ int esedb_test_long_value_get_data(
 {
 	uint8_t data[ 64 ];
 
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -1139,9 +1137,14 @@ int esedb_test_long_value_get_data(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          data,
+	          esedb_test_long_value_utf8_data,
+	          13 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( data, esedb_test_long_value_utf8_data, 13 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -1338,20 +1341,20 @@ int esedb_test_long_value_get_data_lzxpress(
 {
 	uint8_t data[ 64 ];
 
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size64_t data_size                              = 0;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	size64_t data_size                                       = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 #if defined( HAVE_ESEDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests                 = 10;
-	int number_of_memset_fail_tests                 = 1;
-	int test_number                                 = 0;
+	int number_of_malloc_fail_tests                          = 10;
+	int number_of_memset_fail_tests                          = 1;
+	int test_number                                          = 0;
 #endif
 
 	/* Initialize test
@@ -1608,9 +1611,14 @@ int esedb_test_long_value_get_data_lzxpress(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          data,
+	          (uint8_t *) esedb_test_long_value_expected_utf8_string,
+	          26 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( data, (uint8_t *) esedb_test_long_value_expected_utf8_string, 26 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -1731,15 +1739,15 @@ on_error:
 int esedb_test_long_value_get_number_of_data_segments(
      void )
 {
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	int number_of_data_segments                     = 0;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	int number_of_data_segments                              = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -2036,15 +2044,15 @@ on_error:
 int esedb_test_long_value_get_data_segment_size(
      void )
 {
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size_t data_size                                = 0;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	size_t data_size                                         = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -2364,14 +2372,14 @@ int esedb_test_long_value_get_data_segment(
 {
 	uint8_t data[ 64 ];
 
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -2511,9 +2519,14 @@ int esedb_test_long_value_get_data_segment(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          data,
+	          esedb_test_long_value_utf8_data,
+	          13 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( data, esedb_test_long_value_utf8_data, 13 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -2712,15 +2725,15 @@ on_error:
 int esedb_test_long_value_get_utf8_string_size(
      void )
 {
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size_t utf8_string_size                         = 0;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	size_t utf8_string_size                                  = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -3196,7 +3209,8 @@ int esedb_test_long_value_get_utf8_string(
 	 "error",
 	 error );
 
-	utf8_string = (char *) malloc( utf8_string_size );
+	utf8_string = (char *) memory_allocate(
+	                        utf8_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf8_string",
@@ -3213,12 +3227,18 @@ int esedb_test_long_value_get_utf8_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf8_string,
+	          expected_utf8_string,
+	          utf8_string_size );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "strcmp",
-	 strcmp( utf8_string, expected_utf8_string ),
+	 "result",
+	 result,
 	 0 );
 
-	free( utf8_string );
+	memory_free(
+	 utf8_string );
 
 	utf8_string = NULL;
 
@@ -3375,7 +3395,8 @@ int esedb_test_long_value_get_utf8_string(
 on_error:
 	if( utf8_string != NULL )
 	{
-		free( utf8_string );
+		memory_free(
+		 utf8_string );
 	}
 	if( error != NULL )
 	{
@@ -3422,15 +3443,15 @@ on_error:
 int esedb_test_long_value_get_utf16_string_size(
      void )
 {
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size_t utf16_string_size                        = 0;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	size_t utf16_string_size                                 = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -3906,7 +3927,8 @@ int esedb_test_long_value_get_utf16_string(
 	 "error",
 	 error );
 
-	utf16_string = (uint16_t *) malloc( sizeof( uint16_t ) * utf16_string_size );
+	utf16_string = (uint16_t *) memory_allocate(
+	                             sizeof( uint16_t ) * utf16_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf16_string",
@@ -3923,12 +3945,18 @@ int esedb_test_long_value_get_utf16_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf16_string,
+	          expected_utf16_string,
+	          28 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( utf16_string, expected_utf16_string, 28 ),
+	 "result",
+	 result,
 	 0 );
 
-	free( utf16_string );
+	memory_free(
+	 utf16_string );
 
 	utf16_string = NULL;
 
@@ -4085,7 +4113,8 @@ int esedb_test_long_value_get_utf16_string(
 on_error:
 	if( utf16_string != NULL )
 	{
-		free( utf16_string );
+		memory_free(
+		 utf16_string );
 	}
 	if( error != NULL )
 	{
@@ -4290,7 +4319,8 @@ int esedb_test_long_value_get_utf8_string_lzxpress(
 	 "error",
 	 error );
 
-	utf8_string = (char *) malloc( utf8_string_size );
+	utf8_string = (char *) memory_allocate(
+	                        utf8_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf8_string",
@@ -4307,12 +4337,18 @@ int esedb_test_long_value_get_utf8_string_lzxpress(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf8_string,
+	          expected_utf8_string,
+	          utf8_string_size );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "strcmp",
-	 strcmp( utf8_string, expected_utf8_string ),
+	 "result",
+	 result,
 	 0 );
 
-	free( utf8_string );
+	memory_free(
+	 utf8_string );
 
 	utf8_string = NULL;
 
@@ -4447,7 +4483,8 @@ int esedb_test_long_value_get_utf8_string_lzxpress(
 on_error:
 	if( utf8_string != NULL )
 	{
-		free( utf8_string );
+		memory_free(
+		 utf8_string );
 	}
 	if( error != NULL )
 	{
@@ -4655,7 +4692,8 @@ int esedb_test_long_value_get_utf16_string_lzxpress(
 	 "error",
 	 error );
 
-	utf16_string = (uint16_t *) malloc( sizeof( uint16_t ) * utf16_string_size );
+	utf16_string = (uint16_t *) memory_allocate(
+	                             sizeof( uint16_t ) * utf16_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf16_string",
@@ -4672,12 +4710,18 @@ int esedb_test_long_value_get_utf16_string_lzxpress(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf16_string,
+	          expected_utf16_lzxpress_string,
+	          sizeof( uint16_t ) * 27 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( utf16_string, expected_utf16_lzxpress_string, sizeof( uint16_t ) * 27 ),
+	 "result",
+	 result,
 	 0 );
 
-	free( utf16_string );
+	memory_free(
+	 utf16_string );
 
 	utf16_string = NULL;
 
@@ -4812,7 +4856,8 @@ int esedb_test_long_value_get_utf16_string_lzxpress(
 on_error:
 	if( utf16_string != NULL )
 	{
-		free( utf16_string );
+		memory_free(
+		 utf16_string );
 	}
 	if( error != NULL )
 	{

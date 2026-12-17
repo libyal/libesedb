@@ -91,7 +91,12 @@ int libesedb_page_header_initialize(
 		 "%s: unable to clear page header.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *page_header );
+
+		*page_header = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -254,7 +259,8 @@ int libesedb_page_header_read_data(
 	 */
 	if( has_extended_header != 0 )
 	{
-/* TODO store checksum into page header */
+	/* TODO store checksum into page header
+	 */
 	}
 	else
 	{
@@ -281,7 +287,8 @@ int libesedb_page_header_read_data(
 	{
 		if( has_extended_header != 0 )
 		{
-/* TODO print checksum from page header */
+			/* TODO print checksum from page header
+			 */
 
 			byte_stream_copy_to_uint64_little_endian(
 			 data,

@@ -846,7 +846,8 @@ int esedb_test_data_segment_read_element_data(
 	}
 #endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
 
-/* TODO test with libbfio_handle_read_buffer failing */
+	/* TODO test with libbfio_handle_read_buffer failing
+	 */
 
 	/* Clean up file IO handle
 	 */
@@ -1002,6 +1003,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
+#endif
 }
 

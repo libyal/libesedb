@@ -35,7 +35,8 @@
 extern "C" {
 #endif
 
-/* TODO add file history database support */
+/* TODO add file history database support
+ */
 
 enum DATABASE_TYPES
 {

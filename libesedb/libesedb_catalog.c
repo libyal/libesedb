@@ -25,11 +25,11 @@
 
 #include "libesedb_block_descriptor.h"
 #include "libesedb_block_tree.h"
+#include "libesedb_catalog.h"
+#include "libesedb_catalog_definition.h"
 #include "libesedb_data_definition.h"
 #include "libesedb_debug.h"
 #include "libesedb_definitions.h"
-#include "libesedb_catalog.h"
-#include "libesedb_catalog_definition.h"
 #include "libesedb_libbfio.h"
 #include "libesedb_libcdata.h"
 #include "libesedb_libcerror.h"
@@ -357,7 +357,8 @@ int libesedb_catalog_read_value_data(
 	if( ( catalog_definition->type != LIBESEDB_CATALOG_DEFINITION_TYPE_TABLE )
 	 && ( *table_definition == NULL ) )
 	{
-/* TODO add build-in table 1 support */
+		/* TODO add build-in table 1 support
+		 */
 #if defined( HAVE_DEBUG_OUTPUT )
 		if( libcnotify_verbose != 0 )
 		{
@@ -382,154 +383,157 @@ int libesedb_catalog_read_value_data(
 		}
 		catalog_definition = NULL;
 	}
-	else switch( catalog_definition->type )
+	else
 	{
-		case LIBESEDB_CATALOG_DEFINITION_TYPE_TABLE:
-			*table_definition = NULL;
+		switch( catalog_definition->type )
+		{
+			case LIBESEDB_CATALOG_DEFINITION_TYPE_TABLE:
+				*table_definition = NULL;
 
-			if( libesedb_table_definition_initialize(
-			     table_definition,
-			     catalog_definition,
-			     error ) != 1 )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
-				 "%s: unable to create table definition.",
-				 function );
+				if( libesedb_table_definition_initialize(
+				     table_definition,
+				     catalog_definition,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
+					 "%s: unable to create table definition.",
+					 function );
 
-				libesedb_table_definition_free(
-				 table_definition,
-				 NULL );
+					libesedb_table_definition_free(
+					 table_definition,
+					 NULL );
 
-				goto on_error;
-			}
-			catalog_definition = NULL;
+					goto on_error;
+				}
+				catalog_definition = NULL;
 
-			if( libcdata_array_append_entry(
-			     catalog->table_definition_array,
-			     &entry_index,
-			     (intptr_t *) *table_definition,
-			     error ) != 1 )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_APPEND_FAILED,
-				 "%s: unable to append table definition to table definition array.",
-				 function );
+				if( libcdata_array_append_entry(
+				     catalog->table_definition_array,
+				     &entry_index,
+				     (intptr_t *) *table_definition,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_APPEND_FAILED,
+					 "%s: unable to append table definition to table definition array.",
+					 function );
 
-				libesedb_table_definition_free(
-				 table_definition,
-				 NULL );
+					libesedb_table_definition_free(
+					 table_definition,
+					 NULL );
 
-				goto on_error;
-			}
-			break;
+					goto on_error;
+				}
+				break;
 
-		case LIBESEDB_CATALOG_DEFINITION_TYPE_COLUMN:
-			if( libesedb_table_definition_append_column_catalog_definition(
-			     *table_definition,
-			     catalog_definition,
-			     error ) != 1 )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_APPEND_FAILED,
-				 "%s: unable to append column catalog definition to table definition.",
-				 function );
+			case LIBESEDB_CATALOG_DEFINITION_TYPE_COLUMN:
+				if( libesedb_table_definition_append_column_catalog_definition(
+				     *table_definition,
+				     catalog_definition,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_APPEND_FAILED,
+					 "%s: unable to append column catalog definition to table definition.",
+					 function );
 
-				goto on_error;
-			}
-			catalog_definition = NULL;
+					goto on_error;
+				}
+				catalog_definition = NULL;
 
-			break;
+				break;
 
-		case LIBESEDB_CATALOG_DEFINITION_TYPE_INDEX:
-			if( libesedb_table_definition_append_index_catalog_definition(
-			     *table_definition,
-			     catalog_definition,
-			     error ) != 1 )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_APPEND_FAILED,
-				 "%s: unable to append index catalog definition to table definition.",
-				 function );
+			case LIBESEDB_CATALOG_DEFINITION_TYPE_INDEX:
+				if( libesedb_table_definition_append_index_catalog_definition(
+				     *table_definition,
+				     catalog_definition,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_APPEND_FAILED,
+					 "%s: unable to append index catalog definition to table definition.",
+					 function );
 
-				goto on_error;
-			}
-			catalog_definition = NULL;
+					goto on_error;
+				}
+				catalog_definition = NULL;
 
-			break;
+				break;
 
-		case LIBESEDB_CATALOG_DEFINITION_TYPE_LONG_VALUE:
-			if( libesedb_table_definition_set_long_value_catalog_definition(
-			     *table_definition,
-			     catalog_definition,
-			     error ) != 1 )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-				 "%s: unable to set long value catalog definition in table definition.",
-				 function );
+			case LIBESEDB_CATALOG_DEFINITION_TYPE_LONG_VALUE:
+				if( libesedb_table_definition_set_long_value_catalog_definition(
+				     *table_definition,
+				     catalog_definition,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+					 "%s: unable to set long value catalog definition in table definition.",
+					 function );
 
-				goto on_error;
-			}
-			catalog_definition = NULL;
+					goto on_error;
+				}
+				catalog_definition = NULL;
 
-			break;
+				break;
 
-		case LIBESEDB_CATALOG_DEFINITION_TYPE_CALLBACK:
-			if( libesedb_table_definition_set_callback_catalog_definition(
-			     *table_definition,
-			     catalog_definition,
-			     error ) != 1 )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
-				 "%s: unable to set callback catalog definition in table definition.",
-				 function );
+			case LIBESEDB_CATALOG_DEFINITION_TYPE_CALLBACK:
+				if( libesedb_table_definition_set_callback_catalog_definition(
+				     *table_definition,
+				     catalog_definition,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_SET_FAILED,
+					 "%s: unable to set callback catalog definition in table definition.",
+					 function );
 
-				goto on_error;
-			}
-			catalog_definition = NULL;
+					goto on_error;
+				}
+				catalog_definition = NULL;
 
-			break;
+				break;
 
-		default:
+			default:
 #if defined( HAVE_DEBUG_OUTPUT )
-			if( libcnotify_verbose != 0 )
-			{
-				libcnotify_printf(
-				 "%s: unsupported catalog definition type: %" PRIu16 ".\n",
-				 function,
-				 catalog_definition->type );
-			}
+				if( libcnotify_verbose != 0 )
+				{
+					libcnotify_printf(
+					 "%s: unsupported catalog definition type: %" PRIu16 ".\n",
+					 function,
+					 catalog_definition->type );
+				}
 #endif
-			if( libesedb_catalog_definition_free(
-			     &catalog_definition,
-			     error ) != 1 )
-			{
-				libcerror_error_set(
-				 error,
-				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
-				 "%s: unable to free catalog definition.",
-				 function );
+				if( libesedb_catalog_definition_free(
+				     &catalog_definition,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+					 "%s: unable to free catalog definition.",
+					 function );
 
-				goto on_error;
-			}
-			catalog_definition = NULL;
+					goto on_error;
+				}
+				catalog_definition = NULL;
 
-			break;
+				break;
+		}
 	}
 	return( 1 );
 
@@ -1085,10 +1089,10 @@ int libesedb_catalog_get_table_definition_by_name(
 			return( -1 );
 		}
 		result = libesedb_catalog_definition_compare_name(
-			  safe_table_definition->table_catalog_definition,
-			  table_name,
-			  table_name_size,
-			  error );
+		          safe_table_definition->table_catalog_definition,
+		          table_name,
+		          table_name_size,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1224,10 +1228,10 @@ int libesedb_catalog_get_table_definition_by_utf8_name(
 			return( -1 );
 		}
 		result = libesedb_catalog_definition_compare_name_with_utf8_string(
-			  safe_table_definition->table_catalog_definition,
-			  utf8_string,
-			  utf8_string_length,
-			  error );
+		          safe_table_definition->table_catalog_definition,
+		          utf8_string,
+		          utf8_string_length,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1365,10 +1369,10 @@ int libesedb_catalog_get_table_definition_by_utf16_name(
 			return( -1 );
 		}
 		result = libesedb_catalog_definition_compare_name_with_utf16_string(
-			  safe_table_definition->table_catalog_definition,
-			  utf16_string,
-			  utf16_string_length,
-			  error );
+		          safe_table_definition->table_catalog_definition,
+		          utf16_string,
+		          utf16_string_length,
+		          error );
 
 		if( result == -1 )
 		{

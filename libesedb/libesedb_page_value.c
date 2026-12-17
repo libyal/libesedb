@@ -84,7 +84,12 @@ int libesedb_page_value_initialize(
 		 "%s: unable to clear page value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *page_value );
+
+		*page_value = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

@@ -31,9 +31,9 @@
 #include "libesedb_libfcache.h"
 #include "libesedb_libfdata.h"
 #include "libesedb_page.h"
-#include "libesedb_page_value.h"
 #include "libesedb_page_tree.h"
 #include "libesedb_page_tree_value.h"
+#include "libesedb_page_value.h"
 #include "libesedb_space_tree.h"
 #include "libesedb_space_tree_value.h"
 
@@ -375,9 +375,9 @@ int libesedb_space_tree_read_values_from_page(
 	}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-        /* Use a local cache to prevent cache invalidation of the page
-         * when reading child pages.
-         */
+	/* Use a local cache to prevent cache invalidation of the page
+	 * when reading child pages.
+	 */
 	if( libfcache_cache_initialize(
 	     &child_page_cache,
 	     1,
@@ -566,7 +566,8 @@ int libesedb_space_tree_read_values_from_page(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 #if ( SIZEOF_INT <= 4 )
 			if( ( child_page_number < 1 )
 			 || ( child_page_number > (uint32_t) INT_MAX ) )
@@ -753,9 +754,9 @@ int libesedb_space_tree_read_file_io_handle(
 
 		return( -1 );
 	}
-        /* Use a local cache to prevent cache invalidation of the root page
-         * when reading child pages.
-         */
+	/* Use a local cache to prevent cache invalidation of the root page
+	 * when reading child pages.
+	 */
 	if( libfcache_cache_initialize(
 	     &root_page_cache,
 	     1,

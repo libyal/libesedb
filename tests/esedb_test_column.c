@@ -1004,7 +1004,7 @@ on_error:
 
 #if defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT )
 
-#endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
+#endif
 
 /* The main program
  */
@@ -1230,7 +1230,8 @@ on_error:
 		 &io_handle,
 		 NULL );
 	}
-#endif
+#endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
+
 	return( EXIT_FAILURE );
 }
 

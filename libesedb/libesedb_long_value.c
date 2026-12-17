@@ -743,7 +743,8 @@ int libesedb_long_value_get_record_value(
 		/* The record value takes over management of data
 		 */
 #if defined( __clang_analyzer__ )
-		free( data );
+		memory_free(
+		 data );
 #endif
 		data = NULL;
 	}
@@ -904,7 +905,8 @@ int libesedb_long_value_get_data_segment(
 	}
 	internal_long_value = (libesedb_internal_long_value_t *) long_value;
 
-/* TODO return uncompressed data */
+	/* TODO return uncompressed data
+	 */
 	if( libfdata_list_get_element_value_by_index(
 	     internal_long_value->data_segments_list,
 	     (intptr_t *) internal_long_value->file_io_handle,

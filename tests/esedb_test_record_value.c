@@ -21,15 +21,13 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
 #endif
 
-#if defined( HAVE_STRING_H ) || defined( WINAPI )
-#include <string.h>
-#endif
 
 #include "esedb_test_libcerror.h"
 #include "esedb_test_libesedb.h"
@@ -76,14 +74,14 @@ uint8_t esedb_test_record_value_expected_utf8_lzxpress_string[ 40 ] = {
 int esedb_test_record_value_get_utf8_string_size(
      void )
 {
-	libfvalue_value_t *value                   = NULL;
-	libcerror_error_t *error                  = NULL;
-	size_t utf8_string_size                   = 0;
-	int result                                = 0;
+	libfvalue_value_t *value        = NULL;
+	libcerror_error_t *error        = NULL;
+	size_t utf8_string_size         = 0;
+	int result                      = 0;
 
 #if defined( HAVE_ESEDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests           = 2;
-	int test_number                           = 0;
+	int number_of_malloc_fail_tests = 2;
+	int test_number                 = 0;
 #endif
 
 	/* Initialize test
@@ -487,8 +485,8 @@ int esedb_test_record_value_get_utf8_string(
 	 "error",
 	 error );
 
-	utf8_string = (uint8_t *) malloc(
-	                         sizeof( uint8_t ) * utf8_string_size );
+	utf8_string = (uint8_t *) memory_allocate(
+	                           sizeof( uint8_t ) * utf8_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf8_string",
@@ -507,9 +505,14 @@ int esedb_test_record_value_get_utf8_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf8_string,
+	          expected_utf8_string,
+	          utf8_string_size );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "strcmp",
-	 strcmp( (char *) utf8_string, expected_utf8_string ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -604,7 +607,7 @@ int esedb_test_record_value_get_utf8_string(
 	libcerror_error_free(
 	 &error );
 
-	free(
+	memory_free(
 	 utf8_string );
 
 	utf8_string = NULL;
@@ -696,8 +699,8 @@ int esedb_test_record_value_get_utf8_string(
 	 "error",
 	 error );
 
-	utf8_string = (uint8_t *) malloc(
-	                         sizeof( uint8_t ) * utf8_string_size );
+	utf8_string = (uint8_t *) memory_allocate(
+	                           sizeof( uint8_t ) * utf8_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf8_string",
@@ -714,16 +717,21 @@ int esedb_test_record_value_get_utf8_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          (uint8_t *) utf8_string,
+	          esedb_test_record_value_expected_utf8_lzxpress_string,
+	          sizeof( uint8_t ) * 40 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( (uint8_t *) utf8_string, esedb_test_record_value_expected_utf8_lzxpress_string, sizeof( uint8_t ) * 40 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
 
-	free(
+	memory_free(
 	 utf8_string );
 
 	utf8_string = NULL;
@@ -752,7 +760,7 @@ int esedb_test_record_value_get_utf8_string(
 on_error:
 	if( utf8_string != NULL )
 	{
-		free(
+		memory_free(
 		 utf8_string );
 	}
 	if( error != NULL )
@@ -775,10 +783,10 @@ on_error:
 int esedb_test_record_value_get_utf16_string_size(
      void )
 {
-	libfvalue_value_t *value                    = NULL;
-	libcerror_error_t *error                   = NULL;
-	size_t utf16_string_size                   = 0;
-	int result                                 = 0;
+	libfvalue_value_t *value = NULL;
+	libcerror_error_t *error = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
 
 	/* Initialize test
 	 */
@@ -1104,8 +1112,8 @@ int esedb_test_record_value_get_utf16_string(
 	 "error",
 	 error );
 
-	utf16_string = (uint16_t *) malloc(
-	                          sizeof( uint16_t ) * utf16_string_size );
+	utf16_string = (uint16_t *) memory_allocate(
+	                             sizeof( uint16_t ) * utf16_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf16_string",
@@ -1124,9 +1132,14 @@ int esedb_test_record_value_get_utf16_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf16_string,
+	          expected_utf16_string,
+	          sizeof( uint16_t ) * 14 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( utf16_string, expected_utf16_string, sizeof( uint16_t ) * 14 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -1221,7 +1234,7 @@ int esedb_test_record_value_get_utf16_string(
 	libcerror_error_free(
 	 &error );
 
-	free(
+	memory_free(
 	 utf16_string );
 
 	utf16_string = NULL;
@@ -1313,8 +1326,8 @@ int esedb_test_record_value_get_utf16_string(
 	 "error",
 	 error );
 
-	utf16_string = (uint16_t *) malloc(
-	                          sizeof( uint16_t ) * utf16_string_size );
+	utf16_string = (uint16_t *) memory_allocate(
+	                             sizeof( uint16_t ) * utf16_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf16_string",
@@ -1331,16 +1344,21 @@ int esedb_test_record_value_get_utf16_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf16_string,
+	          expected_utf16_lzxpress_string,
+	          sizeof( uint16_t ) * 14 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp",
-	 memcmp( utf16_string, expected_utf16_lzxpress_string, sizeof( uint16_t ) * 14 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
 
-	free(
+	memory_free(
 	 utf16_string );
 
 	utf16_string = NULL;
@@ -1369,7 +1387,7 @@ int esedb_test_record_value_get_utf16_string(
 on_error:
 	if( utf16_string != NULL )
 	{
-		free(
+		memory_free(
 		 utf16_string );
 	}
 	if( error != NULL )

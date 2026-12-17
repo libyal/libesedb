@@ -106,7 +106,12 @@ int libesedb_catalog_definition_initialize(
 		 "%s: unable to clear catalog definition.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *catalog_definition );
+
+		*catalog_definition = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -728,7 +733,7 @@ int libesedb_catalog_definition_read_data(
 					if( data_type_size > 0 )
 					{
 						catalog_definition->name = (uint8_t *) memory_allocate(
-										        sizeof( uint8_t ) * data_type_size );
+						                                        sizeof( uint8_t ) * data_type_size );
 
 						if( catalog_definition->name == NULL )
 						{
@@ -847,7 +852,7 @@ int libesedb_catalog_definition_read_data(
 							 data_type_number,
 							 catalog_definition->name_string );
 						}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 					}
 #if defined( HAVE_DEBUG_OUTPUT )
 					else if( libcnotify_verbose != 0 )
@@ -884,7 +889,7 @@ int libesedb_catalog_definition_read_data(
 						}
 					}
 					break;
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 				case 130:
 					if( data_type_size > 0 )
@@ -1010,7 +1015,7 @@ int libesedb_catalog_definition_read_data(
 							memory_free(
 							 value_string );
 						}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 					}
 #if defined( HAVE_DEBUG_OUTPUT )
 					else if( libcnotify_verbose != 0 )
@@ -1027,7 +1032,7 @@ int libesedb_catalog_definition_read_data(
 					if( data_type_size > 0 )
 					{
 						catalog_definition->default_value = (uint8_t *) memory_allocate(
-												 sizeof( uint8_t ) * data_type_size );
+						                                                 sizeof( uint8_t ) * data_type_size );
 
 						if( catalog_definition->default_value == NULL )
 						{
@@ -1207,7 +1212,7 @@ int libesedb_catalog_definition_read_data(
 						}
 					}
 					break;
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 				default:
 #if defined( HAVE_DEBUG_OUTPUT )
@@ -1232,7 +1237,8 @@ int libesedb_catalog_definition_read_data(
 							 data_type_number );
 						}
 					}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 					break;
 			}
 			if( data_type_size > 0 )
@@ -1815,14 +1821,15 @@ int libesedb_catalog_definition_compare_name_with_utf8_string(
 
 		return( -1 );
 	}
-/* TODO use ascii codepage */
+	/* TODO use ascii codepage
+	 */
 	result = libuna_utf8_string_compare_with_byte_stream(
-		  utf8_string,
-		  utf8_string_length,
-		  catalog_definition->name,
-		  catalog_definition->name_size,
-		  LIBUNA_CODEPAGE_WINDOWS_1252,
-		  error );
+	          utf8_string,
+	          utf8_string_length,
+	          catalog_definition->name,
+	          catalog_definition->name_size,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          error );
 
 	if( result == -1 )
 	{
@@ -1872,14 +1879,15 @@ int libesedb_catalog_definition_compare_name_with_utf16_string(
 
 		return( -1 );
 	}
-/* TODO use ascii codepage */
+	/* TODO use ascii codepage
+	 */
 	result = libuna_utf16_string_compare_with_byte_stream(
-		  utf16_string,
-		  utf16_string_length,
-		  catalog_definition->name,
-		  catalog_definition->name_size,
-		  LIBUNA_CODEPAGE_WINDOWS_1252,
-		  error );
+	          utf16_string,
+	          utf16_string_length,
+	          catalog_definition->name,
+	          catalog_definition->name_size,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          error );
 
 	if( result == -1 )
 	{

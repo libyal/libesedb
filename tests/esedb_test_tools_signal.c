@@ -75,7 +75,8 @@ on_error:
 
 #if defined( _MSC_VER )
 
-	/* TODO add tests for esedbtools_signal_initialize_memory_debug */
+	/* TODO add tests for esedbtools_signal_initialize_memory_debug
+	 */
 
 #endif /* defined( _MSC_VER ) */
 
@@ -191,7 +192,8 @@ int main(
 
 #if defined( _MSC_VER )
 
-	/* TODO add tests for esedbtools_signal_initialize_memory_debug */
+	/* TODO add tests for esedbtools_signal_initialize_memory_debug
+	 */
 
 #endif /* defined( _MSC_VER ) */
 

@@ -561,7 +561,8 @@ int esedb_test_catalog_definition_read_data(
 	}
 #endif /* defined( OPTIMIZATION_DISABLED ) */
 
-/* TODO test catalog definition with default_value */
+	/* TODO test catalog definition with default_value
+	 */
 
 #endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
 

@@ -27,8 +27,8 @@
 #include "libesedb_libcerror.h"
 #include "libesedb_libcnotify.h"
 #include "libesedb_libfvalue.h"
-#include "libesedb_value_data_handle.h"
 #include "libesedb_unused.h"
+#include "libesedb_value_data_handle.h"
 
 /* Retrieves the number of value entries
  * Return if successful or -1 on error

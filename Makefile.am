@@ -72,9 +72,9 @@ DISTCLEANFILES = \
 	config.log \
 	libesedb.pc \
 	libesedb.spec \
+	po/Makevars \
 	Makefile \
-	Makefile.in \
-	po/Makevars
+	Makefile.in
 
 pkgconfigdir = $(libdir)/pkgconfig
 

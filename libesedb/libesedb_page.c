@@ -270,7 +270,8 @@ int libesedb_page_calculate_checksums(
 
 		return( -1 );
 	}
-/* TODO for now don't bother calculating checksums for uninitialized pages */
+	/* TODO for now don't bother calculating checksums for uninitialized pages
+	 */
 
 	if( ( page_data[ 0 ] == 0 )
 	 && ( page_data[ 1 ] == 0 )
@@ -282,7 +283,8 @@ int libesedb_page_calculate_checksums(
 	if( ( io_handle->format_revision >= LIBESEDB_FORMAT_REVISION_EXTENDED_PAGE_HEADER )
 	 && ( io_handle->page_size >= 16384 ) )
 	{
-/* TODO calculate checksum */
+	/* TODO calculate checksum
+	 */
 	}
 	else if( ( io_handle->format_revision >= LIBESEDB_FORMAT_REVISION_NEW_RECORD_FORMAT )
 	      && ( ( page->header->flags & LIBESEDB_PAGE_FLAG_IS_NEW_RECORD_FORMAT ) != 0 ) )
@@ -470,7 +472,7 @@ int libesedb_page_read_tags(
 		{
 			page_value->flags  = 0;
 			page_value->offset = page_tag_offset & 0x7fff;
-			page_value->size   = page_tag_size & 0x7fff;;
+			page_value->size   = page_tag_size & 0x7fff;
 		}
 		else
 		{
@@ -808,19 +810,20 @@ int libesedb_page_read_values(
 			 "%s: page value: %" PRIu16 " data:\n",
 			 function,
 			 page_tags_index );
-/* TODO consider changing to libcnotify_print_data_truncated with trailing ... or equivalent */
+			/* TODO consider changing to libcnotify_print_data_truncated with trailing ... or equivalent
+			 */
 			libcnotify_print_data(
 			 page_value->data,
 			 debug_size,
 			 LIBCNOTIFY_PRINT_DATA_FLAG_GROUP_DATA );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 	}
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		"\n" );
+		 "\n" );
 	}
 #endif
 	return( 1 );
@@ -987,7 +990,7 @@ int libesedb_page_read_file_io_handle(
 	{
 		if( page->header->xor32_checksum != calculated_xor32_checksum )
 		{
-#ifdef TODO
+#if defined( TODO )
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_INPUT,
@@ -1007,11 +1010,11 @@ int libesedb_page_read_file_io_handle(
 				 page->header->xor32_checksum,
 				 calculated_xor32_checksum );
 			}
-#endif
+#endif /* defined( TODO ) */
 		}
 		if( page->header->ecc32_checksum != calculated_ecc32_checksum )
 		{
-#ifdef TODO
+#if defined( TODO )
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_INPUT,
@@ -1031,7 +1034,7 @@ int libesedb_page_read_file_io_handle(
 				 page->header->ecc32_checksum,
 				 calculated_ecc32_checksum );
 			}
-#endif
+#endif /* defined( TODO ) */
 		}
 	}
 	if( libesedb_page_read_values(

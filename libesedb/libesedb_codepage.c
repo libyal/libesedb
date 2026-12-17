@@ -104,5 +104,5 @@ const char *libesedb_codepage_get_description(
 	 ( libesedb_codepages[ iterator ] ).description );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 

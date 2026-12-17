@@ -62,7 +62,7 @@ void esedbexport_signal_handler(
       esedbtools_signal_t signal ESEDBTOOLS_ATTRIBUTE_UNUSED )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "esedbexport_signal_handler";
+	static char *function    = "esedbexport_signal_handler";
 
 	ESEDBTOOLS_UNREFERENCED_PARAMETER( signal )
 
@@ -163,7 +163,7 @@ int main( int argc, char * const argv[] )
 		goto on_error;
 	}
 	if( esedbtools_output_initialize(
-             _IONBF,
+	     _IONBF,
 	     &error ) != 1 )
 	{
 		fprintf(
@@ -334,9 +334,9 @@ int main( int argc, char * const argv[] )
 	if( option_export_mode != NULL )
 	{
 		result = export_handle_set_export_mode(
-			  esedbexport_export_handle,
-			  option_export_mode,
-			  &error );
+		          esedbexport_export_handle,
+		          option_export_mode,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -423,7 +423,7 @@ int main( int argc, char * const argv[] )
 	 stdout,
 	 "Opening file.\n" );
 
-#ifdef TODO_SIGNAL_ABORT
+#if defined( TODO_SIGNAL_ABORT )
 	if( esedbtools_signal_attach(
 	     esedbexport_signal_handler,
 	     &error ) != 1 )
@@ -465,7 +465,7 @@ int main( int argc, char * const argv[] )
 
 		goto on_error;
 	}
-#ifdef TODO_SIGNAL_ABORT
+#if defined( TODO_SIGNAL_ABORT )
 	if( esedbtools_signal_detach(
 	     &error ) != 1 )
 	{
@@ -534,7 +534,7 @@ int main( int argc, char * const argv[] )
 			fprintf(
 			 stdout,
 			 "Export failed no such table: %" PRIs_SYSTEM ".\n",
-                         option_table_name );
+			 option_table_name );
 
 			return( EXIT_FAILURE );
 		}

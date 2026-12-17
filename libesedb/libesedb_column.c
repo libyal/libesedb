@@ -113,7 +113,10 @@ int libesedb_column_initialize(
 		 "%s: unable to clear column.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_column );
+
+		return( -1 );
 	}
 	internal_column->io_handle          = io_handle;
 	internal_column->catalog_definition = catalog_definition;

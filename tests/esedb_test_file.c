@@ -1452,6 +1452,811 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libesedb_file_get_format_version function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_file_get_format_version(
+     libesedb_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	uint32_t format_revision = 0;
+	uint32_t format_version  = 0;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libesedb_file_get_format_version(
+	          file,
+	          &format_version,
+	          &format_revision,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libesedb_file_get_format_version(
+	          NULL,
+	          &format_version,
+	          &format_revision,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_format_version(
+	          file,
+	          NULL,
+	          &format_revision,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_format_version(
+	          file,
+	          &format_version,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libesedb_file_get_creation_format_version function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_file_get_creation_format_version(
+     libesedb_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	uint32_t format_revision = 0;
+	uint32_t format_version  = 0;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libesedb_file_get_creation_format_version(
+	          file,
+	          &format_version,
+	          &format_revision,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libesedb_file_get_creation_format_version(
+	          NULL,
+	          &format_version,
+	          &format_revision,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_creation_format_version(
+	          file,
+	          NULL,
+	          &format_revision,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_creation_format_version(
+	          file,
+	          &format_version,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libesedb_file_get_database_state function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_file_get_database_state(
+     libesedb_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	uint32_t database_state  = 0;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libesedb_file_get_database_state(
+	          file,
+	          &database_state,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libesedb_file_get_database_state(
+	          NULL,
+	          &database_state,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_database_state(
+	          file,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libesedb_file_get_table function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_file_get_table(
+     libesedb_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	libesedb_table_t *table  = NULL;
+	int number_of_tables     = 0;
+	int result               = 0;
+
+	result = libesedb_file_get_number_of_tables(
+	          file,
+	          &number_of_tables,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	if( number_of_tables > 0 )
+	{
+		result = libesedb_file_get_table(
+		          file,
+		          0,
+		          &table,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		ESEDB_TEST_ASSERT_IS_NOT_NULL(
+		 "table",
+		 table );
+
+		ESEDB_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+
+		result = libesedb_table_free(
+		          &table,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		ESEDB_TEST_ASSERT_IS_NULL(
+		 "table",
+		 table );
+
+		ESEDB_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
+	}
+	/* Test error cases
+	 */
+	result = libesedb_file_get_table(
+	          NULL,
+	          0,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_table(
+	          file,
+	          -1,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_table(
+	          file,
+	          0,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( table != NULL )
+	{
+		libesedb_table_free(
+		 &table,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libesedb_file_get_table_by_utf8_name function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_file_get_table_by_utf8_name(
+     libesedb_file_t *file )
+{
+	uint8_t utf8_name[ 256 ];
+
+	libcerror_error_t *error = NULL;
+	libesedb_table_t *table  = NULL;
+	size_t utf8_name_size    = 0;
+	int number_of_tables     = 0;
+	int result               = 0;
+
+	result = libesedb_file_get_number_of_tables(
+	          file,
+	          &number_of_tables,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test regular cases
+	 */
+	if( number_of_tables > 0 )
+	{
+		result = libesedb_file_get_table(
+		          file,
+		          0,
+		          &table,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libesedb_table_get_utf8_name_size(
+		          table,
+		          &utf8_name_size,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		if( ( utf8_name_size > 1 )
+		 && ( utf8_name_size <= 256 ) )
+		{
+			result = libesedb_table_get_utf8_name(
+			          table,
+			          utf8_name,
+			          utf8_name_size,
+			          &error );
+
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			result = libesedb_table_free(
+			          &table,
+			          &error );
+
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			result = libesedb_file_get_table_by_utf8_name(
+			          file,
+			          utf8_name,
+			          utf8_name_size - 1,
+			          &table,
+			          &error );
+
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "table",
+			 table );
+
+			ESEDB_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+		}
+		result = libesedb_table_free(
+		          &table,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	/* Test non-existent table name
+	 */
+	result = libesedb_file_get_table_by_utf8_name(
+	          file,
+	          (const uint8_t *) "__nonexistent_table__",
+	          21,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "table",
+	 table );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libesedb_file_get_table_by_utf8_name(
+	          NULL,
+	          (const uint8_t *) "test",
+	          4,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_table_by_utf8_name(
+	          file,
+	          NULL,
+	          4,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_table_by_utf8_name(
+	          file,
+	          (const uint8_t *) "test",
+	          4,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( table != NULL )
+	{
+		libesedb_table_free(
+		 &table,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libesedb_file_get_table_by_utf16_name function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_file_get_table_by_utf16_name(
+     libesedb_file_t *file )
+{
+	uint16_t utf16_missing[ 4 ];
+	uint16_t utf16_name[ 256 ];
+
+	libcerror_error_t *error = NULL;
+	libesedb_table_t *table  = NULL;
+	size_t utf16_name_size   = 0;
+	int number_of_tables     = 0;
+	int result               = 0;
+
+	utf16_missing[ 0 ] = (uint16_t) '_';
+	utf16_missing[ 1 ] = (uint16_t) 'n';
+	utf16_missing[ 2 ] = (uint16_t) 'o';
+	utf16_missing[ 3 ] = 0;
+
+	result = libesedb_file_get_number_of_tables(
+	          file,
+	          &number_of_tables,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test regular cases
+	 */
+	if( number_of_tables > 0 )
+	{
+		result = libesedb_file_get_table(
+		          file,
+		          0,
+		          &table,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libesedb_table_get_utf16_name_size(
+		          table,
+		          &utf16_name_size,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		if( ( utf16_name_size > 1 )
+		 && ( utf16_name_size <= 256 ) )
+		{
+			result = libesedb_table_get_utf16_name(
+			          table,
+			          utf16_name,
+			          utf16_name_size,
+			          &error );
+
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			result = libesedb_table_free(
+			          &table,
+			          &error );
+
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			result = libesedb_file_get_table_by_utf16_name(
+			          file,
+			          utf16_name,
+			          utf16_name_size - 1,
+			          &table,
+			          &error );
+
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "table",
+			 table );
+
+			ESEDB_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+		}
+		result = libesedb_table_free(
+		          &table,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	/* Test non-existent table name
+	 */
+	result = libesedb_file_get_table_by_utf16_name(
+	          file,
+	          utf16_missing,
+	          3,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "table",
+	 table );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libesedb_file_get_table_by_utf16_name(
+	          NULL,
+	          utf16_missing,
+	          3,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_table_by_utf16_name(
+	          file,
+	          NULL,
+	          3,
+	          &table,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_get_table_by_utf16_name(
+	          file,
+	          utf16_missing,
+	          3,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( table != NULL )
+	{
+		libesedb_table_free(
+		 &table,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -1550,9 +2355,9 @@ int main(
 		 result,
 		 1 );
 
-	        ESEDB_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		ESEDB_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 
 		result = libesedb_check_file_signature_file_io_handle(
 		          file_io_handle,
@@ -1624,7 +2429,8 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT )
 
-		/* TODO: add tests for libesedb_file_open_read */
+		/* TODO: add tests for libesedb_file_open_read
+		 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
 
@@ -1633,9 +2439,20 @@ int main(
 		 esedb_test_file_get_type,
 		 file );
 
-		/* TODO: add tests for libesedb_file_get_format_version */
+		ESEDB_TEST_RUN_WITH_ARGS(
+		 "libesedb_file_get_format_version",
+		 esedb_test_file_get_format_version,
+		 file );
 
-		/* TODO: add tests for libesedb_file_get_creation_format_version */
+		ESEDB_TEST_RUN_WITH_ARGS(
+		 "libesedb_file_get_creation_format_version",
+		 esedb_test_file_get_creation_format_version,
+		 file );
+
+		ESEDB_TEST_RUN_WITH_ARGS(
+		 "libesedb_file_get_database_state",
+		 esedb_test_file_get_database_state,
+		 file );
 
 		ESEDB_TEST_RUN_WITH_ARGS(
 		 "libesedb_file_get_page_size",
@@ -1647,11 +2464,20 @@ int main(
 		 esedb_test_file_get_number_of_tables,
 		 file );
 
-		/* TODO: add tests for libesedb_file_get_table */
+		ESEDB_TEST_RUN_WITH_ARGS(
+		 "libesedb_file_get_table",
+		 esedb_test_file_get_table,
+		 file );
 
-		/* TODO: add tests for libesedb_file_get_table_by_utf8_name */
+		ESEDB_TEST_RUN_WITH_ARGS(
+		 "libesedb_file_get_table_by_utf8_name",
+		 esedb_test_file_get_table_by_utf8_name,
+		 file );
 
-		/* TODO: add tests for libesedb_file_get_table_by_utf16_name */
+		ESEDB_TEST_RUN_WITH_ARGS(
+		 "libesedb_file_get_table_by_utf16_name",
+		 esedb_test_file_get_table_by_utf16_name,
+		 file );
 
 		/* Clean up
 		 */
@@ -1684,12 +2510,12 @@ int main(
 		 1 );
 
 		ESEDB_TEST_ASSERT_IS_NULL(
-	         "file_io_handle",
-	         file_io_handle );
+		 "file_io_handle",
+		 file_io_handle );
 
-	        ESEDB_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		ESEDB_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 	}
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 

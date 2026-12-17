@@ -41,7 +41,7 @@ enum SRUMDB_KNOWN_COLUMN_TYPES
 {
 	SRUMDB_KNOWN_COLUMN_TYPE_UNDEFINED,
 	SRUMDB_KNOWN_COLUMN_TYPE_FILETIME,
-	SRUMDB_KNOWN_COLUMN_TYPE_FLOATINGTIME,
+	SRUMDB_KNOWN_COLUMN_TYPE_FLOATINGTIME
 };
 
 /* Exports the values in a {%GUID%} table record
@@ -218,29 +218,29 @@ int srumdb_export_record_guid(
 		if( known_column_type == SRUMDB_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = export_filetime(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == SRUMDB_KNOWN_COLUMN_TYPE_FLOATINGTIME )
 		{
 			result = export_floatingtime(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == SRUMDB_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_iterator,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_iterator,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{

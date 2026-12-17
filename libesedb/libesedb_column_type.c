@@ -87,5 +87,5 @@ const char *libesedb_column_type_get_description(
 	 ( libesedb_column_types[ iterator ] ).description );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 

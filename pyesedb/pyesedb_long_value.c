@@ -36,7 +36,8 @@
 
 PyMethodDef pyesedb_long_value_object_methods[] = {
 
-	/* Functions to access the data */
+	/* Functions to access the data
+	 */
 
 	{ "get_data",
 	  (PyCFunction) pyesedb_long_value_get_data,
@@ -330,6 +331,8 @@ PyObject *pyesedb_long_value_get_data(
 	size64_t data_size       = 0;
 	int result               = 0;
 
+	PYESEDB_UNREFERENCED_PARAMETER( arguments )
+
 	if( pyesedb_long_value == NULL )
 	{
 		PyErr_Format(
@@ -393,10 +396,10 @@ PyObject *pyesedb_long_value_get_data(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libesedb_long_value_get_data(
-		  pyesedb_long_value->long_value,
-		  data,
-		  data_size,
-		  &error );
+	          pyesedb_long_value->long_value,
+	          data,
+	          data_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -415,12 +418,12 @@ PyObject *pyesedb_long_value_get_data(
 	}
 #if PY_MAJOR_VERSION >= 3
 	string_object = PyBytes_FromStringAndSize(
-			 (char *) data,
-			 (Py_ssize_t) data_size );
+	                 (char *) data,
+	                 (Py_ssize_t) data_size );
 #else
 	string_object = PyString_FromStringAndSize(
-			 (char *) data,
-			 (Py_ssize_t) data_size );
+	                 (char *) data,
+	                 (Py_ssize_t) data_size );
 #endif
 	PyMem_Free(
 	 data );
@@ -449,6 +452,8 @@ PyObject *pyesedb_long_value_get_data_as_string(
 	static char *function    = "pyesedb_long_value_get_data_as_string";
 	size_t value_string_size = 0;
 	int result               = 0;
+
+	PYESEDB_UNREFERENCED_PARAMETER( arguments )
 
 	if( pyesedb_long_value == NULL )
 	{
@@ -504,10 +509,10 @@ PyObject *pyesedb_long_value_get_data_as_string(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libesedb_long_value_get_utf8_string(
-		  pyesedb_long_value->long_value,
-		  value_string,
-		  value_string_size,
-		  &error );
+	          pyesedb_long_value->long_value,
+	          value_string,
+	          value_string_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -529,9 +534,9 @@ PyObject *pyesedb_long_value_get_data_as_string(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) value_string,
-			 (Py_ssize_t) value_string_size - 1,
-			 NULL );
+	                 (char *) value_string,
+	                 (Py_ssize_t) value_string_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 value_string );

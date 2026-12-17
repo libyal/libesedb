@@ -34,9 +34,9 @@
 #include "libesedb_libfcache.h"
 #include "libesedb_libfdata.h"
 #include "libesedb_page.h"
-#include "libesedb_page_value.h"
 #include "libesedb_page_tree.h"
 #include "libesedb_page_tree_value.h"
+#include "libesedb_page_value.h"
 
 /* Creates a database
  * Make sure the value database is referencing, is set to NULL
@@ -397,7 +397,8 @@ int libesedb_database_read_values_from_leaf_page(
 
 			goto on_error;
 		}
-/* TODO implement */
+		/* TODO implement
+		 */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 		if( libcnotify_verbose != 0 )

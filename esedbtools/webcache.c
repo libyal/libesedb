@@ -237,20 +237,20 @@ int webcache_export_record_container(
 		if( known_column_type == WEBCACHE_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = export_filetime(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == WEBCACHE_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_iterator,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_iterator,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{
@@ -441,7 +441,8 @@ int webcache_export_record_containers(
 				          _SYSTEM_STRING( "RequestHeaders" ),
 				          14 ) == 0 )
 				{
-/* TODO */
+				/* TODO
+				 */
 				}
 			}
 			else if( column_name_size == 16 )
@@ -451,8 +452,10 @@ int webcache_export_record_containers(
 				     _SYSTEM_STRING( "ResponseHeaders" ),
 				     15 ) == 0 )
 				{
-/* TODO contains property sheets for History table */
-/* TODO contains an ASCII string for the Content table */
+				/* TODO contains property sheets for History table
+				 */
+				/* TODO contains an ASCII string for the Content table
+				 */
 				}
 			}
 			else if( column_name_size == 17 )
@@ -469,20 +472,20 @@ int webcache_export_record_containers(
 		if( known_column_type == WEBCACHE_KNOWN_COLUMN_TYPE_FILETIME )
 		{
 			result = export_filetime(
-				  record,
-				  value_iterator,
-				  byte_order,
-				  record_file_stream,
-				  error );
+			          record,
+			          value_iterator,
+			          byte_order,
+			          record_file_stream,
+			          error );
 		}
 		else if( known_column_type == WEBCACHE_KNOWN_COLUMN_TYPE_UNDEFINED )
 		{
 			result = export_handle_export_record_value(
-				  record,
-				  value_iterator,
-				  record_file_stream,
-				  log_handle,
-				  error );
+			          record,
+			          value_iterator,
+			          record_file_stream,
+			          log_handle,
+			          error );
 		}
 		if( result != 1 )
 		{

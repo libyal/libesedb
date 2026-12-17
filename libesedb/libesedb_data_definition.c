@@ -101,7 +101,12 @@ int libesedb_data_definition_initialize(
 		 "%s: unable to clear data definition.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *data_definition );
+
+		*data_definition = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -725,12 +730,14 @@ int libesedb_data_definition_read_record(
 		}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-/* TODO refactor to value type */
+		/* TODO refactor to value type
+		 */
 
 		switch( column_catalog_definition->column_type )
 		{
 			case LIBESEDB_COLUMN_TYPE_NULL:
-				/* JET_coltypNil seems to be able to contain data */
+				/* JET_coltypNil seems to be able to contain data
+				 */
 				record_value_type = LIBFVALUE_VALUE_TYPE_BINARY_DATA;
 				break;
 
@@ -790,7 +797,8 @@ int libesedb_data_definition_read_record(
 				break;
 
 			case LIBESEDB_COLUMN_TYPE_SUPER_LARGE_VALUE:
-/* TODO handle this value type */
+				/* TODO handle this value type
+				 */
 				record_value_type = LIBFVALUE_VALUE_TYPE_UNDEFINED;
 				break;
 
@@ -1138,6 +1146,7 @@ int libesedb_data_definition_read_record(
 						}
 					}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 					if( tagged_data_type_size > 0 )
 					{
 						if( tagged_data_type_value_offset >= record_data_size )
@@ -1931,7 +1940,8 @@ int libesedb_data_definition_read_long_value_segment(
 		{
 			debug_size = 32;
 		}
-/* TODO consider changing to libcnotify_print_data_truncated with trailing ... or equivalent */
+		/* TODO consider changing to libcnotify_print_data_truncated with trailing ... or equivalent
+		 */
 		libcnotify_printf(
 		 "%s: long value segment data:\n",
 		 function );

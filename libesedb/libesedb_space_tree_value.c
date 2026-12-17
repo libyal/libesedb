@@ -86,7 +86,12 @@ int libesedb_space_tree_value_initialize(
 		 "%s: unable to clear space tree value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *space_tree_value );
+
+		*space_tree_value = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

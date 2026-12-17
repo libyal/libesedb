@@ -429,9 +429,11 @@ int main(
 	 "libesedb_io_handle_clear",
 	 esedb_test_io_handle_clear );
 
-	/* TODO: add tests for libesedb_io_handle_set_pages_data_range */
+	/* TODO: add tests for libesedb_io_handle_set_pages_data_range
+	 */
 
-	/* TODO: add tests for libesedb_io_handle_read_page */
+	/* TODO: add tests for libesedb_io_handle_read_page
+	 */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
 
@@ -442,6 +444,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
+#endif
 }
 

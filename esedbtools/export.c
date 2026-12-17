@@ -248,7 +248,7 @@ int export_filetime(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -330,7 +330,7 @@ int export_filetime(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -501,7 +501,7 @@ int export_floatingtime(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 "",
+		 "%s: unsupported column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -583,7 +583,7 @@ int export_floatingtime(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd "",
+				 "%s: unsupported value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 

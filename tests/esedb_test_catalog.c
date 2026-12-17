@@ -425,7 +425,8 @@ int esedb_test_catalog_read_file_io_handle(
 
 	/* Test regular cases
 	 */
-/* TODO implement */
+	/* TODO implement
+	 */
 
 	/* Test error cases
 	 */
@@ -611,7 +612,8 @@ int esedb_test_catalog_get_table_definition_by_index(
 
 	/* Test regular cases
 	 */
-/* TODO implement */
+	/* TODO implement
+	 */
 
 	/* Test error cases
 	 */
@@ -1132,9 +1134,11 @@ int main(
 	 "libesedb_catalog_free",
 	 esedb_test_catalog_free );
 
-/* TODO add test for libesedb_catalog_read_value_data */
+	/* TODO add test for libesedb_catalog_read_value_data
+	 */
 
-/* TODO add test for libesedb_catalog_read_values_from_page */
+	/* TODO add test for libesedb_catalog_read_values_from_page
+	 */
 
 	ESEDB_TEST_RUN(
 	 "libesedb_catalog_read_file_io_handle",

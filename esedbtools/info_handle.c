@@ -186,7 +186,12 @@ int info_handle_initialize(
 		 "%s: unable to clear info handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *info_handle );
+
+		*info_handle = NULL;
+
+		return( -1 );
 	}
 	if( libesedb_file_initialize(
 	     &( ( *info_handle )->input_file ),
@@ -636,14 +641,14 @@ int info_handle_index_fprint(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libesedb_index_get_utf16_name_size(
-		  index,
-		  &value_string_size,
-		  error );
+	          index,
+	          &value_string_size,
+	          error );
 #else
 	result = libesedb_index_get_utf8_name_size(
-		  index,
-		  &value_string_size,
-		  error );
+	          index,
+	          &value_string_size,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -668,7 +673,7 @@ int info_handle_index_fprint(
 		goto on_error;
 	}
 	value_string = system_string_allocate(
-			value_string_size );
+	                value_string_size );
 
 	if( value_string == NULL )
 	{
@@ -683,16 +688,16 @@ int info_handle_index_fprint(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libesedb_index_get_utf16_name(
-		  index,
-		  (uint16_t *) value_string,
-		  value_string_size,
-		  error );
+	          index,
+	          (uint16_t *) value_string,
+	          value_string_size,
+	          error );
 #else
 	result = libesedb_index_get_utf8_name(
-		  index,
-		  (uint8_t *) value_string,
-		  value_string_size,
-		  error );
+	          index,
+	          (uint8_t *) value_string,
+	          value_string_size,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -860,14 +865,14 @@ int info_handle_table_fprint(
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libesedb_table_get_utf16_template_name_size(
-		  table,
-		  &value_string_size,
-		  error );
+	          table,
+	          &value_string_size,
+	          error );
 #else
 	result = libesedb_table_get_utf8_template_name_size(
-		  table,
-		  &value_string_size,
-		  error );
+	          table,
+	          &value_string_size,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -883,7 +888,7 @@ int info_handle_table_fprint(
 	if( value_string_size > 0 )
 	{
 		value_string = system_string_allocate(
-				value_string_size );
+		                value_string_size );
 
 		if( value_string == NULL )
 		{
@@ -898,16 +903,16 @@ int info_handle_table_fprint(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libesedb_table_get_utf16_template_name(
-			  table,
-			  (uint16_t *) value_string,
-			  value_string_size,
-			  error );
+		          table,
+		          (uint16_t *) value_string,
+		          value_string_size,
+		          error );
 #else
 		result = libesedb_table_get_utf8_template_name(
-			  table,
-			  (uint8_t *) value_string,
-			  value_string_size,
-			  error );
+		          table,
+		          (uint8_t *) value_string,
+		          value_string_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1084,7 +1089,8 @@ int info_handle_table_fprint(
 	 info_handle->notify_stream,
 	 "\n" );
 
-/* TODO refactor */
+	/* TODO refactor
+	 */
 	for( index_iterator = 0;
 	     index_iterator < number_of_indexes;
 	     index_iterator++ )
@@ -1121,14 +1127,14 @@ int info_handle_table_fprint(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libesedb_index_get_utf16_name_size(
-			  index,
-			  &value_string_size,
-			  error );
+		          index,
+		          &value_string_size,
+		          error );
 #else
 		result = libesedb_index_get_utf8_name_size(
-			  index,
-			  &value_string_size,
-			  error );
+		          index,
+		          &value_string_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1153,7 +1159,7 @@ int info_handle_table_fprint(
 			goto on_error;
 		}
 		value_string = system_string_allocate(
-				value_string_size );
+		                value_string_size );
 
 		if( value_string == NULL )
 		{
@@ -1168,16 +1174,16 @@ int info_handle_table_fprint(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libesedb_index_get_utf16_name(
-			  index,
-			  (uint16_t *) value_string,
-			  value_string_size,
-			  error );
+		          index,
+		          (uint16_t *) value_string,
+		          value_string_size,
+		          error );
 #else
 		result = libesedb_index_get_utf8_name(
-			  index,
-			  (uint8_t *) value_string,
-			  value_string_size,
-			  error );
+		          index,
+		          (uint8_t *) value_string,
+		          value_string_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1202,7 +1208,8 @@ int info_handle_table_fprint(
 
 		value_string = NULL;
 
-		/* TODO print index columns */
+		/* TODO print index columns
+		 */
 
 		if( libesedb_index_free(
 		     &index,
@@ -1252,7 +1259,7 @@ int info_handle_file_fprint(
      libcerror_error_t **error )
 {
 	libesedb_table_t *table  = NULL;
-	static char *function    = "esedbinfo_file_info_fprint";
+	static char *function    = "info_handle_file_fprint";
 	uint32_t database_state  = 0;
 	uint32_t file_type       = 0;
 	uint32_t format_revision = 0;

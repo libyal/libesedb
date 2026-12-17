@@ -26,15 +26,13 @@
 #include <common.h>
 #include <byte_stream.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
 #endif
 
-#if defined( HAVE_STRING_H ) || defined( WINAPI )
-#include <string.h>
-#endif
 
 #include "esedb_test_libcerror.h"
 #include "esedb_test_libesedb.h"
@@ -292,7 +290,7 @@ static int esedb_test_multi_value_setup(
 		{
 			goto on_error;
 		}
-		value_entry_size = (uint16_t)( value_16bit - value_entry_offset );
+		value_entry_size = (uint16_t) ( value_16bit - value_entry_offset );
 
 		result = libfvalue_value_append_entry(
 		          *record_value,
@@ -505,16 +503,16 @@ on_error:
 int esedb_test_multi_value_initialize(
      void )
 {
-	libfvalue_value_t *value                   = NULL;
-	libcerror_error_t *error                  = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value       = NULL;
-	int result                                = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	int result                                               = 0;
 
 #if defined( HAVE_ESEDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests           = 2;
-	int number_of_memset_fail_tests           = 1;
-	int test_number                           = 0;
+	int number_of_malloc_fail_tests                          = 2;
+	int number_of_memset_fail_tests                          = 1;
+	int test_number                                          = 0;
 #endif
 
 	/* Test regular cases
@@ -937,12 +935,12 @@ on_error:
 int esedb_test_multi_value_get_column_type(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	uint32_t column_type                            = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	uint32_t column_type                                     = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -1071,12 +1069,12 @@ on_error:
 int esedb_test_multi_value_get_number_of_values(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	int number_of_values                             = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	int number_of_values                                     = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -1208,12 +1206,12 @@ on_error:
 int esedb_test_multi_value_get_value_data_size(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t value_data_size                          = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t value_data_size                                   = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -1385,11 +1383,11 @@ int esedb_test_multi_value_get_value_data(
 {
 	uint8_t value_data[ 8 ];
 
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -1425,9 +1423,14 @@ int esedb_test_multi_value_get_value_data(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          value_data,
+	          (uint8_t *) "\xAA\xBB\xCC",
+	          3 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( value_data, (uint8_t *) "\xAA\xBB\xCC", 3 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -1446,9 +1449,14 @@ int esedb_test_multi_value_get_value_data(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          value_data,
+	          (uint8_t *) "\xDD\xEE",
+	          2 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 1",
-	 memcmp( value_data, (uint8_t *) "\xDD\xEE", 2 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -1564,15 +1572,14 @@ on_error:
 int esedb_test_multi_value_get_value(
      void )
 {
-	uint8_t *value_data                             = NULL;
-	size_t value_data_size                          = 0;
-
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	uint32_t column_type                            = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	uint8_t *value_data                                      = NULL;
+	size_t value_data_size                                   = 0;
+	uint32_t column_type                                     = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -1623,9 +1630,14 @@ int esedb_test_multi_value_get_value(
 	 value_data_size,
 	 (size_t) 3 );
 
+	result = memory_compare(
+	          value_data,
+	          (uint8_t *) "\xAA\xBB\xCC",
+	          3 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( value_data, (uint8_t *) "\xAA\xBB\xCC", 3 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -1654,9 +1666,14 @@ int esedb_test_multi_value_get_value(
 	 value_data_size,
 	 (size_t) 2 );
 
+	result = memory_compare(
+	          value_data,
+	          (uint8_t *) "\xDD\xEE",
+	          2 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 1",
-	 memcmp( value_data, (uint8_t *) "\xDD\xEE", 2 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -1775,12 +1792,12 @@ on_error:
 int esedb_test_multi_value_get_value_8bit(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	uint8_t value_8bit                              = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	uint8_t value_8bit                                       = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -1972,12 +1989,12 @@ on_error:
 int esedb_test_multi_value_get_value_16bit(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	uint16_t value_16bit                            = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	uint16_t value_16bit                                     = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -2169,12 +2186,12 @@ on_error:
 int esedb_test_multi_value_get_value_32bit(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	uint32_t value_32bit                            = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	uint32_t value_32bit                                     = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -2366,12 +2383,12 @@ on_error:
 int esedb_test_multi_value_get_value_64bit(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	uint64_t value_64bit                            = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	uint64_t value_64bit                                     = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -2563,12 +2580,12 @@ on_error:
 int esedb_test_multi_value_get_value_floating_point_32bit(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	float value_32bit                               = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	float value_32bit                                        = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -2746,12 +2763,12 @@ on_error:
 int esedb_test_multi_value_get_value_floating_point_64bit(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	double value_64bit                              = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	double value_64bit                                       = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -2925,12 +2942,12 @@ on_error:
 int esedb_test_multi_value_get_value_filetime(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	uint64_t value_filetime                         = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	uint64_t value_filetime                                  = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -3104,12 +3121,12 @@ on_error:
 int esedb_test_multi_value_get_value_utf8_string_size(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t utf8_string_size                         = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t utf8_string_size                                  = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -3342,9 +3359,14 @@ int esedb_test_multi_value_get_value_utf8_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf8_string,
+	          "Hi",
+	          3 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "strcmp: 0",
-	 strcmp( (char *) utf8_string, "Hi" ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -3374,9 +3396,14 @@ int esedb_test_multi_value_get_value_utf8_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf8_string,
+	          "Yo",
+	          3 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "strcmp: 1",
-	 strcmp( (char *) utf8_string, "Yo" ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -3515,12 +3542,12 @@ on_error:
 int esedb_test_multi_value_get_value_utf16_string_size(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t utf16_string_size                        = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t utf16_string_size                                 = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -3755,9 +3782,14 @@ int esedb_test_multi_value_get_value_utf16_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf16_string,
+	          utf16_string_hi,
+	          sizeof( uint16_t ) * 3 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( utf16_string, utf16_string_hi, sizeof( uint16_t ) * 3 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -3787,9 +3819,14 @@ int esedb_test_multi_value_get_value_utf16_string(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf16_string,
+	          utf16_string_yo,
+	          sizeof( uint16_t ) * 3 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 1",
-	 memcmp( utf16_string, utf16_string_yo, sizeof( uint16_t ) * 3 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -3928,12 +3965,12 @@ on_error:
 int esedb_test_multi_value_get_value_binary_data_size(
      void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t binary_data_size                         = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t binary_data_size                                  = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -4161,9 +4198,14 @@ int esedb_test_multi_value_get_value_binary_data(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          binary_data,
+	          (uint8_t *) "\xAA\xBB\xCC",
+	          3 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( binary_data, (uint8_t *) "\xAA\xBB\xCC", 3 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -4193,9 +4235,14 @@ int esedb_test_multi_value_get_value_binary_data(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          binary_data,
+	          (uint8_t *) "\xDD\xEE",
+	          2 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 1",
-	 memcmp( binary_data, (uint8_t *) "\xDD\xEE", 2 ),
+	 "result",
+	 result,
 	 0 );
 
 	ESEDB_TEST_ASSERT_IS_NULL(
@@ -4335,12 +4382,12 @@ on_error:
 int esedb_test_multi_value_get_value_utf8_string_size_compressed(
       void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t utf8_string_size                         = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t utf8_string_size                                  = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -4526,14 +4573,14 @@ on_error:
 int esedb_test_multi_value_get_value_utf8_string_compressed(
       void )
 {
-	uint8_t *utf8_string                              = NULL;
+	uint8_t *utf8_string                                     = NULL;
 
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t utf8_string_size                         = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t utf8_string_size                                  = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -4576,7 +4623,8 @@ int esedb_test_multi_value_get_value_utf8_string_compressed(
 	 "error",
 	 error );
 
-	utf8_string = (uint8_t *) malloc( utf8_string_size );
+	utf8_string = (uint8_t *) memory_allocate(
+	                           utf8_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf8_string",
@@ -4594,12 +4642,18 @@ int esedb_test_multi_value_get_value_utf8_string_compressed(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf8_string,
+	          esedb_test_multi_value_expected_utf8_lzxpress_string,
+	          sizeof( uint8_t ) * 40 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( utf8_string, esedb_test_multi_value_expected_utf8_lzxpress_string, sizeof( uint8_t ) * 40 ),
+	 "result",
+	 result,
 	 0 );
 
-	free( utf8_string );
+	memory_free(
+	 utf8_string );
 
 	utf8_string = NULL;
 
@@ -4643,7 +4697,8 @@ int esedb_test_multi_value_get_value_utf8_string_compressed(
 	 "multi_value",
 	 multi_value );
 
-	utf8_string = (uint8_t *) malloc( 40 );
+	utf8_string = (uint8_t *) memory_allocate(
+	                           40 );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf8_string",
@@ -4679,7 +4734,8 @@ int esedb_test_multi_value_get_value_utf8_string_compressed(
 	 result,
 	 1 );
 
-	free( utf8_string );
+	memory_free(
+	 utf8_string );
 
 	utf8_string = NULL;
 
@@ -4713,7 +4769,8 @@ int esedb_test_multi_value_get_value_utf8_string_compressed(
 on_error:
 	if( utf8_string != NULL )
 	{
-		free( utf8_string );
+		memory_free(
+		 utf8_string );
 	}
 	if( error != NULL )
 	{
@@ -4748,12 +4805,12 @@ on_error:
 int esedb_test_multi_value_get_value_utf16_string_size_compressed(
       void )
 {
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t utf16_string_size                        = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t utf16_string_size                                 = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -4939,14 +4996,14 @@ on_error:
 int esedb_test_multi_value_get_value_utf16_string_compressed(
       void )
 {
-	uint16_t *utf16_string                           = NULL;
+	uint16_t *utf16_string                                   = NULL;
 
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t utf16_string_size                        = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t utf16_string_size                                 = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -4989,7 +5046,8 @@ int esedb_test_multi_value_get_value_utf16_string_compressed(
 	 "error",
 	 error );
 
-	utf16_string = (uint16_t *) malloc( sizeof( uint16_t ) * utf16_string_size );
+	utf16_string = (uint16_t *) memory_allocate(
+	                             sizeof( uint16_t ) * utf16_string_size );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf16_string",
@@ -5007,12 +5065,18 @@ int esedb_test_multi_value_get_value_utf16_string_compressed(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          utf16_string,
+	          esedb_test_multi_value_expected_utf16_lzxpress_string,
+	          sizeof( uint16_t ) * 14 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( utf16_string, esedb_test_multi_value_expected_utf16_lzxpress_string, sizeof( uint16_t ) * 14 ),
+	 "result",
+	 result,
 	 0 );
 
-	free( utf16_string );
+	memory_free(
+	 utf16_string );
 
 	utf16_string = NULL;
 
@@ -5056,7 +5120,8 @@ int esedb_test_multi_value_get_value_utf16_string_compressed(
 	 "multi_value",
 	 multi_value );
 
-	utf16_string = (uint16_t *) malloc( sizeof( uint16_t ) * 14 );
+	utf16_string = (uint16_t *) memory_allocate(
+	                             sizeof( uint16_t ) * 14 );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "utf16_string",
@@ -5092,7 +5157,8 @@ int esedb_test_multi_value_get_value_utf16_string_compressed(
 	 result,
 	 1 );
 
-	free( utf16_string );
+	memory_free(
+	 utf16_string );
 
 	utf16_string = NULL;
 
@@ -5126,7 +5192,8 @@ int esedb_test_multi_value_get_value_utf16_string_compressed(
 on_error:
 	if( utf16_string != NULL )
 	{
-		free( utf16_string );
+		memory_free(
+		 utf16_string );
 	}
 	if( error != NULL )
 	{
@@ -5161,14 +5228,14 @@ on_error:
 int esedb_test_multi_value_get_value_binary_data_compressed(
       void )
 {
-	uint8_t *binary_data                            = NULL;
+	uint8_t *binary_data                                     = NULL;
 
-	libfvalue_value_t *value                        = NULL;
-	libcerror_error_t *error                       = NULL;
+	libfvalue_value_t *value                                 = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_multi_value_t *multi_value            = NULL;
-	size_t binary_data_size                         = 0;
-	int result                                       = 0;
+	libesedb_multi_value_t *multi_value                      = NULL;
+	size_t binary_data_size                                  = 0;
+	int result                                               = 0;
 
 	/* Test regular cases
 	 */
@@ -5211,7 +5278,8 @@ int esedb_test_multi_value_get_value_binary_data_compressed(
 	 "error",
 	 error );
 
-	binary_data = (uint8_t *) malloc( 9 );
+	binary_data = (uint8_t *) memory_allocate(
+	                           9 );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "binary_data",
@@ -5229,12 +5297,18 @@ int esedb_test_multi_value_get_value_binary_data_compressed(
 	 result,
 	 1 );
 
+	result = memory_compare(
+	          binary_data,
+	          esedb_test_multi_value_binary_data,
+	          9 );
+
 	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "memcmp: 0",
-	 memcmp( binary_data, esedb_test_multi_value_binary_data, 9 ),
+	 "result",
+	 result,
 	 0 );
 
-	free( binary_data );
+	memory_free(
+	 binary_data );
 
 	binary_data = NULL;
 
@@ -5310,7 +5384,8 @@ int esedb_test_multi_value_get_value_binary_data_compressed(
 	 "multi_value",
 	 multi_value );
 
-	binary_data = (uint8_t *) malloc( 9 );
+	binary_data = (uint8_t *) memory_allocate(
+	                           9 );
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
 	 "binary_data",
@@ -5346,7 +5421,8 @@ int esedb_test_multi_value_get_value_binary_data_compressed(
 	 result,
 	 1 );
 
-	free( binary_data );
+	memory_free(
+	 binary_data );
 
 	binary_data = NULL;
 
@@ -5380,7 +5456,8 @@ int esedb_test_multi_value_get_value_binary_data_compressed(
 on_error:
 	if( binary_data != NULL )
 	{
-		free( binary_data );
+		memory_free(
+		 binary_data );
 	}
 	if( error != NULL )
 	{
