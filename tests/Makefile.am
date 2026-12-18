@@ -44,17 +44,20 @@ check_PROGRAMS = \
 	esedb_test_catalog \
 	esedb_test_catalog_definition \
 	esedb_test_checksum \
+	esedb_test_codepage \
 	esedb_test_column \
 	esedb_test_column_type \
 	esedb_test_compression \
 	esedb_test_data_definition \
 	esedb_test_data_segment \
 	esedb_test_database \
+	esedb_test_debug \
 	esedb_test_error \
 	esedb_test_file \
 	esedb_test_file_header \
 	esedb_test_index \
 	esedb_test_io_handle \
+	esedb_test_lcid \
 	esedb_test_leaf_page_descriptor \
 	esedb_test_long_value \
 	esedb_test_multi_value \
@@ -73,9 +76,12 @@ check_PROGRAMS = \
 	esedb_test_support \
 	esedb_test_table \
 	esedb_test_table_definition \
+	esedb_test_tools_getopt \
 	esedb_test_tools_info_handle \
+	esedb_test_tools_log_handle \
 	esedb_test_tools_output \
 	esedb_test_tools_signal \
+	esedb_test_tools_system_string \
 	esedb_test_tools_windows_search_compression \
 	esedb_test_value_data_handle
 
@@ -159,6 +165,18 @@ esedb_test_checksum_SOURCES = \
 	esedb_test_unused.h
 
 esedb_test_checksum_LDADD = \
+	../libesedb/libesedb.la \
+	@LIBCERROR_LIBADD@
+
+esedb_test_codepage_SOURCES = \
+	esedb_test_codepage.c \
+	esedb_test_libcerror.h \
+	esedb_test_libesedb.h \
+	esedb_test_macros.h \
+	esedb_test_memory.c esedb_test_memory.h \
+	esedb_test_unused.h
+
+esedb_test_codepage_LDADD = \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -282,6 +300,20 @@ esedb_test_database_LDADD = \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
+esedb_test_debug_SOURCES = \
+	esedb_test_debug.c \
+	esedb_test_libbfio.h \
+	esedb_test_libcerror.h \
+	esedb_test_libesedb.h \
+	esedb_test_macros.h \
+	esedb_test_memory.c esedb_test_memory.h \
+	esedb_test_unused.h
+
+esedb_test_debug_LDADD = \
+	../libesedb/libesedb.la \
+	@LIBBFIO_LIBADD@ \
+	@LIBCERROR_LIBADD@
+
 esedb_test_error_SOURCES = \
 	esedb_test_error.c \
 	esedb_test_libesedb.h \
@@ -376,6 +408,18 @@ esedb_test_io_handle_SOURCES = \
 	esedb_test_unused.h
 
 esedb_test_io_handle_LDADD = \
+	../libesedb/libesedb.la \
+	@LIBCERROR_LIBADD@
+
+esedb_test_lcid_SOURCES = \
+	esedb_test_lcid.c \
+	esedb_test_libcerror.h \
+	esedb_test_libesedb.h \
+	esedb_test_macros.h \
+	esedb_test_memory.c esedb_test_memory.h \
+	esedb_test_unused.h
+
+esedb_test_lcid_LDADD = \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -713,6 +757,18 @@ esedb_test_table_definition_LDADD = \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
+esedb_test_tools_getopt_SOURCES = \
+	../esedbtools/esedbtools_getopt.c ../esedbtools/esedbtools_getopt.h \
+	esedb_test_libcerror.h \
+	esedb_test_macros.h \
+	esedb_test_memory.c esedb_test_memory.h \
+	esedb_test_tools_getopt.c \
+	esedb_test_unused.h
+
+esedb_test_tools_getopt_LDADD = \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCERROR_LIBADD@
+
 esedb_test_tools_info_handle_SOURCES = \
 	../esedbtools/info_handle.c ../esedbtools/info_handle.h \
 	esedb_test_libcerror.h \
@@ -724,6 +780,18 @@ esedb_test_tools_info_handle_SOURCES = \
 esedb_test_tools_info_handle_LDADD = \
 	@LIBFDATETIME_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
+	../libesedb/libesedb.la \
+	@LIBCERROR_LIBADD@
+
+esedb_test_tools_log_handle_SOURCES = \
+	../esedbtools/log_handle.c ../esedbtools/log_handle.h \
+	esedb_test_libcerror.h \
+	esedb_test_macros.h \
+	esedb_test_memory.c esedb_test_memory.h \
+	esedb_test_tools_log_handle.c \
+	esedb_test_unused.h
+
+esedb_test_tools_log_handle_LDADD = \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -747,6 +815,18 @@ esedb_test_tools_signal_SOURCES = \
 	esedb_test_unused.h
 
 esedb_test_tools_signal_LDADD = \
+	../libesedb/libesedb.la \
+	@LIBCERROR_LIBADD@
+
+esedb_test_tools_system_string_SOURCES = \
+	../esedbtools/esedbtools_system_string.c ../esedbtools/esedbtools_system_string.h \
+	esedb_test_libcerror.h \
+	esedb_test_macros.h \
+	esedb_test_memory.c esedb_test_memory.h \
+	esedb_test_tools_system_string.c \
+	esedb_test_unused.h
+
+esedb_test_tools_system_string_LDADD = \
 	../libesedb/libesedb.la \
 	@LIBCERROR_LIBADD@
 
@@ -869,6 +949,8 @@ CLEANFILES = \
 	$(check_AUTOTESTS) \
 	*.exe \
 	*.tmp \
+	esedb_test_tools_getopt.log \
+	log_handle_test.log \
 	notify_stream.log \
 	test_inputs_*.at
 

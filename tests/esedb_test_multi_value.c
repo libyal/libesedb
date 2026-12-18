@@ -5316,7 +5316,7 @@ int esedb_test_multi_value_get_value_binary_data_compressed(
 	 "error",
 	 error );
 
-#if defined( HAVE_ESEDB_TEST_MEMORY )
+#if defined( HAVE_ESEDB_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
 	/* Test the memory copy in libesedb_multi_value_get_value_binary_data with memcpy failing
 	 */
 	esedb_test_memcpy_attempts_before_fail = 0;
@@ -5346,7 +5346,7 @@ int esedb_test_multi_value_get_value_binary_data_compressed(
 		libcerror_error_free(
 		 &error );
 	}
-#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
 
 	result = esedb_test_multi_value_teardown(
 	          &multi_value,

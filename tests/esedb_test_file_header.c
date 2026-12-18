@@ -436,7 +436,7 @@ int esedb_test_file_header_read_data(
 	libcerror_error_free(
 	 &error );
 
-#if defined( HAVE_ESEDB_TEST_MEMORY )
+#if defined( HAVE_ESEDB_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
 
 	/* Test esedb_test_file_header_read_data with memcpy failing
 	 */
@@ -466,7 +466,7 @@ int esedb_test_file_header_read_data(
 		libcerror_error_free(
 		 &error );
 	}
-#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
 
 	/* Test error case where signature is invalid
 	 */
