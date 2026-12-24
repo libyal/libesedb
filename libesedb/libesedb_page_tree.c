@@ -2017,9 +2017,9 @@ int libesedb_page_tree_get_leaf_value_by_index_from_page(
 
 		goto on_error;
 	}
-        /* Use a local cache to prevent cache invalidation of the page
-         * when reading child pages.
-         */
+	/* Use a local cache to prevent cache invalidation of the page
+	 * when reading child pages.
+	 */
 	if( libfcache_cache_initialize(
 	     &child_page_cache,
 	     1,
@@ -2721,9 +2721,9 @@ int libesedb_page_tree_get_leaf_value_by_key_from_page(
 
 		goto on_error;
 	}
-        /* Use a local cache to prevent cache invalidation of the page
-         * when reading child pages.
-         */
+	/* Use a local cache to prevent cache invalidation of the page
+	 * when reading child pages.
+	 */
 	if( libfcache_cache_initialize(
 	     &child_page_cache,
 	     1,

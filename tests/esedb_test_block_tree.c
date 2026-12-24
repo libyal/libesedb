@@ -366,6 +366,25 @@ int esedb_test_block_tree_get_block_descriptor_by_offset(
 
 	result = libesedb_block_tree_get_block_descriptor_by_offset(
 	          block_tree,
+	          -1,
+	          &block_descriptor,
+	          &block_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_block_tree_get_block_descriptor_by_offset(
+	          block_tree,
 	          0,
 	          NULL,
 	          &block_offset,
@@ -451,6 +470,7 @@ int esedb_test_block_tree_insert_block_descriptor_by_offset(
 	libesedb_block_descriptor_t *existing_block_descriptor = NULL;
 	libesedb_block_tree_t *block_tree                      = NULL;
 	libesedb_block_tree_node_t *leaf_block_tree_node       = NULL;
+	off64_t lookup_offset                                  = 0;
 	int leaf_value_index                                   = 0;
 	int result                                             = 0;
 
@@ -555,6 +575,60 @@ int esedb_test_block_tree_insert_block_descriptor_by_offset(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test lookup of inserted block descriptor and absent sibling offset
+	 */
+	existing_block_descriptor = NULL;
+
+	result = libesedb_block_tree_get_block_descriptor_by_offset(
+	          block_tree,
+	          0,
+	          &existing_block_descriptor,
+	          &lookup_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "existing_block_descriptor",
+	 existing_block_descriptor );
+
+	result = libesedb_block_tree_get_block_descriptor_by_offset(
+	          block_tree,
+	          0x4000,
+	          &existing_block_descriptor,
+	          &lookup_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+	/* Test insert at invalid negative offset
+	 */
+	result = libesedb_block_tree_insert_block_descriptor_by_offset(
+	          block_tree,
+	          -1,
+	          block_descriptor,
+	          &leaf_value_index,
+	          &leaf_block_tree_node,
+	          &existing_block_descriptor,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Test error cases
 	 */

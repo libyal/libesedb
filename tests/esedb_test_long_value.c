@@ -34,6 +34,7 @@
 #include "esedb_test_libesedb.h"
 #include "esedb_test_libfcache.h"
 #include "esedb_test_libfdata.h"
+#include "esedb_test_libfvalue.h"
 #include "esedb_test_macros.h"
 #include "esedb_test_memory.h"
 #include "esedb_test_unused.h"
@@ -3053,16 +3054,16 @@ int esedb_test_long_value_get_utf8_string(
 {
 	char expected_utf8_string[ 14 ]       = "Hello, world!";
 
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size_t utf8_string_size                         = 0;
-	char *utf8_string                               = NULL;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	char *utf8_string                                        = NULL;
+	size_t utf8_string_size                                  = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -3771,16 +3772,16 @@ int esedb_test_long_value_get_utf16_string(
 {
 	uint16_t expected_utf16_string[ 14 ]    = { 0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x2c, 0x20, 0x77, 0x6f, 0x72, 0x6c, 0x64, 0x21, 0x0000 };
 
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size_t utf16_string_size                        = 0;
-	uint16_t *utf16_string                          = NULL;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	uint16_t *utf16_string                                   = NULL;
+	size_t utf16_string_size                                 = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -4159,20 +4160,20 @@ on_error:
  * Returns 1 if successful or 0 if not
  */
 int esedb_test_long_value_get_utf8_string_lzxpress(
-      void )
+     void )
 {
 	char expected_utf8_string[ 27 ]  = "abcdefghijklmnopqrstuvwxyz";
 
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size_t utf8_string_size                         = 0;
-	char *utf8_string                               = NULL;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	char *utf8_string                                        = NULL;
+	size_t utf8_string_size                                  = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -4536,16 +4537,16 @@ int esedb_test_long_value_get_utf16_string_lzxpress(
 	                                                 0x0071, 0x0072, 0x0073, 0x0074, 0x0075, 0x0076, 0x0077, 0x0078,
 	                                                 0x0079, 0x007a, 0x0000 };
 
-	libbfio_handle_t *file_io_handle                = NULL;
-	libcerror_error_t *error                        = NULL;
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
 	libesedb_catalog_definition_t *column_catalog_definition = NULL;
-	libesedb_io_handle_t *io_handle                 = NULL;
-	libesedb_long_value_t *long_value               = NULL;
-	libfdata_list_t *data_segments_list             = NULL;
-	size_t utf16_string_size                        = 0;
-	uint16_t *utf16_string                          = NULL;
-	int element_index                               = -1;
-	int result                                      = 0;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	uint16_t *utf16_string                                   = NULL;
+	size_t utf16_string_size                                 = 0;
+	int element_index                                        = -1;
+	int result                                               = 0;
 
 	/* Initialize test
 	 */
@@ -4898,6 +4899,340 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libesedb_long_value_get_record_value function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_long_value_get_record_value(
+     void )
+{
+	libbfio_handle_t *file_io_handle                         = NULL;
+	libcerror_error_t *error                                 = NULL;
+	libesedb_catalog_definition_t *column_catalog_definition = NULL;
+	libesedb_io_handle_t *io_handle                          = NULL;
+	libesedb_long_value_t *long_value                        = NULL;
+	libfdata_list_t *data_segments_list                      = NULL;
+	libfvalue_value_t *record_value                          = NULL;
+	int element_index                                        = -1;
+	int result                                               = 0;
+
+	/* Test error cases
+	 */
+	result = libesedb_long_value_get_record_value(
+	          NULL,
+	          &record_value,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Initialize test
+	 */
+	result = libesedb_io_handle_initialize(
+	          &io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "io_handle",
+	 io_handle );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_initialize(
+	          &column_catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "column_catalog_definition",
+	 column_catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_LARGE_BINARY_DATA;
+
+	result = libfdata_list_initialize(
+	          &data_segments_list,
+	          NULL,
+	          NULL,
+	          NULL,
+	          (int (*)(intptr_t *, intptr_t *, libfdata_list_element_t *, libfdata_cache_t *, int, off64_t, size64_t, uint32_t, uint8_t, libcerror_error_t **)) &libesedb_data_segment_read_element_data,
+	          NULL,
+	          0,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "data_segments_list",
+	 data_segments_list );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfdata_list_append_element_with_mapped_size(
+	          data_segments_list,
+	          &element_index,
+	          0,
+	          0,
+	          (size64_t) 13,
+	          0,
+	          (size64_t) 13,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "element_index",
+	 element_index,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = esedb_test_open_file_io_handle(
+	          &file_io_handle,
+	          esedb_test_long_value_utf8_data,
+	          13,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_long_value_initialize(
+	          &long_value,
+	          file_io_handle,
+	          io_handle,
+	          column_catalog_definition,
+	          data_segments_list,
+	          &error );
+
+	/* Ownership of the data segments list is transferred to the long value
+	 */
+	data_segments_list = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "long_value",
+	 long_value );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error case: record value is NULL
+	 */
+	result = libesedb_long_value_get_record_value(
+	          (libesedb_internal_long_value_t *) long_value,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error case: unsupported column type
+	 */
+	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
+
+	result = libesedb_long_value_get_record_value(
+	          (libesedb_internal_long_value_t *) long_value,
+	          &record_value,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular case
+	 */
+	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_LARGE_BINARY_DATA;
+
+	result = libesedb_long_value_get_record_value(
+	          (libesedb_internal_long_value_t *) long_value,
+	          &record_value,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "record_value",
+	 record_value );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 * Note that the record value is freed by the long value
+	 */
+	result = libesedb_long_value_free(
+	          &long_value,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "long_value",
+	 long_value );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = esedb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_free(
+	          &column_catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "column_catalog_definition",
+	 column_catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_io_handle_free(
+	          &io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "io_handle",
+	 io_handle );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( long_value != NULL )
+	{
+		libesedb_long_value_free(
+		 &long_value,
+		 NULL );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( data_segments_list != NULL )
+	{
+		libfdata_list_free(
+		 &data_segments_list,
+		 NULL );
+	}
+	if( column_catalog_definition != NULL )
+	{
+		libesedb_catalog_definition_free(
+		 &column_catalog_definition,
+		 NULL );
+	}
+	if( io_handle != NULL )
+	{
+		libesedb_io_handle_free(
+		 &io_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
 
 /* The main program
@@ -4972,6 +5307,10 @@ int main(
 	ESEDB_TEST_RUN(
 	 "libesedb_long_value_get_utf16_string_lzxpress",
 	 esedb_test_long_value_get_utf16_string_lzxpress );
+
+	ESEDB_TEST_RUN(
+	 "libesedb_long_value_get_record_value",
+	 esedb_test_long_value_get_record_value );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
 

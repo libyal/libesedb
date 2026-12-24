@@ -61,6 +61,24 @@ int esedb_test_tools_output_initialize(
 	 "error",
 	 error );
 
+	/* Test error cases
+	 */
+	result = esedbtools_output_initialize(
+	          -1,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	return( 1 );
 
 on_error:
@@ -68,6 +86,138 @@ on_error:
 	{
 		libcerror_error_free(
 		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the esedbtools_output_copyright_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_tools_output_copyright_fprint(
+     void )
+{
+	FILE *stream = NULL;
+
+	/* Test NULL stream (no-op)
+	 */
+	esedbtools_output_copyright_fprint(
+	 NULL );
+
+	/* Test regular case
+	 */
+	stream = tmpfile();
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "stream",
+	 stream );
+
+	esedbtools_output_copyright_fprint(
+	 stream );
+
+	if( fclose(
+	     stream ) != 0 )
+	{
+		return( 0 );
+	}
+	return( 1 );
+
+on_error:
+	if( stream != NULL )
+	{
+		fclose(
+		 stream );
+	}
+	return( 0 );
+}
+
+/* Tests the esedbtools_output_version_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_tools_output_version_fprint(
+     void )
+{
+	FILE *stream = NULL;
+
+	/* Test NULL arguments (no-op)
+	 */
+	esedbtools_output_version_fprint(
+	 NULL,
+	 "esedbinfo" );
+
+	stream = tmpfile();
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "stream",
+	 stream );
+
+	esedbtools_output_version_fprint(
+	 stream,
+	 NULL );
+
+	/* Test regular case
+	 */
+	esedbtools_output_version_fprint(
+	 stream,
+	 "esedbinfo" );
+
+	if( fclose(
+	     stream ) != 0 )
+	{
+		return( 0 );
+	}
+	return( 1 );
+
+on_error:
+	if( stream != NULL )
+	{
+		fclose(
+		 stream );
+	}
+	return( 0 );
+}
+
+/* Tests the esedbtools_output_version_detailed_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_tools_output_version_detailed_fprint(
+     void )
+{
+	FILE *stream = NULL;
+
+	/* Test NULL arguments (no-op)
+	 */
+	esedbtools_output_version_detailed_fprint(
+	 NULL,
+	 "esedbinfo" );
+
+	stream = tmpfile();
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "stream",
+	 stream );
+
+	esedbtools_output_version_detailed_fprint(
+	 stream,
+	 NULL );
+
+	/* Test regular case
+	 */
+	esedbtools_output_version_detailed_fprint(
+	 stream,
+	 "esedbinfo" );
+
+	if( fclose(
+	     stream ) != 0 )
+	{
+		return( 0 );
+	}
+	return( 1 );
+
+on_error:
+	if( stream != NULL )
+	{
+		fclose(
+		 stream );
 	}
 	return( 0 );
 }
@@ -89,16 +239,19 @@ int main(
 
 	ESEDB_TEST_RUN(
 	 "esedbtools_output_initialize",
-	 esedb_test_tools_output_initialize )
+	 esedb_test_tools_output_initialize );
 
-	/* TODO add tests for esedbtools_output_copyright_fprint
-	 */
+	ESEDB_TEST_RUN(
+	 "esedbtools_output_copyright_fprint",
+	 esedb_test_tools_output_copyright_fprint );
 
-	/* TODO add tests for esedbtools_output_version_fprint
-	 */
+	ESEDB_TEST_RUN(
+	 "esedbtools_output_version_fprint",
+	 esedb_test_tools_output_version_fprint );
 
-	/* TODO add tests for esedbtools_output_version_detailed_fprint
-	 */
+	ESEDB_TEST_RUN(
+	 "esedbtools_output_version_detailed_fprint",
+	 esedb_test_tools_output_version_detailed_fprint );
 
 	return( EXIT_SUCCESS );
 

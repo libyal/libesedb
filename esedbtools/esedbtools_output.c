@@ -133,10 +133,10 @@ void esedbtools_output_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s\n\n",
-         program,
+	 program,
 	 LIBESEDB_VERSION_STRING );
 }
 
@@ -154,10 +154,10 @@ void esedbtools_output_version_detailed_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s (libesedb %s",
-         program,
+	 program,
 	 LIBESEDB_VERSION_STRING,
 	 LIBESEDB_VERSION_STRING );
 
@@ -196,7 +196,7 @@ void esedbtools_output_version_detailed_fprint(
 	 ", libfmapi %s",
 	 LIBFMAPI_VERSION_STRING );
 
-        fprintf(
+	fprintf(
 	 stream,
 	 ")\n\n" );
 }

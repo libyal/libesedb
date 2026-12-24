@@ -241,7 +241,7 @@ SETUP_HELPER_FUNCTIONS
 
 RUN_TEST_BINARIES(
   [SKIP_TOOLS_TESTS],
-  [tools_info_handle tools_output tools_signal tools_windows_search_compression])
+  [tools_database_types tools_exchange tools_export_handle tools_getopt tools_info_handle tools_log_handle tools_output tools_signal tools_srumdb tools_system_string tools_webcache tools_windows_search tools_windows_search_compression tools_windows_security])
 
 RUN_TEST_ESEDBTOOL_AND_COMPARE_STDOUT(
   [esedbinfo],

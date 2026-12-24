@@ -423,11 +423,11 @@ int esedb_test_record_value_get_utf8_string(
 {
 	char expected_utf8_string[ 14 ]        = "Hello, world!";
 
-	libfvalue_value_t *value               = NULL;
-	libcerror_error_t *error              = NULL;
-	size_t utf8_string_size               = 0;
-	uint8_t *utf8_string                  = NULL;
-	int result                             = 0;
+	libcerror_error_t *error = NULL;
+	libfvalue_value_t *value = NULL;
+	uint8_t *utf8_string     = NULL;
+	size_t utf8_string_size  = 0;
+	int result               = 0;
 
 	/* Initialize test
 	 */
@@ -1050,11 +1050,11 @@ int esedb_test_record_value_get_utf16_string(
 	                                                 0x6e6d, 0x706f, 0x7271, 0x7473, 0x7675, 0x7877,
 	                                                 0x7a79, 0x0000 };
 
-	libfvalue_value_t *value                      = NULL;
-	libcerror_error_t *error                     = NULL;
-	size_t utf16_string_size                     = 0;
-	uint16_t *utf16_string                       = NULL;
-	int result                                    = 0;
+	libcerror_error_t *error = NULL;
+	libfvalue_value_t *value = NULL;
+	uint16_t *utf16_string   = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
 
 	/* Initialize test
 	 */

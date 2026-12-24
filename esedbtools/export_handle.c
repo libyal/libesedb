@@ -2550,7 +2550,7 @@ int export_handle_export_record_value(
      libcerror_error_t **error )
 {
 	system_character_t *value_string    = NULL;
-        libesedb_multi_value_t *multi_value = NULL;
+	libesedb_multi_value_t *multi_value = NULL;
 	uint8_t *binary_data                = NULL;
 	uint8_t *multi_value_data           = NULL;
 	uint8_t *value_data                 = NULL;
@@ -3761,7 +3761,7 @@ int export_handle_export_long_record_value(
      libcerror_error_t **error )
 {
 	system_character_t *value_string  = NULL;
-        libesedb_long_value_t *long_value = NULL;
+	libesedb_long_value_t *long_value = NULL;
 	uint8_t *value_data               = NULL;
 	static char *function             = "export_handle_export_long_record_value";
 	size64_t value_data_size          = 0;

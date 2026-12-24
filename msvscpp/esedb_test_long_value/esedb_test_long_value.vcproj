@@ -222,6 +222,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\tests\esedb_test_libfvalue.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\tests\esedb_test_macros.h"
 				>
 			</File>

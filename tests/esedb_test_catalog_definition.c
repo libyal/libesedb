@@ -30,6 +30,7 @@
 
 #include "esedb_test_libcerror.h"
 #include "esedb_test_libesedb.h"
+#include "esedb_test_libuna.h"
 #include "esedb_test_macros.h"
 #include "esedb_test_memory.h"
 #include "esedb_test_unused.h"
@@ -1560,6 +1561,557 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libesedb_catalog_definition_compare_name function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_catalog_definition_compare_name(
+     void )
+{
+	uint8_t name[ 11 ] = {
+		'M', 'S', 'y', 's', 'O', 'b', 'j', 'e', 'c', 't', 's' };
+
+	libcerror_error_t *error                          = NULL;
+	libesedb_catalog_definition_t *catalog_definition = NULL;
+	int result                                        = 0;
+
+	/* Test error cases
+	 */
+	result = libesedb_catalog_definition_compare_name(
+	          NULL,
+	          name,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_catalog_definition_initialize(
+	          &catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "catalog_definition",
+	 catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error case: catalog definition without a name
+	 */
+	result = libesedb_catalog_definition_compare_name(
+	          catalog_definition,
+	          name,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	catalog_definition->name = memory_allocate( 11 );
+
+	if( catalog_definition->name == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_copy(
+	     catalog_definition->name,
+	     name,
+	     11 ) == NULL )
+	{
+		goto on_error;
+	}
+	catalog_definition->name_size = 11;
+
+	/* Test error cases
+	 */
+	result = libesedb_catalog_definition_compare_name(
+	          catalog_definition,
+	          NULL,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_catalog_definition_compare_name(
+	          catalog_definition,
+	          name,
+	          0,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases
+	 */
+	result = libesedb_catalog_definition_compare_name(
+	          catalog_definition,
+	          name,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_compare_name(
+	          catalog_definition,
+	          name,
+	          10,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_compare_name(
+	          catalog_definition,
+	          (uint8_t *) "MSysObjectx",
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 */
+	result = libesedb_catalog_definition_free(
+	          &catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "catalog_definition",
+	 catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( catalog_definition != NULL )
+	{
+		libesedb_catalog_definition_free(
+		 &catalog_definition,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libesedb_catalog_definition_compare_name_with_utf8_string function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_catalog_definition_compare_name_with_utf8_string(
+     void )
+{
+	uint8_t name[ 11 ] = {
+		'M', 'S', 'y', 's', 'O', 'b', 'j', 'e', 'c', 't', 's' };
+
+	uint8_t utf8_string[ 12 ] = {
+		'M', 'S', 'y', 's', 'O', 'b', 'j', 'e', 'c', 't', 's', 0 };
+
+	libcerror_error_t *error                          = NULL;
+	libesedb_catalog_definition_t *catalog_definition = NULL;
+	int result                                        = 0;
+
+	/* Test error cases
+	 */
+	result = libesedb_catalog_definition_compare_name_with_utf8_string(
+	          NULL,
+	          utf8_string,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_catalog_definition_initialize(
+	          &catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "catalog_definition",
+	 catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error case: catalog definition without a name
+	 */
+	result = libesedb_catalog_definition_compare_name_with_utf8_string(
+	          catalog_definition,
+	          utf8_string,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	catalog_definition->name = memory_allocate( 11 );
+
+	if( catalog_definition->name == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_copy(
+	     catalog_definition->name,
+	     name,
+	     11 ) == NULL )
+	{
+		goto on_error;
+	}
+	catalog_definition->name_size = 11;
+
+	/* Test regular cases
+	 */
+	result = libesedb_catalog_definition_compare_name_with_utf8_string(
+	          catalog_definition,
+	          utf8_string,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_compare_name_with_utf8_string(
+	          catalog_definition,
+	          utf8_string,
+	          10,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_LESS );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_compare_name_with_utf8_string(
+	          catalog_definition,
+	          (uint8_t *) "MSysObjectx",
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_GREATER );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 */
+	result = libesedb_catalog_definition_free(
+	          &catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "catalog_definition",
+	 catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( catalog_definition != NULL )
+	{
+		libesedb_catalog_definition_free(
+		 &catalog_definition,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libesedb_catalog_definition_compare_name_with_utf16_string function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_catalog_definition_compare_name_with_utf16_string(
+     void )
+{
+	uint8_t name[ 11 ] = {
+		'M', 'S', 'y', 's', 'O', 'b', 'j', 'e', 'c', 't', 's' };
+
+	uint16_t utf16_string[ 11 ] = {
+		'M', 'S', 'y', 's', 'O', 'b', 'j', 'e', 'c', 't', 's' };
+
+	uint16_t greater_utf16_string[ 11 ] = {
+		'M', 'S', 'y', 's', 'O', 'b', 'j', 'e', 'c', 't', 'x' };
+
+	libcerror_error_t *error                          = NULL;
+	libesedb_catalog_definition_t *catalog_definition = NULL;
+	int result                                        = 0;
+
+	/* Test error cases
+	 */
+	result = libesedb_catalog_definition_compare_name_with_utf16_string(
+	          NULL,
+	          utf16_string,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_catalog_definition_initialize(
+	          &catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "catalog_definition",
+	 catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error case: catalog definition without a name
+	 */
+	result = libesedb_catalog_definition_compare_name_with_utf16_string(
+	          catalog_definition,
+	          utf16_string,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	catalog_definition->name = memory_allocate( 11 );
+
+	if( catalog_definition->name == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_copy(
+	     catalog_definition->name,
+	     name,
+	     11 ) == NULL )
+	{
+		goto on_error;
+	}
+	catalog_definition->name_size = 11;
+
+	/* Test regular cases
+	 */
+	result = libesedb_catalog_definition_compare_name_with_utf16_string(
+	          catalog_definition,
+	          utf16_string,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_EQUAL );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_compare_name_with_utf16_string(
+	          catalog_definition,
+	          utf16_string,
+	          10,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_LESS );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libesedb_catalog_definition_compare_name_with_utf16_string(
+	          catalog_definition,
+	          greater_utf16_string,
+	          11,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBUNA_COMPARE_GREATER );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Clean up
+	 */
+	result = libesedb_catalog_definition_free(
+	          &catalog_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "catalog_definition",
+	 catalog_definition );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( catalog_definition != NULL )
+	{
+		libesedb_catalog_definition_free(
+		 &catalog_definition,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
 
 /* The main program
@@ -1737,6 +2289,18 @@ int main(
 	 "libesedb_catalog_definition_get_utf16_template_name",
 	 esedb_test_catalog_definition_get_utf16_template_name,
 	 catalog_definition );
+
+	ESEDB_TEST_RUN(
+	 "libesedb_catalog_definition_compare_name",
+	 esedb_test_catalog_definition_compare_name );
+
+	ESEDB_TEST_RUN(
+	 "libesedb_catalog_definition_compare_name_with_utf8_string",
+	 esedb_test_catalog_definition_compare_name_with_utf8_string );
+
+	ESEDB_TEST_RUN(
+	 "libesedb_catalog_definition_compare_name_with_utf16_string",
+	 esedb_test_catalog_definition_compare_name_with_utf16_string );
 
 	/* Clean up
 	 */

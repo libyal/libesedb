@@ -35,7 +35,7 @@ const system_character_t *database_type_descriptions[ ] = {
 	_SYSTEM_STRING( "System Resource Usage Monitor (SRUM)" ),
 	_SYSTEM_STRING( "MSIE WebCache" ),
 	_SYSTEM_STRING( "Windows Search" ),
-	_SYSTEM_STRING( "Windows Security" ),
+	_SYSTEM_STRING( "Windows Security" )
 };
 
 database_type_descriptor_t database_type_descriptors[ ] = {

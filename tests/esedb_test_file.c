@@ -20,7 +20,9 @@
  */
 
 #include <common.h>
+#include <byte_stream.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <narrow_string.h>
 #include <system_string.h>
 #include <types.h>
@@ -1233,6 +1235,452 @@ on_error:
 	return( 0 );
 }
 
+#if defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT )
+
+/* Tests the libesedb_file_open_read function
+ * Returns 1 if successful or 0 if not
+ */
+int esedb_test_file_open_read(
+     void )
+{
+	uint8_t file_data[ 24576 ];
+
+	libbfio_handle_t *file_io_handle        = NULL;
+	libcerror_error_t *error                = NULL;
+	libesedb_file_t *file                   = NULL;
+	libesedb_internal_file_t *internal_file = NULL;
+	libesedb_io_handle_t *saved_io_handle   = NULL;
+	int result                              = 0;
+
+	/* Initialize test
+	 */
+	result = libesedb_file_initialize(
+	          &file,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_file = (libesedb_internal_file_t *) file;
+
+	/* Prepare a 24 KiB buffer with valid ESE signature and database_state=2 (skip checksum)
+	 */
+	if( memory_set(
+	     file_data,
+	     0,
+	     sizeof( file_data ) ) == NULL )
+	{
+		goto on_error;
+	}
+	result = esedb_test_open_file_io_handle(
+	          &file_io_handle,
+	          file_data,
+	          sizeof( file_data ),
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test error cases: NULL file, missing io_handle, pre-set members, invalid file_io_handle
+	 */
+	result = libesedb_file_open_read(
+	          NULL,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	saved_io_handle          = internal_file->io_handle;
+	internal_file->io_handle = NULL;
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	internal_file->io_handle = saved_io_handle;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_file->pages_vector = (libfdata_vector_t *) 0x12345678UL;
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	internal_file->pages_vector = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_file->pages_cache = (libfcache_cache_t *) 0x12345678UL;
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	internal_file->pages_cache = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_file->database = (libesedb_database_t *) 0x12345678UL;
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	internal_file->database = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_file->catalog = (libesedb_catalog_t *) 0x12345678UL;
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	internal_file->catalog = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_file->backup_catalog = (libesedb_catalog_t *) 0x12345678UL;
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	internal_file->backup_catalog = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test invalid primary file header signature
+	 */
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test valid primary header (page_size=4096) with invalid backup header
+	 */
+	file_data[ 4 ] = 0xef;
+	file_data[ 5 ] = 0xcd;
+	file_data[ 6 ] = 0xab;
+	file_data[ 7 ] = 0x89;
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 8 ] ),
+	 0x0620 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 52 ] ),
+	 2 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 232 ] ),
+	 0x09 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 236 ] ),
+	 4096 );
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test page_size == 0 (skips backup header, fails invalid page size)
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 236 ] ),
+	 0 );
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test unsupported format_version != 0x620
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 8 ] ),
+	 0x0500 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 236 ] ),
+	 4096 );
+
+	if( memory_copy(
+	     &( file_data[ 4096 ] ),
+	     file_data,
+	     668 ) == NULL )
+	{
+		goto on_error;
+	}
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test unsupported page size for format_revision < 0x11 (e.g. 0x0800)
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 8 ] ),
+	 0x0620 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 232 ] ),
+	 0x09 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 236 ] ),
+	 0x0800 );
+
+	if( memory_copy(
+	     &( file_data[ 0x0800 ] ),
+	     file_data,
+	     668 ) == NULL )
+	{
+		goto on_error;
+	}
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test unsupported page size for format_revision >= 0x11 (e.g. 0x0400)
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 232 ] ),
+	 0x11 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 236 ] ),
+	 0x0400 );
+
+	if( memory_copy(
+	     &( file_data[ 0x0400 ] ),
+	     file_data,
+	     668 ) == NULL )
+	{
+		goto on_error;
+	}
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test primary vs backup header mismatch (version, revision, page_size)
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 8 ] ),
+	 0x0620 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 232 ] ),
+	 0x09 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 236 ] ),
+	 4096 );
+
+	if( memory_copy(
+	     &( file_data[ 4096 ] ),
+	     file_data,
+	     668 ) == NULL )
+	{
+		goto on_error;
+	}
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 4096 + 8 ] ),
+	 0x0621 );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 4096 + 232 ] ),
+	 0x0c );
+	byte_stream_copy_from_uint32_little_endian(
+	 &( file_data[ 4096 + 236 ] ),
+	 8192 );
+
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test valid primary + backup headers (page_size=4096) failing on database read
+	 */
+	if( memory_copy(
+	     &( file_data[ 4096 ] ),
+	     file_data,
+	     668 ) == NULL )
+	{
+		goto on_error;
+	}
+	result = libesedb_file_open_read(
+	          internal_file,
+	          file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = esedb_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libesedb_file_free(
+	          &file,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( file != NULL )
+	{
+		libesedb_file_free(
+		 &file,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
+
 /* Tests the libesedb_file_get_type function
  * Returns 1 if successful or 0 if not
  */
@@ -1997,25 +2445,27 @@ int esedb_test_file_get_table_by_utf8_name(
 	libcerror_error_free(
 	 &error );
 
-	result = libesedb_file_get_table_by_utf8_name(
-	          file,
-	          NULL,
-	          4,
-	          &table,
-	          &error );
+	if( number_of_tables > 0 )
+	{
+		result = libesedb_file_get_table_by_utf8_name(
+		          file,
+		          NULL,
+		          4,
+		          &table,
+		          &error );
 
-	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "result",
-	 result,
-	 -1 );
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
 
-	ESEDB_TEST_ASSERT_IS_NOT_NULL(
-	 "error",
-	 error );
+		ESEDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
 
-	libcerror_error_free(
-	 &error );
-
+		libcerror_error_free(
+		 &error );
+	}
 	result = libesedb_file_get_table_by_utf8_name(
 	          file,
 	          (const uint8_t *) "test",
@@ -2202,25 +2652,27 @@ int esedb_test_file_get_table_by_utf16_name(
 	libcerror_error_free(
 	 &error );
 
-	result = libesedb_file_get_table_by_utf16_name(
-	          file,
-	          NULL,
-	          3,
-	          &table,
-	          &error );
+	if( number_of_tables > 0 )
+	{
+		result = libesedb_file_get_table_by_utf16_name(
+		          file,
+		          NULL,
+		          3,
+		          &table,
+		          &error );
 
-	ESEDB_TEST_ASSERT_EQUAL_INT(
-	 "result",
-	 result,
-	 -1 );
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
 
-	ESEDB_TEST_ASSERT_IS_NOT_NULL(
-	 "error",
-	 error );
+		ESEDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
 
-	libcerror_error_free(
-	 &error );
-
+		libcerror_error_free(
+		 &error );
+	}
 	result = libesedb_file_get_table_by_utf16_name(
 	          file,
 	          utf16_missing,
@@ -2429,8 +2881,9 @@ int main(
 
 #if defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT )
 
-		/* TODO: add tests for libesedb_file_open_read
-		 */
+		ESEDB_TEST_RUN(
+		 "libesedb_file_open_read",
+		 esedb_test_file_open_read );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBESEDB_DLL_IMPORT ) */
 

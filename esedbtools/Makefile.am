@@ -31,8 +31,8 @@ esedbexport_SOURCES = \
 	esedbtools_libbfio.h \
 	esedbtools_libcdata.h \
 	esedbtools_libcerror.h \
-	esedbtools_libclocale.h \
 	esedbtools_libcfile.h \
+	esedbtools_libclocale.h \
 	esedbtools_libcnotify.h \
 	esedbtools_libcpath.h \
 	esedbtools_libesedb.h \

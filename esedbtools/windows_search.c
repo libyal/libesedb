@@ -75,6 +75,17 @@ int windows_search_decode(
 	uint32_t bitmask32           = 0;
 	uint8_t bitmask              = 0;
 
+	if( data == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid data.",
+		 function );
+
+		return( -1 );
+	}
 	if( encoded_data == NULL )
 	{
 		libcerror_error_set(

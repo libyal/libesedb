@@ -166,3 +166,8 @@ Notes
 * initial version based on liblnk
 * see `git log' for more recent change log
 
+20261223
+* improved unit test coverage
+  - libesedb: added tests for block_tree_node, page, page_tree, catalog, catalog_definition, long_value and record functions
+  - esedbtools: added tests for export_handle, info_handle, exchange, webcache and srumdb functions
+* style guide compliance: fixed space-indentation in libesedb_file.c, libesedb_page_tree.c, esedbtools_output.c and export_handle.c

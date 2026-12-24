@@ -202,6 +202,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\tests\esedb_test_libclocale.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\tests\esedb_test_macros.h"
 				>
 			</File>

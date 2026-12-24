@@ -198,6 +198,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\tests\esedb_test_libuna.h"
+				>
+			</File>
+			<File
 				RelativePath="..\..\tests\esedb_test_macros.h"
 				>
 			</File>

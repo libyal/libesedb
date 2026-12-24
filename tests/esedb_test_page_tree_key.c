@@ -284,6 +284,15 @@ int esedb_test_page_tree_key_set_data(
 	libesedb_page_tree_key_t *page_tree_key = NULL;
 	int result                              = 0;
 
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	int number_of_malloc_fail_tests         = 1;
+	int test_number                         = 0;
+
+#if defined( OPTIMIZATION_DISABLED )
+	int number_of_memcpy_fail_tests         = 1;
+#endif
+#endif
+
 	/* Initialize test
 	 */
 	result = libesedb_page_tree_key_initialize(
@@ -340,6 +349,46 @@ int esedb_test_page_tree_key_set_data(
 	libcerror_error_free(
 	 &error );
 
+	/* Test data already set
+	 */
+	result = libesedb_page_tree_key_set_data(
+	          page_tree_key,
+	          key_data,
+	          6,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Re-initialize for remaining error and zero-size cases
+	 */
+	result = libesedb_page_tree_key_free(
+	          &page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libesedb_page_tree_key_initialize(
+	          &page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
 	result = libesedb_page_tree_key_set_data(
 	          page_tree_key,
 	          NULL,
@@ -375,6 +424,92 @@ int esedb_test_page_tree_key_set_data(
 
 	libcerror_error_free(
 	 &error );
+
+	/* Test data_size == 0
+	 */
+	result = libesedb_page_tree_key_set_data(
+	          page_tree_key,
+	          key_data,
+	          0,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = libesedb_page_tree_key_set_data(
+		          page_tree_key,
+		          key_data,
+		          6,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#if defined( OPTIMIZATION_DISABLED )
+
+	for( test_number = 0;
+	     test_number < number_of_memcpy_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_memcpy_attempts_before_fail = test_number;
+
+		result = libesedb_page_tree_key_set_data(
+		          page_tree_key,
+		          key_data,
+		          6,
+		          &error );
+
+		if( esedb_test_memcpy_attempts_before_fail != -1 )
+		{
+			esedb_test_memcpy_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( OPTIMIZATION_DISABLED ) */
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
 
 	/* Clean up
 	 */
@@ -580,6 +715,7 @@ int esedb_test_page_tree_key_compare(
 	libcerror_error_t *error                       = NULL;
 	libesedb_page_tree_key_t *first_page_tree_key  = NULL;
 	libesedb_page_tree_key_t *second_page_tree_key = NULL;
+	uint8_t *saved_data                            = NULL;
 	int result                                     = 0;
 
 	/* Initialize test
@@ -668,6 +804,201 @@ int esedb_test_page_tree_key_compare(
 	 "error",
 	 error );
 
+	/* Test flexible match: first byte[1] has 0x80 bit set matching second byte[1]
+	 */
+	first_page_tree_key->data[ 1 ] = 0xff;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	first_page_tree_key->data[ 1 ] = 0x7f;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_EQUAL );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test LEAF with first > second and first < second
+	 */
+	first_page_tree_key->data[ 5 ] = 0x05;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_GREATER );
+
+	first_page_tree_key->data[ 5 ] = 0x01;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_LESS );
+
+	first_page_tree_key->data[ 5 ] = 0x02;
+
+	/* Test LEAF with different lengths
+	 */
+	first_page_tree_key->data_size = 4;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_LESS );
+
+	first_page_tree_key->data_size  = 6;
+	second_page_tree_key->data_size = 4;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_GREATER );
+
+	/* Test BRANCH comparisons: INDEX_VALUE equal -> GREATER, less -> EQUAL
+	 */
+	second_page_tree_key->type      = LIBESEDB_KEY_TYPE_BRANCH;
+	second_page_tree_key->data_size = 6;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_GREATER );
+
+	first_page_tree_key->data[ 5 ] = 0x01;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_EQUAL );
+
+	first_page_tree_key->data[ 5 ] = 0x02;
+
+	/* Test BRANCH comparisons: LONG_VALUE reversed byte order, longer -> GREATER, equal/shorter -> LESS_EQUAL
+	 */
+	first_page_tree_key->type       = LIBESEDB_KEY_TYPE_LONG_VALUE;
+	second_page_tree_key->data_size = 1;
+	second_page_tree_key->data[ 0 ] = 0x02;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_GREATER );
+
+	second_page_tree_key->data[ 0 ] = 0x03;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_LESS_EQUAL );
+
+	/* Test empty second key (data_size == 0)
+	 */
+	first_page_tree_key->type       = LIBESEDB_KEY_TYPE_INDEX_VALUE;
+	second_page_tree_key->type      = LIBESEDB_KEY_TYPE_BRANCH;
+	second_page_tree_key->data_size = 0;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_EQUAL );
+
+	second_page_tree_key->data_size = 6;
+	second_page_tree_key->type      = LIBESEDB_KEY_TYPE_LEAF;
+
+	/* Test unsupported first and second key types
+	 */
+	first_page_tree_key->type = LIBESEDB_KEY_TYPE_LEAF;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	first_page_tree_key->type = LIBESEDB_KEY_TYPE_INDEX_VALUE;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	second_page_tree_key->type = LIBESEDB_KEY_TYPE_INDEX_VALUE;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	second_page_tree_key->type = LIBESEDB_KEY_TYPE_LEAF;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Test error cases
 	 */
 	result = libesedb_page_tree_key_compare(
@@ -691,6 +1022,52 @@ int esedb_test_page_tree_key_compare(
 	          first_page_tree_key,
 	          NULL,
 	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test missing data pointers
+	 */
+	saved_data                = first_page_tree_key->data;
+	first_page_tree_key->data = NULL;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	first_page_tree_key->data = saved_data;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	saved_data                 = second_page_tree_key->data;
+	second_page_tree_key->data = NULL;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	second_page_tree_key->data = saved_data;
 
 	ESEDB_TEST_ASSERT_EQUAL_INT(
 	 "result",

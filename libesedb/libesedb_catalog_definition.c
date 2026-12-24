@@ -204,7 +204,7 @@ int libesedb_catalog_definition_read_data(
 	uint8_t variable_size_data_type_iterator            = 0;
 
 #if defined( HAVE_DEBUG_OUTPUT )
-	system_character_t *value_string                    = 0;
+	system_character_t *value_string                    = NULL;
 	size_t value_string_size                            = 0;
 	uint32_t value_32bit                                = 0;
 	uint16_t calculated_variable_size_data_types_offset = 0;
