@@ -879,7 +879,7 @@ int esedb_test_page_tree_key_compare(
 	 result,
 	 LIBFDATA_COMPARE_GREATER );
 
-	/* Test BRANCH comparisons: INDEX_VALUE equal -> GREATER, less -> EQUAL
+	/* Test BRANCH comparisons: INDEX_VALUE equal/less -> LESS_EQUAL, longer prefix -> GREATER
 	 */
 	second_page_tree_key->type      = LIBESEDB_KEY_TYPE_BRANCH;
 	second_page_tree_key->data_size = 6;
@@ -892,9 +892,9 @@ int esedb_test_page_tree_key_compare(
 	ESEDB_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
-	 LIBFDATA_COMPARE_GREATER );
+	 LIBFDATA_COMPARE_LESS_EQUAL );
 
-	first_page_tree_key->data[ 5 ] = 0x01;
+	second_page_tree_key->data_size = 4;
 
 	result = libesedb_page_tree_key_compare(
 	          first_page_tree_key,
@@ -904,7 +904,20 @@ int esedb_test_page_tree_key_compare(
 	ESEDB_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
-	 LIBFDATA_COMPARE_EQUAL );
+	 LIBFDATA_COMPARE_GREATER );
+
+	second_page_tree_key->data_size = 6;
+	first_page_tree_key->data[ 5 ]  = 0x01;
+
+	result = libesedb_page_tree_key_compare(
+	          first_page_tree_key,
+	          second_page_tree_key,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 LIBFDATA_COMPARE_LESS_EQUAL );
 
 	first_page_tree_key->data[ 5 ] = 0x02;
 
@@ -950,7 +963,7 @@ int esedb_test_page_tree_key_compare(
 	ESEDB_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
-	 LIBFDATA_COMPARE_EQUAL );
+	 LIBFDATA_COMPARE_LESS_EQUAL );
 
 	second_page_tree_key->data_size = 6;
 	second_page_tree_key->type      = LIBESEDB_KEY_TYPE_LEAF;

@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "esedb_test_function_hooks.h"
 #include "esedb_test_libcerror.h"
 #include "esedb_test_libesedb.h"
 #include "esedb_test_macros.h"
@@ -70,10 +71,60 @@ int esedb_test_notify_set_stream(
 	 "error",
 	 error );
 
+#if defined( ESEDB_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-	/* TODO test libcnotify_stream_set failure
+	result = libesedb_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	esedb_test_fclose_attempts_before_fail = 0;
+
+	result = libesedb_notify_set_stream(
+	          NULL,
+	          &error );
+
+	if( esedb_test_fclose_attempts_before_fail != -1 )
+	{
+		esedb_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		ESEDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
 	 */
+	result = libesedb_notify_stream_close(
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( ESEDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -176,10 +227,59 @@ int esedb_test_notify_stream_close(
 	 "error",
 	 error );
 
+#if defined( ESEDB_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-	/* TODO test libcnotify_stream_close failure
+	result = libesedb_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	esedb_test_fclose_attempts_before_fail = 0;
+
+	result = libesedb_notify_stream_close(
+	          &error );
+
+	if( esedb_test_fclose_attempts_before_fail != -1 )
+	{
+		esedb_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		ESEDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
 	 */
+	result = libesedb_notify_stream_close(
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( ESEDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 

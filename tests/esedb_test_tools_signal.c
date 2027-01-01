@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "esedb_test_function_hooks.h"
 #include "esedb_test_libcerror.h"
 #include "esedb_test_macros.h"
 #include "esedb_test_unused.h"
@@ -124,6 +125,35 @@ int esedb_test_tools_signal_attach(
 	libcerror_error_free(
 	 &error );
 
+#if !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS )
+	/* Test error cases with the signal function failing
+	 */
+	esedb_test_signal_attempts_before_fail = 0;
+
+	result = esedbtools_signal_attach(
+	          esedb_test_tools_signal_handler_function,
+	          &error );
+
+	if( esedb_test_signal_attempts_before_fail != -1 )
+	{
+		esedb_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		ESEDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS ) */
+
 	return( 1 );
 
 on_error:
@@ -157,6 +187,47 @@ int esedb_test_tools_signal_detach(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+#if !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS )
+	/* Test error cases with the signal function failing
+	 */
+	esedb_test_signal_attempts_before_fail = 0;
+
+	result = esedbtools_signal_detach(
+	          &error );
+
+	if( esedb_test_signal_attempts_before_fail != -1 )
+	{
+		esedb_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		ESEDB_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Restore the default signal handler
+	 */
+	result = esedbtools_signal_detach(
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 

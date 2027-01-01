@@ -622,7 +622,8 @@ int libesedb_long_value_get_record_value(
 
 				goto on_error;
 			}
-			if( ( data_segment->data_size > 1 )
+			if( ( internal_long_value->io_handle->format_revision >= LIBESEDB_FORMAT_REVISION_EXTENDED_PAGE_HEADER )
+			 && ( data_segment->data_size > 1 )
 			 && ( data_segment->data[ 0 ] == 0x18 ) )
 			{
 				if( libesedb_compression_lzxpress_decompress_get_size(
@@ -642,7 +643,8 @@ int libesedb_long_value_get_record_value(
 					goto on_error;
 				}
 				if( ( uncompressed_data_size == 0 )
-				 || ( uncompressed_data_size > MEMORY_MAXIMUM_ALLOCATION_SIZE ) )
+				 || ( uncompressed_data_size > MEMORY_MAXIMUM_ALLOCATION_SIZE )
+				 || ( uncompressed_data_size > ( (size_t) data_size - data_offset ) ) )
 				{
 					libcerror_error_set(
 					 error,

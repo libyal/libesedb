@@ -165,6 +165,47 @@ m4_define([RUN_TEST_ESEDBTOOL_AND_COMPARE_FILES],
     AT_CLEANUP])
   ])
 
+dnl Runs a esedbtool with the given options and checks only the exit status
+dnl Arguments:
+dnl   tool_name
+dnl   test_profile
+dnl   options
+dnl   expected exit status
+dnl   test_inputs
+m4_define([RUN_TEST_ESEDBTOOL_ONLY_STATUS],
+  [m4_foreach_w(
+    [test_input],
+    [$5],
+    [m4_define([test_file], [_strip(get_test_input_value([test_input], 3))])
+
+    m4_define([sanitized_test_file],
+      [m4_translit([test_file], [[],[],[]"'`\], [______])])
+
+    m4_ifblank(
+      $3,
+      [m4_define(
+        [test_description],
+        [$1 with input: 'sanitized_test_file' and exit status: $4])],
+      [m4_define(
+        [test_description],
+        [$1 with options: $3 and input: 'sanitized_test_file' and exit status: $4])])
+
+    AT_SETUP(test_description)
+
+    AT_SKIP_IF(
+      [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+    TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/input/test_file"`
+
+    AT_CHECK(
+      [ath_fn_run_esedbtools_binary $1 $3 "${TEST_FILE}"],
+      [$4],
+      [ignore],
+      [ignore])
+
+    AT_CLEANUP])
+  ])
+
 dnl Runs a esedbtool and compares stdout against a reference
 dnl Arguments:
 dnl   tool_name
@@ -254,3 +295,206 @@ RUN_TEST_ESEDBTOOL_AND_COMPARE_FILES(
   [esedbexport],
   [],
   test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbinfo],
+  [esedbinfo],
+  [-h],
+  [0],
+  test_inputs_esedbinfo)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbinfo],
+  [esedbinfo],
+  [-V],
+  [0],
+  test_inputs_esedbinfo)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbinfo],
+  [esedbinfo],
+  [-v],
+  [0],
+  test_inputs_esedbinfo)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbinfo],
+  [esedbinfo],
+  [-Z],
+  [1],
+  test_inputs_esedbinfo)
+
+AT_SETUP([esedbinfo without input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_esedbtools_binary esedbinfo],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([esedbinfo with non-existent input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_esedbtools_binary esedbinfo non_existent_file.edb],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-h],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-V],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-v],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-Z],
+  [1],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-c windows-1252],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-c invalid-codepage],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-m all],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-m tables],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-m invalid],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-l esedb_test_export_tools.log],
+  [0],
+  test_inputs_esedbexport)
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-t custom_target],
+  [0],
+  test_inputs_esedbexport)
+
+m4_foreach_w(
+  [test_input],
+  test_inputs_esedbexport,
+  [m4_define([test_file], [_strip(get_test_input_value([test_input], 3))])
+
+  m4_define([sanitized_test_file],
+    [m4_translit([test_file], [[],[],[]"'`\], [______])])
+
+  AT_SETUP([esedbexport with options: -T MSysObjects and input: 'sanitized_test_file' and exit status: 0])
+
+  AT_SKIP_IF(
+    [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+  TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/input/test_file"`
+
+  AT_SKIP_IF(
+    [! ath_fn_run_esedbtools_binary esedbinfo "${TEST_FILE}" | grep "MSysObjects" >/dev/null 2>&1])
+
+  AT_CHECK(
+    [ath_fn_run_esedbtools_binary esedbexport -T MSysObjects "${TEST_FILE}"],
+    [0],
+    [ignore],
+    [ignore])
+
+  AT_CLEANUP])
+
+RUN_TEST_ESEDBTOOL_ONLY_STATUS(
+  [esedbexport],
+  [esedbexport],
+  [-T non_existent_table],
+  [1],
+  test_inputs_esedbexport)
+
+AT_SETUP([esedbexport without input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_esedbtools_binary esedbexport],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([esedbexport with non-existent input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_esedbtools_binary esedbexport non_existent_file.edb],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([esedbexport with existing target directory])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [mkdir -p existing_target.export && ath_fn_run_esedbtools_binary esedbexport -t existing_target non_existent_file.edb],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP

@@ -2586,12 +2586,16 @@ int esedb_test_record_get_long_value_data_segments_list(
 {
 	uint8_t image_data[ 16384 ];
 	uint8_t long_value_key[ 4 ]         = { 0x01, 0x00, 0x00, 0x00 };
+	uint8_t long_value_key_8byte[ 8 ]   = { 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 	uint8_t missing_long_value_key[ 4 ] = { 0x02, 0x00, 0x00, 0x00 };
+	uint8_t utf8_string[ 64 ];
+	uint16_t utf16_string[ 64 ];
 
 	libbfio_handle_t *file_io_handle              = NULL;
 	libcerror_error_t *error                      = NULL;
 	libesedb_data_definition_t *data_definition   = NULL;
 	libesedb_io_handle_t *io_handle               = NULL;
+	libesedb_long_value_t *long_value             = NULL;
 	libesedb_page_tree_t *long_values_page_tree   = NULL;
 	libesedb_page_tree_t *table_page_tree         = NULL;
 	libesedb_record_t *record                     = NULL;
@@ -2599,6 +2603,13 @@ int esedb_test_record_get_long_value_data_segments_list(
 	libfcache_cache_t *pages_cache                = NULL;
 	libfdata_list_t *data_segments_list           = NULL;
 	libfdata_vector_t *pages_vector               = NULL;
+	double value_double                           = 0.0;
+	float value_float                             = 0.0;
+	size_t value_size                             = 0;
+	uint64_t value_64bit                          = 0;
+	uint32_t value_32bit                          = 0;
+	uint16_t value_16bit                          = 0;
+	uint8_t value_8bit                            = 0;
 	int result                                    = 0;
 	int segment_index                             = 0;
 
@@ -2885,6 +2896,253 @@ int esedb_test_record_get_long_value_data_segments_list(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test case with 8-byte long value key
+	 */
+	result = libesedb_record_get_long_value_data_segments_list(
+	          (libesedb_internal_record_t *) record,
+	          long_value_key_8byte,
+	          8,
+	          &data_segments_list,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "data_segments_list",
+	 data_segments_list );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test libesedb_record_get_long_value on a non-long-value column (col 14)
+	 */
+	result = libesedb_record_get_long_value(
+	          record,
+	          14,
+	          &long_value,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "long_value",
+	 long_value );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test type-mismatch error paths on record value getters
+	 */
+	result = libesedb_record_get_value_boolean(
+	          record,
+	          4,
+	          &value_8bit,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_8bit(
+	          record,
+	          4,
+	          &value_8bit,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_16bit(
+	          record,
+	          4,
+	          &value_16bit,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_32bit(
+	          record,
+	          0,
+	          &value_32bit,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_64bit(
+	          record,
+	          0,
+	          &value_64bit,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_floating_point_32bit(
+	          record,
+	          0,
+	          &value_float,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_floating_point_64bit(
+	          record,
+	          0,
+	          &value_double,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_filetime(
+	          record,
+	          0,
+	          &value_64bit,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_utf8_string_size(
+	          record,
+	          4,
+	          &value_size,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_utf8_string(
+	          record,
+	          4,
+	          utf8_string,
+	          64,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_utf16_string_size(
+	          record,
+	          4,
+	          &value_size,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_utf16_string(
+	          record,
+	          4,
+	          utf16_string,
+	          64,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_binary_data_size(
+	          record,
+	          4,
+	          &value_size,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_record_get_value_binary_data(
+	          record,
+	          4,
+	          utf8_string,
+	          64,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Test case where the long value key does not exist
 	 */

@@ -493,6 +493,7 @@ esedb_test_multi_value_LDADD = \
 	@LIBCERROR_LIBADD@
 
 esedb_test_notify_SOURCES = \
+	esedb_test_function_hooks.c esedb_test_function_hooks.h \
 	esedb_test_libcerror.h \
 	esedb_test_libesedb.h \
 	esedb_test_macros.h \
@@ -921,6 +922,7 @@ esedb_test_tools_output_LDADD = \
 
 esedb_test_tools_signal_SOURCES = \
 	../esedbtools/esedbtools_signal.c ../esedbtools/esedbtools_signal.h \
+	esedb_test_function_hooks.c esedb_test_function_hooks.h \
 	esedb_test_libcerror.h \
 	esedb_test_macros.h \
 	esedb_test_tools_signal.c \
@@ -1164,7 +1166,8 @@ atconfig: $(top_builddir)/config.status
 check-build: $(check_PROGRAMS)
 
 check-local: $(check_AUTOTESTS)
-	@fail=0; \
+	@find "$(top_builddir)" -name '*.gcda' -type f -exec rm -f {} +; \
+	fail=0; \
 	for test_suite in $(check_AUTOTESTS); do \
 		$(AM_TESTS_ENVIRONMENT) $(SHELL) "./$$test_suite" $(TESTSUITEFLAGS) || fail=1; \
 		echo ""; \
@@ -1234,6 +1237,9 @@ EXTRA_DIST = \
 CLEANFILES = \
 	$(check_AUTOTESTS) \
 	*.exe \
+	*.gcda \
+	*.gcno \
+	*.gcov \
 	*.tmp \
 	esedb_test_tools_getopt.log \
 	log_handle_test.log \

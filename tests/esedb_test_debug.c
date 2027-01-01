@@ -60,9 +60,6 @@ int esedb_test_debug_print_file_type(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_database_state function
@@ -92,9 +89,6 @@ int esedb_test_debug_print_database_state(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_page_flags function
@@ -118,9 +112,6 @@ int esedb_test_debug_print_page_flags(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_page_value_definition_type function
@@ -150,9 +141,6 @@ int esedb_test_debug_print_page_value_definition_type(
 	 (uint16_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_page_tag_flags function
@@ -176,9 +164,6 @@ int esedb_test_debug_print_page_tag_flags(
 	 (uint8_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_tagged_data_type_flags function
@@ -202,9 +187,6 @@ int esedb_test_debug_print_tagged_data_type_flags(
 	 (uint8_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_table_group_of_bits function
@@ -228,9 +210,6 @@ int esedb_test_debug_print_table_group_of_bits(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_column_group_of_bits function
@@ -251,9 +230,6 @@ int esedb_test_debug_print_column_group_of_bits(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_index_group_of_bits function
@@ -274,9 +250,6 @@ int esedb_test_debug_print_index_group_of_bits(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_file_attribute_flags function
@@ -300,9 +273,6 @@ int esedb_test_debug_print_file_attribute_flags(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_lcmap_flags function
@@ -320,9 +290,6 @@ int esedb_test_debug_print_lcmap_flags(
 	 (uint32_t) -1 );
 
 	return( 1 );
-
-on_error:
-	return( 0 );
 }
 
 /* Tests the libesedb_debug_print_log_time function

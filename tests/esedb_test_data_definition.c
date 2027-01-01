@@ -768,6 +768,84 @@ int esedb_test_data_definition_read_record_linear(
 	 data_size,
 	 (size_t) 16 );
 
+	/* Test libesedb_data_definition_read_data error cases
+	 */
+	result = libesedb_data_definition_read_data(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          NULL,
+	          &data_size,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_data_definition_read_data(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          &data,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_data_definition_read_data(
+	          data_definition,
+	          file_io_handle,
+	          NULL,
+	          pages_vector,
+	          pages_cache,
+	          &data,
+	          &data_size,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	data_definition->page_value_index = 99;
+
+	result = libesedb_data_definition_read_data(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          &data,
+	          &data_size,
+	          &error );
+
+	data_definition->page_value_index = 0;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
 	result = libcdata_array_initialize(
 	          &values_array,
 	          0,
@@ -777,6 +855,112 @@ int esedb_test_data_definition_read_record_linear(
 	 "result",
 	 result,
 	 1 );
+
+	/* Test libesedb_data_definition_read_record error cases
+	 */
+	result = libesedb_data_definition_read_record(
+	          data_definition,
+	          file_io_handle,
+	          NULL,
+	          pages_vector,
+	          pages_cache,
+	          table_definition,
+	          NULL,
+	          values_array,
+	          &record_flags,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_data_definition_read_record(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          NULL,
+	          NULL,
+	          values_array,
+	          &record_flags,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_data_definition_read_record(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          table_definition,
+	          NULL,
+	          NULL,
+	          &record_flags,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_data_definition_read_record(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          table_definition,
+	          NULL,
+	          values_array,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	data_definition->page_value_index = 99;
+
+	result = libesedb_data_definition_read_record(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          table_definition,
+	          NULL,
+	          values_array,
+	          &record_flags,
+	          &error );
+
+	data_definition->page_value_index = 0;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Test regular LINEAR tagged record read
 	 */
@@ -811,6 +995,36 @@ int esedb_test_data_definition_read_record_linear(
 	 "number_of_values",
 	 number_of_values,
 	 2 );
+
+	/* Test LINEAR tagged record read with template_table_definition
+	 */
+	result = libcdata_array_clear(
+	          values_array,
+	          (int (*)(intptr_t **, libcerror_error_t **)) &libfvalue_value_free,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libesedb_data_definition_read_record(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          table_definition,
+	          table_definition,
+	          values_array,
+	          &record_flags,
+	          &error );
+
+	if( result == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
 
 	/* Test libesedb_data_definition_read_long_value (valid 8B and invalid 16B)
 	 */
@@ -895,6 +1109,10 @@ int esedb_test_data_definition_read_record_linear(
 	data_definition->data_offset      = 40 + 24;
 	data_definition->data_size        = 8;
 
+	/* Before format revision 0x11 a leading 0x18 byte is not treated as compressed
+	 */
+	io_handle->format_revision = 0x0000000c;
+
 	result = libesedb_data_definition_read_long_value_segment(
 	          data_definition,
 	          file_io_handle,
@@ -914,10 +1132,113 @@ int esedb_test_data_definition_read_record_linear(
 	ESEDB_TEST_ASSERT_EQUAL_UINT32(
 	 "next_segment_offset",
 	 next_segment_offset,
-	 (uint32_t) 24 );
+	 (uint32_t) 16 );
 
-	/* Test error cases: zero-size segment and offset overflow
+	/* From format revision 0x11 onward a leading 0x18 byte indicates LZXPRESS compression
 	 */
+	io_handle->format_revision = LIBESEDB_FORMAT_REVISION_EXTENDED_PAGE_HEADER;
+
+	result = libesedb_data_definition_read_long_value_segment(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          16,
+	          data_segments_list,
+	          &next_segment_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_EQUAL_UINT32(
+	 "next_segment_offset",
+	 next_segment_offset,
+	 (uint32_t) 32 );
+
+	/* Test error cases: NULL args, invalid page value index, zero-size segment, and offset overflow
+	 */
+	result = libesedb_data_definition_read_long_value_segment(
+	          data_definition,
+	          file_io_handle,
+	          NULL,
+	          pages_vector,
+	          pages_cache,
+	          0,
+	          data_segments_list,
+	          &next_segment_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_data_definition_read_long_value_segment(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          0,
+	          NULL,
+	          &next_segment_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_data_definition_read_long_value_segment(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          0,
+	          data_segments_list,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	data_definition->page_value_index = 99;
+
+	result = libesedb_data_definition_read_long_value_segment(
+	          data_definition,
+	          file_io_handle,
+	          io_handle,
+	          pages_vector,
+	          pages_cache,
+	          0,
+	          data_segments_list,
+	          &next_segment_offset,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
 	data_definition->page_value_index = 1;
 	data_definition->data_offset      = 40 + 24;
 	data_definition->data_size        = 0;
@@ -928,7 +1249,7 @@ int esedb_test_data_definition_read_record_linear(
 	          io_handle,
 	          pages_vector,
 	          pages_cache,
-	          24,
+	          32,
 	          data_segments_list,
 	          &next_segment_offset,
 	          &error );

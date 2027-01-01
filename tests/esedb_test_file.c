@@ -202,7 +202,7 @@ int esedb_test_file_initialize(
 	int result                      = 0;
 
 #if defined( HAVE_ESEDB_TEST_MEMORY )
-	int number_of_malloc_fail_tests = 1;
+	int number_of_malloc_fail_tests = 3;
 	int number_of_memset_fail_tests = 1;
 	int test_number                 = 0;
 #endif
@@ -511,6 +511,24 @@ int esedb_test_file_open(
 	          file,
 	          NULL,
 	          LIBESEDB_OPEN_READ,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_open(
+	          file,
+	          narrow_source,
+	          0,
 	          &error );
 
 	ESEDB_TEST_ASSERT_EQUAL_INT(
@@ -892,6 +910,24 @@ int esedb_test_file_open_file_io_handle(
 	          file,
 	          NULL,
 	          LIBESEDB_OPEN_READ,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libesedb_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          0,
 	          &error );
 
 	ESEDB_TEST_ASSERT_EQUAL_INT(

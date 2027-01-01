@@ -43,6 +43,7 @@
 #include "esedb_test_record_image.h"
 #include "esedb_test_unused.h"
 
+#include "../libesedb/libesedb_catalog_definition.h"
 #include "../libesedb/libesedb_data_definition.h"
 #include "../libesedb/libesedb_definitions.h"
 #include "../libesedb/libesedb_io_handle.h"
@@ -66,6 +67,7 @@ int esedb_test_tools_windows_security_export_record_functions(
 	FILE *record_file_stream                      = NULL;
 	libbfio_handle_t *file_io_handle              = NULL;
 	libcerror_error_t *error                      = NULL;
+	libesedb_catalog_definition_t *column_def     = NULL;
 	libesedb_data_definition_t *data_definition   = NULL;
 	libesedb_io_handle_t *io_handle               = NULL;
 	libesedb_page_tree_t *long_values_page_tree   = NULL;
@@ -80,6 +82,11 @@ int esedb_test_tools_windows_security_export_record_functions(
 	int result                                    = 0;
 	int segment_index                             = 0;
 	int value_entry                               = 0;
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	int number_of_malloc_fail_tests               = 2;
+	int test_number                               = 0;
+#endif
 
 	/* Test error cases with an invalid record
 	 */
@@ -497,6 +504,174 @@ int esedb_test_tools_windows_security_export_record_functions(
 
 	libcerror_error_free(
 	 &error );
+
+	/* Test windows_security_export_record_value_filetime with a valid 8-byte binary value
+	 */
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          8,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_BINARY_DATA;
+
+	result = windows_security_export_record_value_filetime(
+	          record,
+	          8,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = windows_security_export_record_value_filetime(
+	          record,
+	          8,
+	          _BYTE_STREAM_ENDIAN_BIG,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_security_export_record_value_filetime(
+		          record,
+		          8,
+		          _BYTE_STREAM_ENDIAN_LITTLE,
+		          record_file_stream,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_DATE_TIME;
+
+	/* Test windows_security_export_record_value_utf16_string with a valid inline binary value
+	 */
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          13,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_BINARY_DATA;
+
+	result = windows_security_export_record_value_utf16_string(
+	          record,
+	          13,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = windows_security_export_record_value_utf16_string(
+	          record,
+	          13,
+	          _BYTE_STREAM_ENDIAN_BIG,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_security_export_record_value_utf16_string(
+		          record,
+		          13,
+		          _BYTE_STREAM_ENDIAN_LITTLE,
+		          record_file_stream,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_TEXT;
 
 	/* Test windows_security_export_record_value_filetime with empty binary value (col 15)
 	 */

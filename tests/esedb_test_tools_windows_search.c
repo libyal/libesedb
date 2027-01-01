@@ -43,6 +43,7 @@
 #include "esedb_test_record_image.h"
 #include "esedb_test_unused.h"
 
+#include "../libesedb/libesedb_catalog_definition.h"
 #include "../libesedb/libesedb_data_definition.h"
 #include "../libesedb/libesedb_definitions.h"
 #include "../libesedb/libesedb_io_handle.h"
@@ -146,6 +147,25 @@ int esedb_test_tools_windows_search_decode(
 
 	result = windows_search_decode(
 	          decoded_data,
+	          16,
+	          NULL,
+	          16,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = windows_search_decode(
+	          decoded_data,
 	          (size_t) SSIZE_MAX + 1,
 	          encoded_data,
 	          (size_t) SSIZE_MAX + 1,
@@ -203,10 +223,16 @@ int esedb_test_tools_windows_search_export_compressed_string_value(
 	uint8_t encoded_value_data[ 16 ];
 	uint8_t file_data[ 16 ];
 
-	FILE *record_file_stream = NULL;
-	libcerror_error_t *error = NULL;
-	size_t data_size         = 0;
-	int result               = 0;
+	FILE *record_file_stream        = NULL;
+	libcerror_error_t *error        = NULL;
+	void *memset_result             = NULL;
+	size_t data_size                = 0;
+	int result                      = 0;
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	int number_of_malloc_fail_tests = 3;
+	int test_number                 = 0;
+#endif
 
 	/* Test error cases
 	 */
@@ -641,6 +667,318 @@ int esedb_test_tools_windows_search_export_compressed_string_value(
 	}
 	record_file_stream = NULL;
 
+	/* Test compression type 0x02 (byte-index LZXPRESS Huffman) error and fallback cases
+	 */
+	record_file_stream = tmpfile();
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "record_file_stream",
+	 record_file_stream );
+
+	/* Size < 3 error case
+	 */
+	decoded_value_data[ 0 ] = 0x02;
+	decoded_value_data[ 1 ] = 0x00;
+
+	result = windows_search_decode(
+	          encoded_value_data,
+	          2,
+	          decoded_value_data,
+	          2,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_compressed_string_value(
+	          encoded_value_data,
+	          2,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Size >= 3 with invalid Huffman data (exercises decompression error handling)
+	 */
+	memset_result = memory_set(
+	                 decoded_value_data,
+	                 0,
+	                 sizeof( decoded_value_data ) );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
+
+	decoded_value_data[ 0 ] = 0x02;
+	decoded_value_data[ 1 ] = 0x04;
+	decoded_value_data[ 2 ] = 0x00;
+
+	result = windows_search_decode(
+	          encoded_value_data,
+	          16,
+	          decoded_value_data,
+	          16,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_compressed_string_value(
+	          encoded_value_data,
+	          16,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Compression type 0 with invalid run-length compressed data (truncated)
+	 */
+	decoded_value_data[ 0 ] = 0x00;
+	decoded_value_data[ 1 ] = 0x02;
+	decoded_value_data[ 2 ] = 0x00;
+	decoded_value_data[ 3 ] = 0x00;
+
+	result = windows_search_decode(
+	          encoded_value_data,
+	          4,
+	          decoded_value_data,
+	          4,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_compressed_string_value(
+	          encoded_value_data,
+	          4,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Compression type 0 with high surrogate at end of UTF-16 stream
+	 */
+	decoded_value_data[ 0 ] = 0x00;
+	decoded_value_data[ 1 ] = 0x01;
+	decoded_value_data[ 2 ] = 0x41;
+	decoded_value_data[ 3 ] = 0x00;
+	decoded_value_data[ 4 ] = 0x01;
+	decoded_value_data[ 5 ] = 0x00;
+	decoded_value_data[ 6 ] = 0xd8;
+
+	result = windows_search_decode(
+	          encoded_value_data,
+	          7,
+	          decoded_value_data,
+	          7,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_compressed_string_value(
+	          encoded_value_data,
+	          7,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	/* Test windows_search_export_compressed_string_value with malloc failing
+	 * on compression type 0x02, 0x00, and 0x01
+	 */
+	decoded_value_data[ 0 ] = 0x02;
+	decoded_value_data[ 1 ] = 0x04;
+	decoded_value_data[ 2 ] = 0x00;
+
+	result = windows_search_decode(
+	          encoded_value_data,
+	          16,
+	          decoded_value_data,
+	          16,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_search_export_compressed_string_value(
+		          encoded_value_data,
+		          16,
+		          LIBESEDB_CODEPAGE_WINDOWS_1252,
+		          record_file_stream,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else if( result == -1 )
+		{
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	decoded_value_data[ 0 ] = 0x00;
+	decoded_value_data[ 1 ] = 0x01;
+	decoded_value_data[ 2 ] = 0x41;
+	decoded_value_data[ 3 ] = 0x00;
+
+	result = windows_search_decode(
+	          encoded_value_data,
+	          4,
+	          decoded_value_data,
+	          4,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_search_export_compressed_string_value(
+		          encoded_value_data,
+		          4,
+		          LIBESEDB_CODEPAGE_WINDOWS_1252,
+		          record_file_stream,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	decoded_value_data[ 0 ] = 0x01;
+	decoded_value_data[ 1 ] = 'A';
+	decoded_value_data[ 2 ] = 'B';
+
+	result = windows_search_decode(
+	          encoded_value_data,
+	          3,
+	          decoded_value_data,
+	          3,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_search_export_compressed_string_value(
+		          encoded_value_data,
+		          3,
+		          LIBESEDB_CODEPAGE_WINDOWS_1252,
+		          record_file_stream,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+
+	if( fclose( record_file_stream ) != 0 )
+	{
+		goto on_error;
+	}
+	record_file_stream = NULL;
+
 	return( 1 );
 
 on_error:
@@ -665,25 +1003,113 @@ on_error:
 int esedb_test_tools_windows_search_export_record_functions(
      void )
 {
+	static const char *compressed_string_names[ 56 ] = {
+		"System_Kind",
+		"System_Title",
+		"System_Author",
+		"System_Comment",
+		"System_ItemUrl",
+		"System_Subject",
+		"System_FileName",
+		"System_Identity",
+		"System_ItemName",
+		"System_ItemType",
+		"System_KindText",
+		"System_MIMEType",
+		"System_Copyright",
+		"System_FileOwner",
+		"System_Media_MCDI",
+		"System_RatingText",
+		"System_ItemAuthors",
+		"System_Music_Genre",
+		"System_ParsingName",
+		"System_ComputerName",
+		"System_ItemTypeText",
+		"System_Music_Artist",
+		"System_Search_Store",
+		"System_FileExtension",
+		"System_Message_Store",
+		"System_FlagStatusText",
+		"System_ImportanceText",
+		"System_ItemNamePrefix",
+		"System_Media_SubTitle",
+		"System_Message_ToName",
+		"System_Music_Composer",
+		"System_ItemNameDisplay",
+		"System_ItemPathDisplay",
+		"System_Media_ContentID",
+		"System_Media_Publisher",
+		"System_Music_PartOfSet",
+		"System_Image_Dimensions",
+		"System_ItemParticipants",
+		"System_Message_FromName",
+		"System_Music_AlbumTitle",
+		"System_Calendar_Location",
+		"System_Message_CcAddress",
+		"System_Message_ToAddress",
+		"System_Music_AlbumArtist",
+		"System_Media_CollectionID",
+		"System_Media_DateReleased",
+		"System_Message_SenderName",
+		"System_Search_AutoSummary",
+		"System_Message_FromAddress",
+		"System_Media_ClassPrimaryID",
+		"System_Message_MessageClass",
+		"System_ItemFolderNameDisplay",
+		"System_ItemFolderPathDisplay",
+		"System_ItemPathDisplayNarrow",
+		"System_Message_SenderAddress",
+		"System_Link_TargetParsingPath" };
+	static const char *compressed_string_names2[ 7 ] = {
+		"System_Media_ClassSecondaryID",
+		"System_Message_ConversationID",
+		"System_RecordedTV_EpisodeName",
+		"System_Calendar_ShowTimeAsText",
+		"System_Media_CollectionGroupID",
+		"System_ItemFolderPathDisplayNarrow",
+		"System_RecordedTV_ProgramDescription" };
+	static const char *filetime_names[ 14 ] = {
+		"System_DueDate",
+		"System_EndDate",
+		"System_ItemDate",
+		"System_DateCreated",
+		"System_DateAccessed",
+		"System_DateAcquired",
+		"System_DateImported",
+		"System_DateModified",
+		"System_Photo_DateTaken",
+		"System_Message_DateSent",
+		"System_Media_DateEncoded",
+		"System_Search_GatherTime",
+		"System_Document_DateSaved",
+		"System_Document_DateCreated" };
 	uint8_t image_data[ 16384 ];
 	uint8_t record_value_data[ 64 ];
+
 	FILE *record_file_stream                      = NULL;
+	libbfio_handle_t *file_io_handle              = NULL;
+	libcerror_error_t *error                      = NULL;
+	libesedb_catalog_definition_t *column_def     = NULL;
 	libesedb_data_definition_t *data_definition   = NULL;
 	libesedb_io_handle_t *io_handle               = NULL;
 	libesedb_page_tree_t *long_values_page_tree   = NULL;
 	libesedb_page_tree_t *table_page_tree         = NULL;
 	libesedb_record_t *record                     = NULL;
 	libesedb_table_definition_t *table_definition = NULL;
-	libbfio_handle_t *file_io_handle              = NULL;
 	libfcache_cache_t *pages_cache                = NULL;
 	libfdata_vector_t *pages_vector               = NULL;
-	libcerror_error_t *error                      = NULL;
 	size_t data_size                              = 0;
 	size_t value_data_size                        = 0;
+	int name_index                                = 0;
 	int number_of_values                          = 0;
 	int result                                    = 0;
 	int segment_index                             = 0;
 	int value_entry                               = 0;
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	int number_of_malloc_fail_tests               = 2;
+	int test_number                               = 0;
+#endif
 
 	/* Test error cases with an invalid record
 	 */
@@ -1122,8 +1548,66 @@ int esedb_test_tools_windows_search_export_record_functions(
 	libcerror_error_free(
 	 &error );
 
+	/* Test windows_search_export_record_value_32bit with big-endian byte order
+	 */
+	result = windows_search_export_record_value_32bit(
+	          record,
+	          14,
+	          _BYTE_STREAM_ENDIAN_BIG,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	/* Test windows_search_export_record_value_64bit
 	 */
+	result = windows_search_export_record_value_64bit(
+	          record,
+	          14,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          (uint8_t) 99,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = windows_search_export_record_value_64bit(
+	          record,
+	          14,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          (uint8_t) 0,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	result = windows_search_export_record_value_64bit(
 	          record,
 	          14,
@@ -1161,8 +1645,148 @@ int esedb_test_tools_windows_search_export_record_functions(
 	 "error",
 	 error );
 
-	/* Test windows_search_export_record_value_filetime
+	/* Test 64-bit, 32-bit wrong size, and filetime with col 8 as 8-byte BINARY_DATA
 	 */
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          8,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_BINARY_DATA;
+
+	result = windows_search_export_record_value_32bit(
+	          record,
+	          8,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = windows_search_export_record_value_64bit(
+	          record,
+	          8,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          (uint8_t) 0,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_value_64bit(
+	          record,
+	          8,
+	          _BYTE_STREAM_ENDIAN_BIG,
+	          (uint8_t) 1,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_value_filetime(
+	          record,
+	          8,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_value_filetime(
+	          record,
+	          8,
+	          _BYTE_STREAM_ENDIAN_BIG,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_search_export_record_value_filetime(
+		          record,
+		          8,
+		          _BYTE_STREAM_ENDIAN_LITTLE,
+		          record_file_stream,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_DATE_TIME;
+
+	/* Test windows_search_export_record_value_filetime error cases
+	 */
+	result = windows_search_export_record_value_filetime(
+	          record,
+	          0,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	result = windows_search_export_record_value_filetime(
 	          record,
 	          14,
@@ -1201,6 +1825,95 @@ int esedb_test_tools_windows_search_export_record_functions(
 	 "error",
 	 error );
 
+	/* Test long value branch of windows_search_export_record_value_compressed_string (col 17)
+	 */
+	result = windows_search_export_record_value_compressed_string(
+	          record,
+	          17,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test multi-value branch of windows_search_export_record_value_compressed_string (col 18 as BINARY_DATA)
+	 */
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          18,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_BINARY_DATA;
+
+	result = windows_search_export_record_value_compressed_string(
+	          record,
+	          18,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_search_export_record_value_compressed_string(
+		          record,
+		          18,
+		          LIBESEDB_CODEPAGE_WINDOWS_1252,
+		          record_file_stream,
+		          NULL,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_TEXT;
+
 	result = windows_search_export_record_value_compressed_string(
 	          record,
 	          8,
@@ -1238,6 +1951,82 @@ int esedb_test_tools_windows_search_export_record_functions(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	/* Test inline UTF-16 binary value (col 13 as BINARY_DATA)
+	 */
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          13,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_BINARY_DATA;
+
+	result = windows_search_export_record_value_utf16_string(
+	          record,
+	          13,
+	          _BYTE_STREAM_ENDIAN_LITTLE,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_value_utf16_string(
+	          record,
+	          13,
+	          _BYTE_STREAM_ENDIAN_BIG,
+	          record_file_stream,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( HAVE_ESEDB_TEST_MEMORY )
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		esedb_test_malloc_attempts_before_fail = test_number;
+
+		result = windows_search_export_record_value_utf16_string(
+		          record,
+		          13,
+		          _BYTE_STREAM_ENDIAN_LITTLE,
+		          record_file_stream,
+		          &error );
+
+		if( esedb_test_malloc_attempts_before_fail != -1 )
+		{
+			esedb_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_ESEDB_TEST_MEMORY ) */
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_TEXT;
 
 	result = windows_search_export_record_value_utf16_string(
 	          record,
@@ -1297,6 +2086,301 @@ int esedb_test_tools_windows_search_export_record_functions(
 
 	libcerror_error_free(
 	 &error );
+
+	/* Test windows_search_export_record_systemindex_0a and systemindex_gthr with known column names
+	 */
+	result = esedb_test_record_set_default_column_names(
+	          table_definition,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          8,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_BINARY_DATA;
+
+	for( name_index = 0;
+	     name_index < 14;
+	     name_index++ )
+	{
+		result = esedb_test_record_set_column_name(
+		          table_definition,
+		          8,
+		          filetime_names[ name_index ],
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = windows_search_export_record_systemindex_0a(
+		          record,
+		          LIBESEDB_CODEPAGE_WINDOWS_1252,
+		          record_file_stream,
+		          NULL,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	for( name_index = 0;
+	     name_index < 56;
+	     name_index++ )
+	{
+		result = esedb_test_record_set_column_name(
+		          table_definition,
+		          14,
+		          compressed_string_names[ name_index ],
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = windows_search_export_record_systemindex_0a(
+		          record,
+		          LIBESEDB_CODEPAGE_WINDOWS_1252,
+		          record_file_stream,
+		          NULL,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	for( name_index = 0;
+	     name_index < 7;
+	     name_index++ )
+	{
+		result = esedb_test_record_set_column_name(
+		          table_definition,
+		          14,
+		          compressed_string_names2[ name_index ],
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = windows_search_export_record_systemindex_0a(
+		          record,
+		          LIBESEDB_CODEPAGE_WINDOWS_1252,
+		          record_file_stream,
+		          NULL,
+		          &error );
+
+		ESEDB_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	/* Also test 64-bit, 32-bit, and remaining filetime/compressed string columns in SystemIndex_0A
+	 */
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          8,
+	          "System_Message_DateReceived",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          14,
+	          "__SDID",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_systemindex_0a(
+	          record,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          8,
+	          "System_RecordedTV_RecordingTime",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_systemindex_0a(
+	          record,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          8,
+	          "System_ThumbnailCacheId",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_systemindex_0a(
+	          record,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          8,
+	          "System_Size",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_systemindex_0a(
+	          record,
+	          LIBESEDB_CODEPAGE_WINDOWS_1252,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test SystemIndex_Gthr with FileName1, FileName2, and LastModified
+	 */
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          8,
+	          "LastModified",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          13,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_BINARY_DATA;
+
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          13,
+	          "FileName1",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_systemindex_gthr(
+	          record,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = esedb_test_record_set_column_name(
+	          table_definition,
+	          13,
+	          "FileName2",
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = windows_search_export_record_systemindex_gthr(
+	          record,
+	          record_file_stream,
+	          NULL,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_TEXT;
+
+	result = libesedb_table_definition_get_column_catalog_definition_by_index(
+	          table_definition,
+	          8,
+	          &column_def,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	column_def->column_type = LIBESEDB_COLUMN_TYPE_DATE_TIME;
 
 	/* Test the number of values in the record
 	 */

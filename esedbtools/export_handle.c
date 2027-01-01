@@ -342,6 +342,10 @@ int export_handle_set_ascii_codepage(
 
 		return( -1 );
 	}
+	else if( result == 0 )
+	{
+		export_handle->ascii_codepage = LIBESEDB_CODEPAGE_WINDOWS_1252;
+	}
 	return( result );
 }
 

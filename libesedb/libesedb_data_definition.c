@@ -1992,7 +1992,8 @@ int libesedb_data_definition_read_long_value_segment(
 	}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-	if( ( long_value_segment_data_size > 1 )
+	if( ( io_handle->format_revision >= LIBESEDB_FORMAT_REVISION_EXTENDED_PAGE_HEADER )
+	 && ( long_value_segment_data_size > 1 )
 	 && ( long_value_segment_data[ 0 ] == 0x18 ) )
 	{
 		if( long_value_segment_data_size < 3 )

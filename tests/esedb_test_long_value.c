@@ -1377,6 +1377,8 @@ int esedb_test_long_value_get_data_lzxpress(
 	 "error",
 	 error );
 
+	io_handle->format_revision = LIBESEDB_FORMAT_REVISION_EXTENDED_PAGE_HEADER;
+
 	result = libesedb_catalog_definition_initialize(
 	          &column_catalog_definition,
 	          &error );
@@ -1616,6 +1618,112 @@ int esedb_test_long_value_get_data_lzxpress(
 	          data,
 	          (uint8_t *) esedb_test_long_value_expected_utf8_string,
 	          26 );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test pre-0x11 format revision where leading 0x18 is not treated as compressed
+	 */
+	result = libesedb_long_value_free(
+	          &long_value,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "long_value",
+	 long_value );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	io_handle->format_revision = 0x0000000c;
+
+	result = libfdata_list_initialize(
+	          &data_segments_list,
+	          NULL,
+	          NULL,
+	          NULL,
+	          (int (*)(intptr_t *, intptr_t *, libfdata_list_element_t *, libfdata_cache_t *, int, off64_t, size64_t, uint32_t, uint8_t, libcerror_error_t **)) &libesedb_data_segment_read_element_data,
+	          NULL,
+	          0,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfdata_list_append_element_with_mapped_size(
+	          data_segments_list,
+	          &element_index,
+	          0,
+	          0,
+	          (size64_t) 33,
+	          0,
+	          (size64_t) 33,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libesedb_long_value_initialize(
+	          &long_value,
+	          file_io_handle,
+	          io_handle,
+	          column_catalog_definition,
+	          data_segments_list,
+	          &error );
+
+	data_segments_list = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libesedb_long_value_get_data_size(
+	          long_value,
+	          &data_size,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_EQUAL_UINT64(
+	 "data_size",
+	 data_size,
+	 (uint64_t) 33 );
+
+	result = libesedb_long_value_get_data(
+	          long_value,
+	          data,
+	          33,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = memory_compare(
+	          data,
+	          esedb_test_long_value_lzxpress_data,
+	          33 );
 
 	ESEDB_TEST_ASSERT_EQUAL_INT(
 	 "result",
@@ -4194,6 +4302,8 @@ int esedb_test_long_value_get_utf8_string_lzxpress(
 	 "error",
 	 error );
 
+	io_handle->format_revision = LIBESEDB_FORMAT_REVISION_EXTENDED_PAGE_HEADER;
+
 	result = libesedb_catalog_definition_initialize(
 	          &column_catalog_definition,
 	          &error );
@@ -4566,6 +4676,8 @@ int esedb_test_long_value_get_utf16_string_lzxpress(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	io_handle->format_revision = LIBESEDB_FORMAT_REVISION_EXTENDED_PAGE_HEADER;
 
 	result = libesedb_catalog_definition_initialize(
 	          &column_catalog_definition,

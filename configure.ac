@@ -2,7 +2,7 @@ AC_PREREQ([2.71])
 
 AC_INIT(
   [libesedb],
-  [20261225],
+  [20261231],
   [https://github.com/libyal/libesedb/issues])
 
 AC_CONFIG_SRCDIR(

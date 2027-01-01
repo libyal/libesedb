@@ -641,7 +641,7 @@ on_error:
 		memory_free(
 		 decoded_value_data );
 	}
-	return( 1 );
+	return( -1 );
 }
 
 /* Exports a 32-bit value in a binary data table record value

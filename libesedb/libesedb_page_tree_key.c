@@ -591,22 +591,9 @@ int libesedb_page_tree_key_compare(
 	}
 	else if( second_page_tree_key->type == LIBESEDB_KEY_TYPE_BRANCH )
 	{
-		if( first_page_tree_key->type == LIBESEDB_KEY_TYPE_INDEX_VALUE )
-		{
-			/* If the page_tree_key exactly matches the branch page_tree_key,
-			 * the leaf value is in the next branch node
-			 */
-			if( compare_result == 0 )
-			{
-				result = LIBFDATA_COMPARE_GREATER;
-			}
-			else
-			{
-				result = LIBFDATA_COMPARE_EQUAL;
-			}
-		}
-		else if( ( first_page_tree_key->type == LIBESEDB_KEY_TYPE_LONG_VALUE )
-		      || ( first_page_tree_key->type == LIBESEDB_KEY_TYPE_LONG_VALUE_SEGMENT ) )
+		if( ( first_page_tree_key->type == LIBESEDB_KEY_TYPE_INDEX_VALUE )
+		 || ( first_page_tree_key->type == LIBESEDB_KEY_TYPE_LONG_VALUE )
+		 || ( first_page_tree_key->type == LIBESEDB_KEY_TYPE_LONG_VALUE_SEGMENT ) )
 		{
 			/* If the page_tree_key matches the branch page_tree_key but is longer,
 			 * the leaf value is in the next branch node

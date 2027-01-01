@@ -75,7 +75,7 @@ int esedb_test_lcid_language_tag_get_identifier(
 	ESEDB_TEST_ASSERT_EQUAL_SIZE(
 	 "result_string_size",
 	 result_string_size,
-	 5 );
+	 (size_t) 5 );
 
 	result_string = libesedb_lcid_language_tag_get_identifier(
 	                 0x0009 );
@@ -100,7 +100,7 @@ int esedb_test_lcid_language_tag_get_identifier(
 	ESEDB_TEST_ASSERT_EQUAL_SIZE(
 	 "result_string_size",
 	 result_string_size,
-	 2 );
+	 (size_t) 2 );
 
 	/* Test unsupported cases
 	 */
@@ -127,7 +127,7 @@ int esedb_test_lcid_language_tag_get_identifier(
 	ESEDB_TEST_ASSERT_EQUAL_SIZE(
 	 "result_string_size",
 	 result_string_size,
-	 9 );
+	 (size_t) 9 );
 
 	result_string = libesedb_lcid_language_tag_get_identifier(
 	                 (uint16_t) -1 );
@@ -152,7 +152,7 @@ int esedb_test_lcid_language_tag_get_identifier(
 	ESEDB_TEST_ASSERT_EQUAL_SIZE(
 	 "result_string_size",
 	 result_string_size,
-	 9 );
+	 (size_t) 9 );
 
 	return( 1 );
 
@@ -195,7 +195,7 @@ int esedb_test_lcid_language_tag_get_description(
 	ESEDB_TEST_ASSERT_EQUAL_SIZE(
 	 "result_string_size",
 	 result_string_size,
-	 22 );
+	 (size_t) 22 );
 
 	/* Test unsupported cases
 	 */
@@ -222,7 +222,7 @@ int esedb_test_lcid_language_tag_get_description(
 	ESEDB_TEST_ASSERT_EQUAL_SIZE(
 	 "result_string_size",
 	 result_string_size,
-	 7 );
+	 (size_t) 7 );
 
 	return( 1 );
 
