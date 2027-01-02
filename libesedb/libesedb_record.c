@@ -1,7 +1,7 @@
 /*
  * Record (row) functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -1165,7 +1165,7 @@ int libesedb_record_get_value_boolean(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1288,7 +1288,7 @@ int libesedb_record_get_value_8bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1412,7 +1412,7 @@ int libesedb_record_get_value_16bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1536,7 +1536,7 @@ int libesedb_record_get_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1661,7 +1661,7 @@ int libesedb_record_get_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1784,7 +1784,7 @@ int libesedb_record_get_value_filetime(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1909,7 +1909,7 @@ int libesedb_record_get_value_floating_point_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2032,7 +2032,7 @@ int libesedb_record_get_value_floating_point_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2157,7 +2157,7 @@ int libesedb_record_get_value_utf8_string_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2267,7 +2267,7 @@ int libesedb_record_get_value_utf8_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2376,7 +2376,7 @@ int libesedb_record_get_value_utf16_string_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2486,7 +2486,7 @@ int libesedb_record_get_value_utf16_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2599,7 +2599,7 @@ int libesedb_record_get_value_binary_data_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2773,7 +2773,7 @@ int libesedb_record_get_value_binary_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -3047,7 +3047,7 @@ int libesedb_record_get_long_value_data_segments_list(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupport long value key size: %" PRIzd ".",
+		 "%s: unsupported long value key size: %" PRIzd ".",
 		 function,
 		 long_value_key_size );
 
@@ -3463,7 +3463,7 @@ int libesedb_record_get_long_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported data flags: 0x%02" PRIx32 ".",
+		 "%s: unsupporteded data flags: 0x%02" PRIx32 ".",
 		 function,
 		 data_flags );
 
@@ -3475,7 +3475,7 @@ int libesedb_record_get_long_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported data flags: 0x%02" PRIx32 ".",
+		 "%s: unsupporteded data flags: 0x%02" PRIx32 ".",
 		 function,
 		 data_flags );
 
@@ -3692,7 +3692,7 @@ int libesedb_record_get_multi_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported data flags: 0x%02" PRIx32 ".",
+		 "%s: unsupporteded data flags: 0x%02" PRIx32 ".",
 		 function,
 		 data_flags );
 
@@ -3705,7 +3705,7 @@ int libesedb_record_get_multi_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported data flags: 0x%02" PRIx32 ".",
+		 "%s: unsupporteded data flags: 0x%02" PRIx32 ".",
 		 function,
 		 data_flags );
 

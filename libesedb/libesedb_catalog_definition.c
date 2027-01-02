@@ -1,7 +1,7 @@
 /*
  * Catalog definition functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -318,7 +318,7 @@ int libesedb_catalog_definition_read_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported last fixed size data type: %" PRIu8 ".",
+		 "%s: unsupporteded last fixed size data type: %" PRIu8 ".",
 		 function,
 		 last_fixed_size_data_type );
 

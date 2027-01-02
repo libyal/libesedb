@@ -1,7 +1,7 @@
 /*
  * File functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -126,7 +126,7 @@ int libesedb_file_initialize(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
-		 "%s: unable to initalize internationalization (i18n).",
+		 "%s: unable to initialize internationalization (i18n).",
 		 function );
 
 		goto on_error;
@@ -297,7 +297,7 @@ int libesedb_file_open(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported access flags.",
+		 "%s: unsupporteded access flags.",
 		 function );
 
 		return( -1 );
@@ -437,7 +437,7 @@ int libesedb_file_open_wide(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported access flags.",
+		 "%s: unsupporteded access flags.",
 		 function );
 
 		return( -1 );
@@ -575,7 +575,7 @@ int libesedb_file_open_file_io_handle(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported access flags.",
+		 "%s: unsupporteded access flags.",
 		 function );
 
 		return( -1 );
@@ -1144,7 +1144,7 @@ int libesedb_file_open_read(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported format version: 0x%04" PRIx32 ".",
+		 "%s: unsupporteded format version: 0x%04" PRIx32 ".",
 		 function,
 		 internal_file->io_handle->format_version );
 
@@ -1172,7 +1172,7 @@ int libesedb_file_open_read(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported page size: %" PRIu32 " (0x%04" PRIx32 ") for format version: 0x%" PRIx32 " revision: 0x%" PRIx32 ".",
+				 "%s: unsupporteded page size: %" PRIu32 " (0x%04" PRIx32 ") for format version: 0x%" PRIx32 " revision: 0x%" PRIx32 ".",
 				 function,
 				 internal_file->io_handle->page_size,
 				 internal_file->io_handle->page_size,
@@ -1194,7 +1194,7 @@ int libesedb_file_open_read(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported page size: %" PRIu32 " (0x%04" PRIx32 ") for format version: 0x%" PRIx32 " revision: 0x%" PRIx32 ".",
+				 "%s: unsupporteded page size: %" PRIu32 " (0x%04" PRIx32 ") for format version: 0x%" PRIx32 " revision: 0x%" PRIx32 ".",
 				 function,
 				 internal_file->io_handle->page_size,
 				 internal_file->io_handle->page_size,
@@ -1488,7 +1488,7 @@ int libesedb_file_get_type(
 	return( 1 );
 }
 
-/* Retrieves the (current) formate version
+/* Retrieves the (current) format version
  * Returns 1 if successful or -1 on error
  */
 int libesedb_file_get_format_version(

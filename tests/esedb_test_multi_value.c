@@ -1,7 +1,7 @@
 /*
  * Library multi_value type test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -1917,7 +1917,7 @@ int esedb_test_multi_value_get_value_8bit(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_16BIT_UNSIGNED;
 
@@ -2114,7 +2114,7 @@ int esedb_test_multi_value_get_value_16bit(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -2311,7 +2311,7 @@ int esedb_test_multi_value_get_value_32bit(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -2508,7 +2508,7 @@ int esedb_test_multi_value_get_value_64bit(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -2691,7 +2691,7 @@ int esedb_test_multi_value_get_value_floating_point_32bit(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -2870,7 +2870,7 @@ int esedb_test_multi_value_get_value_floating_point_64bit(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -3049,7 +3049,7 @@ int esedb_test_multi_value_get_value_filetime(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_64BIT_SIGNED;
 
@@ -3228,7 +3228,7 @@ int esedb_test_multi_value_get_value_utf8_string_size(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -3469,7 +3469,7 @@ int esedb_test_multi_value_get_value_utf8_string(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -3649,7 +3649,7 @@ int esedb_test_multi_value_get_value_utf16_string_size(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -3892,7 +3892,7 @@ int esedb_test_multi_value_get_value_utf16_string(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -4072,7 +4072,7 @@ int esedb_test_multi_value_get_value_binary_data_size(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_TEXT;
 
@@ -4308,7 +4308,7 @@ int esedb_test_multi_value_get_value_binary_data(
 	libcerror_error_free(
 	 &error );
 
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_TEXT;
 

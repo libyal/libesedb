@@ -119,7 +119,7 @@ int exchange_export_record_binary_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -270,7 +270,7 @@ int exchange_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -309,7 +309,7 @@ int exchange_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -391,7 +391,7 @@ int exchange_export_record_value_32bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd ".",
+				 "%s: unsupporteded value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -471,7 +471,7 @@ int exchange_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -511,7 +511,7 @@ int exchange_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -593,7 +593,7 @@ int exchange_export_record_value_64bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd ".",
+				 "%s: unsupporteded value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -705,7 +705,7 @@ int exchange_export_record_value_filetime(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -787,7 +787,7 @@ int exchange_export_record_value_filetime(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd ".",
+				 "%s: unsupporteded value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -958,7 +958,7 @@ int exchange_export_record_value_guid(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1211,7 +1211,7 @@ int exchange_export_record_value_mapi_entryid(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1445,7 +1445,7 @@ int exchange_export_record_value_mapi_multi_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1768,7 +1768,7 @@ int exchange_export_record_value_sid(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -2035,7 +2035,7 @@ int exchange_export_record_value_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 

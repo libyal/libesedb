@@ -1,7 +1,7 @@
 /*
  * Catalog functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -512,7 +512,7 @@ int libesedb_catalog_read_value_data(
 				if( libcnotify_verbose != 0 )
 				{
 					libcnotify_printf(
-					 "%s: unsupported catalog definition type: %" PRIu16 ".\n",
+					 "%s: unsupporteded catalog definition type: %" PRIu16 ".\n",
 					 function,
 					 catalog_definition->type );
 				}
@@ -594,7 +594,7 @@ int libesedb_catalog_read_values_from_leaf_page(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported page - not a leaf page.",
+		 "%s: unsupporteded page - not a leaf page.",
 		 function );
 
 		goto on_error;

@@ -1,7 +1,7 @@
 /*
  * Library notification functions test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -22,6 +22,20 @@
 #include <common.h>
 #include <file_stream.h>
 #include <types.h>
+
+#if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ )
+#if !defined( __USE_GNU )
+#define __USE_GNU
+#define ESEDB_TEST_DEFINITION_GNU
+#endif
+
+#include <dlfcn.h>
+
+#if defined( ESEDB_TEST_DEFINITION_GNU )
+#undef __USE_GNU
+#undef ESEDB_TEST_DEFINITION_GNU
+#endif
+#endif /* defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) */
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
@@ -71,7 +85,8 @@ int esedb_test_notify_set_stream(
 	 "error",
 	 error );
 
-#if defined( ESEDB_TEST_FUNCTION_HOOKS )
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+
 	/* Test error cases
 	 */
 	result = libesedb_notify_stream_open(
@@ -124,11 +139,15 @@ int esedb_test_notify_set_stream(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
-#endif /* defined( ESEDB_TEST_FUNCTION_HOOKS ) */
+
+#endif /* defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
 on_error:
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+	esedb_test_fclose_attempts_before_fail = -1;
+#endif
 	if( error != NULL )
 	{
 		libcerror_error_free(
@@ -227,7 +246,8 @@ int esedb_test_notify_stream_close(
 	 "error",
 	 error );
 
-#if defined( ESEDB_TEST_FUNCTION_HOOKS )
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+
 	/* Test error cases
 	 */
 	result = libesedb_notify_stream_open(
@@ -279,11 +299,15 @@ int esedb_test_notify_stream_close(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
-#endif /* defined( ESEDB_TEST_FUNCTION_HOOKS ) */
+
+#endif /* defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
 on_error:
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+	esedb_test_fclose_attempts_before_fail = -1;
+#endif
 	if( error != NULL )
 	{
 		libcerror_error_free(
@@ -309,23 +333,22 @@ int main(
 
 	ESEDB_TEST_RUN(
 	 "libesedb_notify_set_verbose",
-	 esedb_test_notify_set_verbose )
+	 esedb_test_notify_set_verbose );
 
 	ESEDB_TEST_RUN(
 	 "libesedb_notify_set_stream",
-	 esedb_test_notify_set_stream )
+	 esedb_test_notify_set_stream );
 
 	ESEDB_TEST_RUN(
 	 "libesedb_notify_stream_open",
-	 esedb_test_notify_stream_open )
+	 esedb_test_notify_stream_open );
 
 	ESEDB_TEST_RUN(
 	 "libesedb_notify_stream_close",
-	 esedb_test_notify_stream_close )
+	 esedb_test_notify_stream_close );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-

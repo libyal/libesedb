@@ -1,7 +1,7 @@
 /*
  * Library file type test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -1518,7 +1518,7 @@ int esedb_test_file_open_read(
 	libcerror_error_free(
 	 &error );
 
-	/* Test unsupported format_version != 0x620
+	/* Test unsupporteded format_version != 0x620
 	 */
 	byte_stream_copy_from_uint32_little_endian(
 	 &( file_data[ 8 ] ),
@@ -1547,7 +1547,7 @@ int esedb_test_file_open_read(
 	libcerror_error_free(
 	 &error );
 
-	/* Test unsupported page size for format_revision < 0x11 (e.g. 0x0800)
+	/* Test unsupporteded page size for format_revision < 0x11 (e.g. 0x0800)
 	 */
 	byte_stream_copy_from_uint32_little_endian(
 	 &( file_data[ 8 ] ),
@@ -1579,7 +1579,7 @@ int esedb_test_file_open_read(
 	libcerror_error_free(
 	 &error );
 
-	/* Test unsupported page size for format_revision >= 0x11 (e.g. 0x0400)
+	/* Test unsupporteded page size for format_revision >= 0x11 (e.g. 0x0400)
 	 */
 	byte_stream_copy_from_uint32_little_endian(
 	 &( file_data[ 232 ] ),

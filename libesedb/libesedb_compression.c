@@ -1,7 +1,7 @@
 /*
  * Compression functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -91,7 +91,7 @@ int libesedb_compression_7bit_decompress_get_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported leading byte: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded leading byte: 0x%02" PRIx8 ".",
 		 function,
 		 compressed_data[ 0 ] );
 
@@ -190,7 +190,7 @@ int libesedb_compression_7bit_decompress(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported leading byte: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded leading byte: 0x%02" PRIx8 ".",
 		 function,
 		 compressed_data[ 0 ] );
 
@@ -223,7 +223,7 @@ int libesedb_compression_7bit_decompress(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported remainder: 0x%02" PRIx16 ".",
+		 "%s: unsupporteded remainder: 0x%02" PRIx16 ".",
 		 function,
 		 value_16bit );
 
@@ -293,7 +293,7 @@ int libesedb_compression_lzxpress_decompress_get_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported leading byte: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded leading byte: 0x%02" PRIx8 ".",
 		 function,
 		 compressed_data[ 0 ] );
 
@@ -346,7 +346,7 @@ int libesedb_compression_lzxpress_decompress(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported leading byte: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded leading byte: 0x%02" PRIx8 ".",
 		 function,
 		 compressed_data[ 0 ] );
 

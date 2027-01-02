@@ -1,7 +1,7 @@
 /*
  * Tools info_handle type test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -1170,11 +1170,11 @@ int esedb_test_tools_info_handle_set_ascii_codepage(
 	 "error",
 	 error );
 
-	/* Test case with an unsupported codepage string
+	/* Test case with an unsupporteded codepage string
 	 */
 	result = info_handle_set_ascii_codepage(
 	          info_handle,
-	          _SYSTEM_STRING( "unsupported" ),
+	          _SYSTEM_STRING( "unsupporteded" ),
 	          &error );
 
 	ESEDB_TEST_ASSERT_EQUAL_INT(

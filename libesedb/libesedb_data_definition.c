@@ -1,7 +1,7 @@
 /*
  * Data definition functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -687,7 +687,7 @@ int libesedb_data_definition_read_record(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported column catalog definition type: %" PRIu16 " for list element: %d.",
+			 "%s: unsupporteded column catalog definition type: %" PRIu16 " for list element: %d.",
 			 function,
 			 column_catalog_definition->type,
 			 column_catalog_definition_index );
@@ -807,7 +807,7 @@ int libesedb_data_definition_read_record(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported column type: %" PRIu32 ".",
+				 "%s: unsupporteded column type: %" PRIu32 ".",
 				 function,
 				 column_catalog_definition->column_type );
 
@@ -1748,7 +1748,7 @@ int libesedb_data_definition_read_long_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported long values data size: %" PRIzd ".",
+		 "%s: unsupporteded long values data size: %" PRIzd ".",
 		 function,
 		 long_value_data_size );
 
@@ -2046,7 +2046,7 @@ int libesedb_data_definition_read_long_value_segment(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported long value segment offset: %" PRIi64 " value must match end of previous segment: %" PRIzd ".",
+			 "%s: unsupporteded long value segment offset: %" PRIi64 " value must match end of previous segment: %" PRIzd ".",
 			 function,
 			 long_value_segment_offset,
 			 data_size );

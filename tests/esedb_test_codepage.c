@@ -1,7 +1,7 @@
 /*
  * Library codepage test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -102,7 +102,7 @@ int esedb_test_codepage_get_identifier(
 	 result_string_size,
 	 (size_t) 8 );
 
-	/* Test unsupported cases
+	/* Test unsupporteded cases
 	 */
 	result_string = libesedb_codepage_get_identifier(
 	                 0 );
@@ -197,7 +197,7 @@ int esedb_test_codepage_get_description(
 	 result_string_size,
 	 (size_t) 43 );
 
-	/* Test unsupported cases
+	/* Test unsupporteded cases
 	 */
 	result_string = libesedb_codepage_get_description(
 	                 0 );

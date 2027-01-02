@@ -1,7 +1,7 @@
 /*
  * Date and time functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -136,7 +136,7 @@ PyObject *pyesedb_datetime_new_from_time_elements(
 		{
 			PyErr_Format(
 			 PyExc_IOError,
-			 "%s: unsupported month: %" PRIu8 ".",
+			 "%s: unsupporteded month: %" PRIu8 ".",
 			 function,
 			 month );
 
@@ -254,7 +254,7 @@ PyObject *pyesedb_datetime_new_from_fat_date_time(
 	{
 		PyErr_Format(
 		 PyExc_IOError,
-		 "%s: unsupported month: %" PRIu8 ".",
+		 "%s: unsupporteded month: %" PRIu8 ".",
 		 function,
 		 month );
 
@@ -265,7 +265,7 @@ PyObject *pyesedb_datetime_new_from_fat_date_time(
 	{
 		PyErr_Format(
 		 PyExc_IOError,
-		 "%s: unsupported day of month: %" PRIu8 ".",
+		 "%s: unsupporteded day of month: %" PRIu8 ".",
 		 function,
 		 day_of_month );
 
@@ -298,7 +298,7 @@ PyObject *pyesedb_datetime_new_from_filetime(
 	uint8_t minutes           = 0;
 	uint8_t seconds           = 0;
 
-	/* The timestamp is in units of 100 nano seconds correct the value to seconds
+	/* The timestamp is in units of 100 nanoseconds correct the value to seconds
 	 */
 	micro_seconds = (uint32_t) ( filetime % 10000000 ) / 10;
 	filetime      /= 10000000;
@@ -467,7 +467,7 @@ PyObject *pyesedb_datetime_new_from_floatingtime(
 		{
 			PyErr_Format(
 			 PyExc_IOError,
-			 "%s: unsupported month: %" PRIu8 ".",
+			 "%s: unsupporteded month: %" PRIu8 ".",
 			 function,
 			 month );
 

@@ -1,7 +1,7 @@
 /*
  * Library page_tree_key type test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -968,7 +968,7 @@ int esedb_test_page_tree_key_compare(
 	second_page_tree_key->data_size = 6;
 	second_page_tree_key->type      = LIBESEDB_KEY_TYPE_LEAF;
 
-	/* Test unsupported first and second key types
+	/* Test unsupporteded first and second key types
 	 */
 	first_page_tree_key->type = LIBESEDB_KEY_TYPE_LEAF;
 

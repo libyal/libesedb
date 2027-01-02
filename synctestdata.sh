@@ -11,5 +11,13 @@ for TEST_FILE in ${TEST_FILES}
 do
 	URL="https://raw.githubusercontent.com/log2timeline/plaso/refs/heads/main/test_data/${TEST_FILE}"
 
-	curl -L -o "${TESTS_INPUT_DIRECTORY}/${TEST_SET}/${TEST_FILE}" "${URL}"
+	FILE="${TESTS_INPUT_DIRECTORY}/${TEST_SET}/${TEST_FILE}"
+
+	if ! curl -L -f -sS --retry 2 --retry-delay 5 -o "${FILE}" "${URL}" || test ! -f "${FILE}";
+	then
+		rm -f "${FILE}"
+
+		echo "Unable to download: ${URL}"
+		exit 1
+	fi
 done

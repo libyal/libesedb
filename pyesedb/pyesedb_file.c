@@ -1,7 +1,7 @@
 /*
  * Python object wrapper of libesedb_file_t
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -496,7 +496,7 @@ PyObject *pyesedb_file_open(
 	{
 		PyErr_Format(
 		 PyExc_ValueError,
-		 "%s: unsupported mode: %s.",
+		 "%s: unsupporteded mode: %s.",
 		 function,
 		 mode );
 
@@ -657,7 +657,7 @@ PyObject *pyesedb_file_open(
 	}
 	PyErr_Format(
 	 PyExc_TypeError,
-	 "%s: unsupported string object type.",
+	 "%s: unsupporteded string object type.",
 	 function );
 
 	return( NULL );
@@ -702,7 +702,7 @@ PyObject *pyesedb_file_open_file_object(
 	{
 		PyErr_Format(
 		 PyExc_ValueError,
-		 "%s: unsupported mode: %s.",
+		 "%s: unsupporteded mode: %s.",
 		 function,
 		 mode );
 
@@ -718,7 +718,7 @@ PyObject *pyesedb_file_open_file_object(
 	{
 		PyErr_Format(
 		 PyExc_TypeError,
-		 "%s: unsupported file object - missing read attribute.",
+		 "%s: unsupporteded file object - missing read attribute.",
 		 function );
 
 		return( NULL );
@@ -733,7 +733,7 @@ PyObject *pyesedb_file_open_file_object(
 	{
 		PyErr_Format(
 		 PyExc_TypeError,
-		 "%s: unsupported file object - missing seek attribute.",
+		 "%s: unsupporteded file object - missing seek attribute.",
 		 function );
 
 		return( NULL );

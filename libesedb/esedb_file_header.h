@@ -1,7 +1,7 @@
 /*
  * The file header definition of an Extensible Storage Engine (ESE) Database File (EDB)
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -78,7 +78,7 @@ struct esedb_file_header
 	 * Consists of 8 bytes
 	 * Contains a log position structure
 	 */
-	uint8_t consistent_postition[ 8 ];
+	uint8_t consistent_position[ 8 ];
 
 	/* The consistent date and time
 	 * Consists of 8 bytes
@@ -96,7 +96,7 @@ struct esedb_file_header
 	 * Consists of 8 bytes
 	 * Contains a log position structure
 	 */
-	uint8_t attach_postition[ 8 ];
+	uint8_t attach_position[ 8 ];
 
 	/* The detach date and time
 	 * Consists of 8 bytes
@@ -108,7 +108,7 @@ struct esedb_file_header
 	 * Consists of 8 bytes
 	 * Contains a log position structure
 	 */
-	uint8_t detach_postition[ 8 ];
+	uint8_t detach_position[ 8 ];
 
 	/* Unknown
 	 * Consists of 4 bytes

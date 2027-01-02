@@ -1,7 +1,7 @@
 /*
  * Page tree key functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -381,7 +381,7 @@ int libesedb_page_tree_key_compare(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported first page tree key type.",
+		 "%s: unsupporteded first page tree key type.",
 		 function );
 
 		return( -1 );
@@ -404,7 +404,7 @@ int libesedb_page_tree_key_compare(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported second page tree key type.",
+		 "%s: unsupporteded second page tree key type.",
 		 function );
 
 		return( -1 );

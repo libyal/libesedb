@@ -1,7 +1,7 @@
 /*
  * The internal extern definition
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -26,14 +26,14 @@
 
 #if !defined( __CYGWIN__ ) && !defined( _WIN32 ) && defined( __has_attribute )
 #if __has_attribute( visibility )
-#define LIBESEDB_INTERNAL	__attribute__((visibility("hidden"))) extern
+#define LIBESEDB_INTERNAL			__attribute__((visibility("hidden"))) extern
 
 #else
-#define LIBESEDB_INTERNAL	extern
+#define LIBESEDB_INTERNAL			extern
 
 #endif /* __has_attribute( visibility ) */
 #else
-#define LIBESEDB_INTERNAL	extern
+#define LIBESEDB_INTERNAL			extern
 
 #endif /* !defined( __CYGWIN__ ) && !defined( _WIN32 ) && defined( __has_attribute ) */
 
@@ -44,10 +44,23 @@
 #include <libesedb/extern.h>
 
 #else
-#define LIBESEDB_EXTERN		/* extern */
-#define LIBESEDB_EXTERN_VARIABLE	LIBESEDB_INTERNAL
+#define LIBESEDB_EXTERN			/* extern */
+#define LIBESEDB_EXTERN_VARIABLE		LIBESEDB_INTERNAL
 
 #endif /* !defined( HAVE_LOCAL_LIBESEDB ) */
+
+#if defined( __clang__ ) && defined( __has_attribute )
+#if __has_attribute( ownership_holds )
+#define LIBESEDB_HOLDS_OWNERSHIP( index )	__attribute__((ownership_holds(malloc, index)))
+
+#else
+#define LIBESEDB_HOLDS_OWNERSHIP( index )
+
+#endif /* __has_attribute( ownership_holds ) */
+#else
+#define LIBESEDB_HOLDS_OWNERSHIP( index )
+
+#endif /* defined( __clang__ ) && defined( __has_attribute ) */
 
 #endif /* !defined( _LIBESEDB_INTERNAL_EXTERN_H ) */
 

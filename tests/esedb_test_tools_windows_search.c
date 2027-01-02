@@ -1,7 +1,7 @@
 /*
  * Windows search functions test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -589,7 +589,7 @@ int esedb_test_tools_windows_search_export_compressed_string_value(
 	}
 	record_file_stream = NULL;
 
-	/* Test an unsupported compression type
+	/* Test an unsupporteded compression type
 	 */
 	if( memory_set(
 	     decoded_value_data,
@@ -2048,7 +2048,7 @@ int esedb_test_tools_windows_search_export_record_functions(
 	 &error );
 
 	/* Test the systemindex export functions with a record that contains
-	 * values with unsupported column names
+	 * values with unsupporteded column names
 	 */
 	result = windows_search_export_record_systemindex_0a(
 	          record,

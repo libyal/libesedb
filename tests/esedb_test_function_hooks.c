@@ -1,7 +1,7 @@
 /*
  * Function hooks for testing
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -47,7 +47,7 @@
 
 #include "esedb_test_function_hooks.h"
 
-#if defined( ESEDB_TEST_FUNCTION_HOOKS )
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
 
 #if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ )
 
@@ -88,14 +88,17 @@ int fprintf(
 	{
 		esedb_test_fprintf_attempts_before_fail--;
 	}
-	va_start( argument_list, format );
+	va_start(
+	 argument_list,
+	 format );
 
 	result = esedb_test_real_vfprintf(
 	          stream,
 	          format,
 	          argument_list );
 
-	va_end( argument_list );
+	va_end(
+	 argument_list );
 
 	return( result );
 }
@@ -110,6 +113,8 @@ int esedb_test_fclose_attempts_before_fail   = -1;
 int fclose(
      FILE *stream )
 {
+	int result = 0;
+
 	if( esedb_test_real_fclose == NULL )
 	{
 		esedb_test_real_fclose = dlsym(
@@ -131,8 +136,55 @@ int fclose(
 	{
 		esedb_test_fclose_attempts_before_fail--;
 	}
-	return( esedb_test_real_fclose(
-	         stream ) );
+	result = esedb_test_real_fclose(
+	          stream );
+
+	return( result );
+}
+
+static int (*esedb_test_real_setvbuf)(FILE *, char *, int, size_t) = NULL;
+int esedb_test_setvbuf_attempts_before_fail                        = -1;
+
+/* Custom setvbuf for testing function error cases
+ * Note this function might fail if compiled with optimization
+ * Returns 0 on success or non-zero on error
+ */
+int setvbuf(
+     FILE *stream,
+     char *buffer,
+     int mode,
+     size_t size )
+{
+	int result = 0;
+
+	if( esedb_test_real_setvbuf == NULL )
+	{
+		esedb_test_real_setvbuf = dlsym(
+		                           RTLD_NEXT,
+		                           "setvbuf" );
+
+		if( esedb_test_real_setvbuf == NULL )
+		{
+			return( -1 );
+		}
+	}
+	if( esedb_test_setvbuf_attempts_before_fail == 0 )
+	{
+		esedb_test_setvbuf_attempts_before_fail = -1;
+
+		return( -1 );
+	}
+	else if( esedb_test_setvbuf_attempts_before_fail > 0 )
+	{
+		esedb_test_setvbuf_attempts_before_fail--;
+	}
+	result = esedb_test_real_setvbuf(
+	          stream,
+	          buffer,
+	          mode,
+	          size );
+
+	return( result );
 }
 
 #if defined( HAVE_SIGNAL_H )
@@ -142,7 +194,7 @@ int fclose(
 typedef void (*esedb_test_sighandler_t)(int);
 
 static esedb_test_sighandler_t (*esedb_test_real_signal)(int, esedb_test_sighandler_t) = NULL;
-int esedb_test_signal_attempts_before_fail                                             = -1;
+int esedb_test_signal_attempts_before_fail                                                                                = -1;
 
 /* Custom signal for testing function error cases
  * Note this function might fail if compiled with optimization
@@ -152,6 +204,8 @@ esedb_test_sighandler_t signal(
                          int signum,
                          esedb_test_sighandler_t handler )
 {
+	esedb_test_sighandler_t result = NULL;
+
 	if( esedb_test_real_signal == NULL )
 	{
 		esedb_test_real_signal = dlsym(
@@ -173,11 +227,13 @@ esedb_test_sighandler_t signal(
 	{
 		esedb_test_signal_attempts_before_fail--;
 	}
-	return( esedb_test_real_signal(
-	         signum,
-	         handler ) );
+	result = esedb_test_real_signal(
+	          signum,
+	          handler );
+
+	return( result );
 }
 
 #endif /* defined( HAVE_SIGNAL_H ) */
 #endif /* defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) */
-#endif /* defined( ESEDB_TEST_FUNCTION_HOOKS ) */
+#endif /* defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS ) */

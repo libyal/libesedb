@@ -1,7 +1,7 @@
 /*
  * Library catalog type test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -1278,7 +1278,7 @@ int esedb_test_catalog_read_value_data(
 	 "table_definition",
 	 table_definition );
 
-	/* Test COLUMN, INDEX, LONG_VALUE, CALLBACK, and unsupported type definitions
+	/* Test COLUMN, INDEX, LONG_VALUE, CALLBACK, and unsupporteded type definitions
 	 */
 	catalog_definition_data[ 8 ] = (uint8_t) LIBESEDB_CATALOG_DEFINITION_TYPE_COLUMN;
 

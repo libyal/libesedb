@@ -1,7 +1,7 @@
 /*
  * Export handle
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -223,7 +223,7 @@ int export_handle_signal_abort(
 }
 
 /* Sets the export mode
- * Returns 1 if successful, 0 if unsupported values or -1 on error
+ * Returns 1 if successful, 0 if unsupporteded values or -1 on error
  */
 int export_handle_set_export_mode(
      export_handle_t *export_handle,
@@ -2019,16 +2019,18 @@ int export_handle_export_indexes(
 
 		index_name = NULL;
 
-		if( export_handle_export_index(
-		     export_handle,
-		     index,
-		     index_iterator,
-		     sanitized_name,
-		     sanitized_name_size - 1,
-		     export_path,
-		     export_path_length,
-		     log_handle,
-		     error ) != 1 )
+		result = export_handle_export_index(
+		          export_handle,
+		          index,
+		          index_iterator,
+		          sanitized_name,
+		          sanitized_name_size - 1,
+		          export_path,
+		          export_path_length,
+		          log_handle,
+		          error );
+
+		if( result == -1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -2087,7 +2089,7 @@ on_error:
 }
 
 /* Exports the index
- * Returns 1 if successful or -1 on error
+ * Returns 1 if successful, 0 if not or -1 on error
  */
 int export_handle_export_index(
      export_handle_t *export_handle,
@@ -2106,6 +2108,7 @@ int export_handle_export_index(
 	static char *function             = "export_handle_export_index";
 	int known_index                   = 0;
 	size_t item_filename_size         = 0;
+	int index_exported                = 1;
 	int number_of_records             = 0;
 	int record_iterator               = 0;
 	int result                        = 0;
@@ -2355,21 +2358,48 @@ int export_handle_export_index(
 	     record_iterator < number_of_records;
 	     record_iterator++ )
 	{
-		if( libesedb_index_get_record(
-		     index,
-		     record_iterator,
-		     &record,
-		     error ) != 1 )
+		result = libesedb_index_get_record(
+		          index,
+		          record_iterator,
+		          &record,
+		          error );
+
+		if( result != 1 )
 		{
+			log_handle_printf(
+			 log_handle,
+			 "Unable to retrieve record entry: %d.\n",
+			 record_iterator );
+
+			if( libcnotify_verbose != 0 )
+			{
+				libcnotify_printf(
+				 "%s: unable to retrieve record entry: %d.\n",
+				 function,
+				 record_iterator );
+			}
 			libcerror_error_set(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-			 "%s: unable to retrieve record: %d.",
+			 "%s: unable to retrieve record entry: %d.",
 			 function,
 			 record_iterator );
 
-			goto on_error;
+#if defined( HAVE_DEBUG_OUTPUT )
+			if( ( error != NULL )
+			 && ( *error != NULL ) )
+			{
+				libcnotify_print_error_backtrace(
+				 *error );
+			}
+#endif
+			libcerror_error_free(
+			 error );
+
+			index_exported = 0;
+
+			break;
 		}
 		known_index = 0;
 
@@ -2422,7 +2452,7 @@ int export_handle_export_index(
 
 		goto on_error;
 	}
-	return( 1 );
+	return( index_exported );
 
 on_error:
 	if( record != NULL )
@@ -3232,7 +3262,7 @@ int export_handle_export_basic_record_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported value: %d data flags: 0x%02" PRIx32 ".",
+		 "%s: unsupporteded value: %d data flags: 0x%02" PRIx32 ".",
 		 function,
 		 record_value_entry,
 		 value_data_flags );
@@ -3851,7 +3881,7 @@ int export_handle_export_long_record_value(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported value: %d data flags: 0x%02" PRIx32 ".",
+		 "%s: unsupporteded value: %d data flags: 0x%02" PRIx32 ".",
 		 function,
 		 record_value_entry,
 		 value_data_flags );

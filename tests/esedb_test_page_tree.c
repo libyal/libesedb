@@ -1,7 +1,7 @@
 /*
  * Library page_tree type testing program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -2880,7 +2880,7 @@ int esedb_test_page_tree_read_space_trees(
 	 "error",
 	 error );
 
-	/* Test error case: unsupported space_tree_page_number >= 0xff000000
+	/* Test error case: unsupporteded space_tree_page_number >= 0xff000000
 	 */
 	page_tree->root_page_header->space_tree_page_number = 0xff000000UL;
 

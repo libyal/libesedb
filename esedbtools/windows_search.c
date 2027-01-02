@@ -1,7 +1,7 @@
 /*
  * Windows Search database export functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -604,7 +604,7 @@ int windows_search_export_compressed_string_value(
 		if( libcnotify_verbose != 0 )
 		{
 			libcnotify_printf(
-			 "unsupported compression type: 0x%02" PRIx8 "\n",
+			 "unsupporteded compression type: 0x%02" PRIx8 "\n",
 			 compression_type );
 
 #if defined( HAVE_DEBUG_OUTPUT )
@@ -679,7 +679,7 @@ int windows_search_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -718,7 +718,7 @@ int windows_search_export_record_value_32bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -800,7 +800,7 @@ int windows_search_export_record_value_32bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd ".",
+				 "%s: unsupporteded value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -881,7 +881,7 @@ int windows_search_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported byte order: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded byte order: 0x%02" PRIx8 ".",
 		 function,
 		 byte_order );
 
@@ -894,7 +894,7 @@ int windows_search_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported format: 0x%02" PRIx8 ".",
+		 "%s: unsupporteded format: 0x%02" PRIx8 ".",
 		 function,
 		 format );
 
@@ -935,7 +935,7 @@ int windows_search_export_record_value_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1017,7 +1017,7 @@ int windows_search_export_record_value_64bit(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd ".",
+				 "%s: unsupporteded value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -1148,7 +1148,7 @@ int windows_search_export_record_value_filetime(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1230,7 +1230,7 @@ int windows_search_export_record_value_filetime(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 				 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported value data size: %" PRIzd ".",
+				 "%s: unsupporteded value data size: %" PRIzd ".",
 				 function,
 				 value_data_size );
 
@@ -1408,7 +1408,7 @@ int windows_search_export_record_value_compressed_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1847,7 +1847,7 @@ int windows_search_export_record_value_utf16_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 

@@ -1,7 +1,7 @@
 /*
  * Library page type testing program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -2658,7 +2658,7 @@ int esedb_test_page_validate_page(
 	 "error",
 	 error );
 
-	/* Test error case: page with unsupported flags
+	/* Test error case: page with unsupporteded flags
 	 */
 	byte_stream_copy_from_uint32_little_endian(
 	 &( page_data[ 36 ] ),

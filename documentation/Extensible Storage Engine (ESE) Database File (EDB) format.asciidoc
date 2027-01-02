@@ -1142,7 +1142,7 @@ See section: <<catalog_types,Catalog types>>
 4+| _If data definition type is 0x0002 (column)_
 | 10 | 4 | | Column type +
 See section: <<column_type,Column type>>
-4+| _ther data definition types_
+4+| _Other data definition types_
 | 10 | 4 | | The Father Data Page (FDP) number
 4+| _If data definition type is 0x0001 (table)_
 | 14 | 4 | | Space usage +

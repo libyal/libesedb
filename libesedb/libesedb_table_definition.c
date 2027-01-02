@@ -1,7 +1,7 @@
 /*
  * Table definition functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -80,7 +80,7 @@ int libesedb_table_definition_initialize(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported catalog definition type: %" PRIu16 ".",
+		 "%s: unsupporteded catalog definition type: %" PRIu16 ".",
 		 function,
 		 table_catalog_definition->type );
 
@@ -325,7 +325,7 @@ int libesedb_table_definition_set_long_value_catalog_definition(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported catalog definition type: %" PRIu16 ".",
+		 "%s: unsupporteded catalog definition type: %" PRIu16 ".",
 		 function,
 		 long_value_catalog_definition->type );
 
@@ -385,7 +385,7 @@ int libesedb_table_definition_set_callback_catalog_definition(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported catalog definition type: %" PRIu16 ".",
+		 "%s: unsupporteded catalog definition type: %" PRIu16 ".",
 		 function,
 		 callback_catalog_definition->type );
 
@@ -514,7 +514,7 @@ int libesedb_table_definition_append_column_catalog_definition(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported catalog definition type: %" PRIu16 ".",
+		 "%s: unsupporteded catalog definition type: %" PRIu16 ".",
 		 function,
 		 column_catalog_definition->type );
 
@@ -656,7 +656,7 @@ int libesedb_table_definition_append_index_catalog_definition(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported catalog definition type: %" PRIu16 ".",
+		 "%s: unsupporteded catalog definition type: %" PRIu16 ".",
 		 function,
 		 index_catalog_definition->type );
 

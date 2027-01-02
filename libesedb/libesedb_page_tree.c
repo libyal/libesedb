@@ -1,7 +1,7 @@
 /*
  * Page tree functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -507,7 +507,7 @@ int libesedb_page_tree_read_space_trees(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_MISSING,
-		 "%s: invalid page tree - missing root page heder.",
+		 "%s: invalid page tree - missing root page header.",
 		 function );
 
 		return( -1 );
@@ -522,7 +522,7 @@ int libesedb_page_tree_read_space_trees(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported space tree page number.",
+			 "%s: unsupporteded space tree page number.",
 			 function,
 			 page_tree->root_page_header->space_tree_page_number );
 
@@ -1211,7 +1211,7 @@ int libesedb_page_tree_get_first_leaf_page_number_from_page(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported page.",
+				 "%s: unsupporteded page.",
 				 function );
 
 				goto on_error;
@@ -1365,7 +1365,7 @@ int libesedb_page_tree_get_get_first_leaf_page_number(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported root page.",
+			 "%s: unsupporteded root page.",
 			 function );
 
 			return( -1 );
@@ -1588,7 +1588,7 @@ int libesedb_page_tree_get_number_of_leaf_values_from_leaf_page(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported page - not a leaf page.",
+		 "%s: unsupporteded page - not a leaf page.",
 		 function );
 
 		return( -1 );
@@ -2271,7 +2271,7 @@ int libesedb_page_tree_get_leaf_value_by_index_from_page(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 					 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-					 "%s: unsupported page.",
+					 "%s: unsupporteded page.",
 					 function );
 
 					goto on_error;
@@ -2542,7 +2542,7 @@ int libesedb_page_tree_get_leaf_value_by_index(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported root page.",
+			 "%s: unsupporteded root page.",
 			 function );
 
 			goto on_error;
@@ -2796,7 +2796,7 @@ int libesedb_page_tree_get_leaf_value_by_key_from_page(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported page - root flag is set and page value: %" PRIu16 " has common key.",
+				 "%s: unsupporteded page - root flag is set and page value: %" PRIu16 " has common key.",
 				 function,
 				 page_value_index );
 
@@ -3009,7 +3009,7 @@ int libesedb_page_tree_get_leaf_value_by_key_from_page(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 					 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-					 "%s: unsupported page.",
+					 "%s: unsupporteded page.",
 					 function );
 
 					goto on_error;
@@ -3182,7 +3182,7 @@ int libesedb_page_tree_get_leaf_value_by_key(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported root page.",
+		 "%s: unsupporteded root page.",
 		 function );
 
 		goto on_error;

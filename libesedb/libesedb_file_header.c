@@ -1,7 +1,7 @@
 /*
  * File header functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -223,7 +223,7 @@ int libesedb_file_header_read_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported file signature.",
+		 "%s: unsupporteded file signature.",
 		 function );
 
 		return( -1 );
@@ -319,7 +319,7 @@ int libesedb_file_header_read_data(
 		 "%s: consistent position:\n",
 		 function );
 		libcnotify_print_data(
-		 ( (esedb_file_header_t *) data )->consistent_postition,
+		 ( (esedb_file_header_t *) data )->consistent_position,
 		 8,
 		 0 );
 		libesedb_debug_print_log_time(
@@ -339,7 +339,7 @@ int libesedb_file_header_read_data(
 		 "%s: attach position:\n",
 		 function );
 		libcnotify_print_data(
-		 ( (esedb_file_header_t *) data )->attach_postition,
+		 ( (esedb_file_header_t *) data )->attach_position,
 		 8,
 		 0 );
 
@@ -353,7 +353,7 @@ int libesedb_file_header_read_data(
 		 "%s: detach position:\n",
 		 function );
 		libcnotify_print_data(
-		 ( (esedb_file_header_t *) data )->detach_postition,
+		 ( (esedb_file_header_t *) data )->detach_position,
 		 8,
 		 0 );
 

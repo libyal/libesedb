@@ -1,7 +1,7 @@
 /*
  * Macros for testing
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -24,6 +24,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
@@ -60,14 +61,14 @@
 #define ESEDB_TEST_ASSERT_EQUAL_INTPTR( name, value, expected_value ) \
 	if( value != expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (0x%08" PRIjx ") != 0x%08" PRIjx "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (0x%08" PRIx64 ") != 0x%08" PRIx64 "\n", __FILE__, __LINE__, name, (uint64_t) value, (uint64_t) expected_value ); \
 		goto on_error; \
 	}
 
 #define ESEDB_TEST_ASSERT_NOT_EQUAL_INTPTR( name, value, expected_value ) \
 	if( value == expected_value ) \
 	{ \
-		fprintf( stdout, "%s:%d %s (0x%08" PRIjx ") == 0x%08" PRIjx "\n", __FILE__, __LINE__, name, value, expected_value ); \
+		fprintf( stdout, "%s:%d %s (0x%08" PRIx64 ") == 0x%08" PRIx64 "\n", __FILE__, __LINE__, name, (uint64_t) value, (uint64_t) expected_value ); \
 		goto on_error; \
 	}
 
@@ -236,6 +237,15 @@
 	if( value != NULL ) \
 	{ \
 		fprintf( stdout, "%s:%d %s != NULL\n", __FILE__, __LINE__, name ); \
+		goto on_error; \
+	}
+
+#define ESEDB_TEST_ASSERT_EQUAL_STRING( name, value, expected_value ) \
+	if( ( value == NULL ) \
+	 || ( memory_compare( value, expected_value, sizeof( expected_value ) - 1 ) != 0 ) \
+	 || ( value[ sizeof( expected_value ) - 1 ] != '\0' ) ) \
+	{ \
+		fprintf( stdout, "%s:%d %s != %s\n", __FILE__, __LINE__, name, expected_value ); \
 		goto on_error; \
 	}
 

@@ -1,6 +1,6 @@
 # Tests tools functions and types.
 
-$ToolsTests = "info_handle output signal windows_search_compression"
+$ToolsTests = "database_types exchange export_handle getopt info_handle log_handle output signal srumdb system_string webcache windows_search windows_search_compression windows_security"
 $OptionSets = "" -split " "
 
 . .\test_functions.ps1

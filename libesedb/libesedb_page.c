@@ -1,7 +1,7 @@
 /*
  * Page functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -724,7 +724,7 @@ int libesedb_page_read_values(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
-			 "%s: unsupported page tags value offset value out of bounds.",
+			 "%s: unsupporteded page tags value offset value out of bounds.",
 			 function );
 
 #if defined( HAVE_DEBUG_OUTPUT )
@@ -747,7 +747,7 @@ int libesedb_page_read_values(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
-			 "%s: unsupported page tags value size value out of bounds.",
+			 "%s: unsupporteded page tags value size value out of bounds.",
 			 function );
 
 #if defined( HAVE_DEBUG_OUTPUT )
@@ -1141,7 +1141,7 @@ int libesedb_page_validate_root_page(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported page flags: 0x%08" PRIx32 ".",
+		 "%s: unsupporteded page flags: 0x%08" PRIx32 ".",
 		 function,
 		 page_flags );
 
@@ -1226,7 +1226,7 @@ int libesedb_page_validate_space_tree_page(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported page flags: 0x%08" PRIx32 ".",
+		 "%s: unsupporteded page flags: 0x%08" PRIx32 ".",
 		 function,
 		 page_flags );
 
@@ -1254,7 +1254,7 @@ int libesedb_page_validate_space_tree_page(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported previous page number: %" PRIu32 ".",
+			 "%s: unsupporteded previous page number: %" PRIu32 ".",
 			 function,
 			 previous_page_number );
 
@@ -1280,7 +1280,7 @@ int libesedb_page_validate_space_tree_page(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported next page number: %" PRIu32 ".",
+			 "%s: unsupporteded next page number: %" PRIu32 ".",
 			 function,
 			 next_page_number );
 
@@ -1350,7 +1350,7 @@ int libesedb_page_validate_page(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported page flags: 0x%08" PRIx32 ".",
+		 "%s: unsupporteded page flags: 0x%08" PRIx32 ".",
 		 function,
 		 page_flags );
 
@@ -1378,7 +1378,7 @@ int libesedb_page_validate_page(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported previous page number: %" PRIu32 ".",
+			 "%s: unsupporteded previous page number: %" PRIu32 ".",
 			 function,
 			 previous_page_number );
 
@@ -1404,7 +1404,7 @@ int libesedb_page_validate_page(
 			 error,
 			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 			 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-			 "%s: unsupported next page number: %" PRIu32 ".",
+			 "%s: unsupporteded next page number: %" PRIu32 ".",
 			 function,
 			 next_page_number );
 

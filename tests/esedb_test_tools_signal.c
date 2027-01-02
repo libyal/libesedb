@@ -1,7 +1,7 @@
 /*
  * Tools signal functions test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -125,8 +125,9 @@ int esedb_test_tools_signal_attach(
 	libcerror_error_free(
 	 &error );
 
-#if !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS )
-	/* Test error cases with the signal function failing
+#if !defined( WINAPI ) && defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+
+	/* Test esedbtools_signal_attach with signal failing
 	 */
 	esedb_test_signal_attempts_before_fail = 0;
 
@@ -152,7 +153,7 @@ int esedb_test_tools_signal_attach(
 		libcerror_error_free(
 		 &error );
 	}
-#endif /* !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS ) */
+#endif /* !defined( WINAPI ) && defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -176,6 +177,19 @@ int esedb_test_tools_signal_detach(
 
 	/* Test regular cases
 	 */
+	result = esedbtools_signal_attach(
+	          esedb_test_tools_signal_handler_function,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
 	result = esedbtools_signal_detach(
 	          &error );
 
@@ -188,8 +202,9 @@ int esedb_test_tools_signal_detach(
 	 "error",
 	 error );
 
-#if !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS )
-	/* Test error cases with the signal function failing
+#if !defined( WINAPI ) && defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+
+	/* Test esedbtools_signal_detach with signal failing
 	 */
 	esedb_test_signal_attempts_before_fail = 0;
 
@@ -227,7 +242,7 @@ int esedb_test_tools_signal_detach(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
-#endif /* !defined( WINAPI ) && defined( ESEDB_TEST_FUNCTION_HOOKS ) */
+#endif /* !defined( WINAPI ) && defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -259,7 +274,7 @@ int main(
 
 	ESEDB_TEST_RUN(
 	 "esedbtools_signal_handler",
-	 esedb_test_tools_signal_handler )
+	 esedb_test_tools_signal_handler );
 
 #if defined( _MSC_VER )
 
@@ -272,15 +287,14 @@ int main(
 
 	ESEDB_TEST_RUN(
 	 "esedbtools_signal_attach",
-	 esedb_test_tools_signal_attach )
+	 esedb_test_tools_signal_attach );
 
 	ESEDB_TEST_RUN(
 	 "esedbtools_signal_detach",
-	 esedb_test_tools_signal_detach )
+	 esedb_test_tools_signal_detach );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-

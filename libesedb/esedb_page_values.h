@@ -1,7 +1,7 @@
 /*
  * The page values definition of an Extensible Storage Engine (ESE) Database File (EDB)
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -63,7 +63,7 @@ struct esedb_extended_root_page_header
 	 */
 	uint8_t initial_number_of_pages[ 4 ];
 
-	/* Unknonwn
+	/* Unknown
 	 * Consists of 1 byte
 	 */
 	uint8_t unknown1;
@@ -83,12 +83,12 @@ struct esedb_extended_root_page_header
 	 */
 	uint8_t space_tree_page_number[ 4 ];
 
-	/* Unknonwn
+	/* Unknown
 	 * Consists of 4 bytes
 	 */
 	uint8_t unknown2[ 4 ];
 
-	/* Unknonwn
+	/* Unknown
 	 * Consists of 4 bytes
 	 */
 	uint8_t unknown3[ 4 ];
@@ -152,7 +152,7 @@ struct esedb_data_definition
 	uint8_t type[ 2 ];
 
 	/* Data type identifier: 3 (Id)
-	 * The indentifier
+	 * The identifier
 	 * Consists of 4 bytes
 	 */
 	uint8_t identifier[ 4 ];

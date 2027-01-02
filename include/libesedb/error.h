@@ -1,7 +1,7 @@
 /*
  * The error code definitions for libesedb
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -174,7 +174,7 @@ enum LIBESEDB_INPUT_ERROR
 	 */
 	LIBESEDB_INPUT_ERROR_INVALID_DATA		= 1,
 
-	/* The input contains an unsupported signature
+	/* The input contains an unsupportededed signature
 	 */
 	LIBESEDB_INPUT_ERROR_SIGNATURE_MISMATCH		= 2,
 
@@ -278,7 +278,7 @@ enum LIBESEDB_RUNTIME_ERROR
 	 */
 	LIBESEDB_RUNTIME_ERROR_VALUE_EXCEEDS_MAXIMUM	= 13,
 
-	/* The value is unsupported
+	/* The value is unsupportededed
 	 */
 	LIBESEDB_RUNTIME_ERROR_UNSUPPORTED_VALUE	= 14,
 

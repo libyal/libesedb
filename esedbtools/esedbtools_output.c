@@ -1,7 +1,7 @@
 /*
  * Common output functions for the esedbtools
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -53,7 +53,7 @@ int esedbtools_output_initialize(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported standard IO mode.",
+		 "%s: unsupporteded standard IO mode.",
 		 function );
 
 		return( -1 );
@@ -105,7 +105,7 @@ void esedbtools_output_copyright_fprint(
 	}
 	fprintf(
 	 stream,
-	 _( "Copyright (C) 2009-2026, %s.\n" ),
+	 _( "Copyright (C) 2009-2027, %s.\n" ),
 	 _( "Joachim Metz" ) );
 
 	fprintf(

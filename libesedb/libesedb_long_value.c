@@ -1,7 +1,7 @@
 /*
  * Long value functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -501,7 +501,7 @@ int libesedb_long_value_get_record_value(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-				 "%s: unsupported column type: %" PRIu32 ".",
+				 "%s: unsupporteded column type: %" PRIu32 ".",
 				 function,
 				 column_type );
 
@@ -996,7 +996,7 @@ int libesedb_long_value_get_utf8_string_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1105,7 +1105,7 @@ int libesedb_long_value_get_utf8_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1213,7 +1213,7 @@ int libesedb_long_value_get_utf16_string_size(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 
@@ -1322,7 +1322,7 @@ int libesedb_long_value_get_utf16_string(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported column type: %" PRIu32 ".",
+		 "%s: unsupporteded column type: %" PRIu32 ".",
 		 function,
 		 column_type );
 

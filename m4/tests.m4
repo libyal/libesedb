@@ -1,6 +1,6 @@
 dnl Functions for testing
 dnl
-dnl Version: 20261201
+dnl Version: 20261230
 
 dnl Function to check if pthread_rwlock_unlock can be hooked for testing
 AC_DEFUN([AX_TESTS_CHECK_CAN_HOOK_PTHREAD_RWLOCK_UNLOCK],
@@ -136,16 +136,16 @@ AC_DEFUN([AX_TESTS_CHECK_FILE_SYSTEM_IS_CASE_INSENSITIVE],
 
   AS_IF(
     [test -f CONFTEST.CASE.TST],
-    [ac_cv_file_system_case_insentive=yes],
-    [ac_cv_file_system_case_insentive=no])
+    [ac_cv_file_system_case_insensitive=yes],
+    [ac_cv_file_system_case_insensitive=no])
 
   rm -f "$as_tmp_case_file" CONFTEST.CASE.TST 2>/dev/null
 
   AC_MSG_RESULT(
-    [$ac_cv_file_system_case_insentive])
+    [$ac_cv_file_system_case_insensitive])
 
   AS_IF(
-    [test "x$ac_cv_file_system_case_insentive" = xyes],
+    [test "x$ac_cv_file_system_case_insensitive" = xyes],
     [AC_DEFINE(
       [HAVE_CASE_INSENSITIVE_FILE_SYSTEM],
       [1],
@@ -408,5 +408,18 @@ AC_DEFUN([AX_TESTS_CHECK_OSSFUZZ],
   AC_SUBST(
     [LIB_FUZZING_ENGINE],
     ["${LIB_FUZZING_ENGINE}"])
+
+  dnl The OSS-Fuzz memory sanitizer (MSan) bot builds with -fsanitize=memory,
+  dnl while system libraries (e.g. zlib) are not MSan-instrumented. Memory
+  dnl allocated in a libyal library and then written to by such a system library
+  dnl is reported as an uninitialized value (i.e. a false positive).
+  dnl Define MEMORY_SANITIZER so fuzzers using these libraries can avoid them.
+  AS_IF(
+    [test "x${SANITIZER}" = "xmemory" || case " ${CFLAGS} ${CXXFLAGS} " in *-fsanitize=memory*) true ;; *) false ;; esac],
+    [AC_DEFINE(
+      [MEMORY_SANITIZER],
+      [1],
+      [Define to 1 when building with the memory sanitizer.])
+    ])
   ])
 

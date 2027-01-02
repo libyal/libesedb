@@ -1,7 +1,7 @@
 /*
  * Space tree functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -631,7 +631,7 @@ int libesedb_space_tree_read_values_from_page(
 					 error,
 					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 					 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-					 "%s: unsupported page.",
+					 "%s: unsupporteded page.",
 					 function );
 
 					goto on_error;
@@ -798,7 +798,7 @@ int libesedb_space_tree_read_file_io_handle(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported root page.",
+		 "%s: unsupporteded root page.",
 		 function );
 
 		goto on_error;

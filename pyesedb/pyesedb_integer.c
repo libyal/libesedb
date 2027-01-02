@@ -1,7 +1,7 @@
 /*
  * Integer functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -50,7 +50,8 @@ PyObject *pyesedb_integer_signed_new_from_64bit(
 	integer_object = PyLong_FromLongLong(
 	                  (long long) value_64bit );
 #else
-	if( current_offset > (off64_t) LONG_MAX )
+	if( ( value_64bit < (int64_t) LONG_MIN )
+	 || ( value_64bit > (int64_t) LONG_MAX ) )
 	{
 		PyErr_Format(
 		 PyExc_OverflowError,
@@ -61,6 +62,7 @@ PyObject *pyesedb_integer_signed_new_from_64bit(
 	}
 	integer_object = PyLong_FromLong(
 	                  (long) value_64bit );
+
 #endif /* defined( HAVE_LONG_LONG ) */
 
 	return( integer_object );
@@ -99,6 +101,7 @@ PyObject *pyesedb_integer_unsigned_new_from_64bit(
 	}
 	integer_object = PyLong_FromUnsignedLong(
 	                  (long) value_64bit );
+
 #endif /* defined( HAVE_LONG_LONG ) */
 
 	return( integer_object );
@@ -197,7 +200,7 @@ int pyesedb_integer_signed_copy_to_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unsupported integer object type.",
+		 "%s: unsupporteded integer object type.",
 		 function );
 
 		return( -1 );
@@ -227,7 +230,7 @@ int pyesedb_integer_signed_copy_to_64bit(
 		return( -1 );
 	}
 #elif ( SIZEOF_LONG > 8 )
-	if( ( long_value > (long) INT64_MIN )
+	if( ( long_value < (long) INT64_MIN )
 	 || ( long_value > (long) INT64_MAX ) )
 	{
 		libcerror_error_set(
@@ -344,7 +347,7 @@ int pyesedb_integer_unsigned_copy_to_64bit(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unsupported integer object type.",
+		 "%s: unsupporteded integer object type.",
 		 function );
 
 		return( -1 );
@@ -382,7 +385,7 @@ int pyesedb_integer_unsigned_copy_to_64bit(
 	if( ( long_value < (long) 0 )
 	 || ( long_value > (long) UINT64_MAX ) )
 #else
-	if( long_value < (PY_LONG_LONG) 0 )
+	if( long_value < (long) 0 )
 #endif
 	{
 		libcerror_error_set(

@@ -1,7 +1,7 @@
 /*
  * Python bindings module for libesedb (pyesedb)
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -334,7 +334,7 @@ PyObject *pyesedb_check_file_signature(
 	}
 	PyErr_Format(
 	 PyExc_TypeError,
-	 "%s: unsupported string object type.",
+	 "%s: unsupporteded string object type.",
 	 function );
 
 	return( NULL );

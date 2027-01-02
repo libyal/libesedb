@@ -51,8 +51,13 @@ m4_define([SETUP_HELPER_FUNCTIONS],
     [if test -x "$abs_builddir/$[]1"; then
       BINARY="$abs_builddir/$[]1"
     elif test -x "$abs_builddir/$[]1.exe"; then
-      # Prevent wine debug messages failing the test.
+      # Prevent wine debug and display driver messages failing the test.
+      export DISPLAY=""
+      export WAYLAND_DISPLAY=""
+      export EGL_LOG_LEVEL=fatal
+      export LIBGL_DEBUG=quiet
       export WINEDEBUG=-all
+      export WINEDLLOVERRIDES="explorer.exe=d;winex11.drv=d;winewayland.drv=d"
 
       BINARY="$abs_builddir/$[]1.exe"
     else

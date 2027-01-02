@@ -1,7 +1,7 @@
 /*
  * Library long_value type test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -695,7 +695,7 @@ int esedb_test_long_value_get_data_size(
 	 "error",
 	 error );
 
-	/* Test unsupported column type
+	/* Test unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -1099,7 +1099,7 @@ int esedb_test_long_value_get_data(
 	 "error",
 	 error );
 
-	/* Test unsupported column type
+	/* Test unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -1489,7 +1489,7 @@ int esedb_test_long_value_get_data_lzxpress(
 	 "error",
 	 error );
 
-	/* Test unsupported column type
+	/* Test unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 
@@ -3027,7 +3027,7 @@ int esedb_test_long_value_get_utf8_string_size(
 
 	/* Clean up
 	 */
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -3413,7 +3413,7 @@ int esedb_test_long_value_get_utf8_string(
 
 	/* Clean up
 	 */
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -3745,7 +3745,7 @@ int esedb_test_long_value_get_utf16_string_size(
 
 	/* Clean up
 	 */
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -4131,7 +4131,7 @@ int esedb_test_long_value_get_utf16_string(
 
 	/* Clean up
 	 */
-	/* Test with an unsupported column type
+	/* Test with an unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_BINARY_DATA;
 
@@ -5194,7 +5194,7 @@ int esedb_test_long_value_get_record_value(
 	libcerror_error_free(
 	 &error );
 
-	/* Test error case: unsupported column type
+	/* Test error case: unsupporteded column type
 	 */
 	column_catalog_definition->column_type = (uint32_t) LIBESEDB_COLUMN_TYPE_INTEGER_8BIT_UNSIGNED;
 

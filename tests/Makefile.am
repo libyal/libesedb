@@ -910,6 +910,7 @@ esedb_test_tools_log_handle_LDADD = \
 
 esedb_test_tools_output_SOURCES = \
 	../esedbtools/esedbtools_output.c ../esedbtools/esedbtools_output.h \
+	esedb_test_function_hooks.c esedb_test_function_hooks.h \
 	esedb_test_libcerror.h \
 	esedb_test_macros.h \
 	esedb_test_tools_output.c \

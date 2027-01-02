@@ -1,7 +1,7 @@
 /*
  * Tools output functions test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -21,9 +21,15 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
+#include <narrow_string.h>
 #include <types.h>
 
 #include <stdio.h>
+
+#if defined( __clang_analyzer__ )
+#include <errno.h>
+#endif
 
 #if defined( HAVE_IO_H ) || defined( WINAPI )
 #include <io.h>
@@ -33,6 +39,7 @@
 #include <stdlib.h>
 #endif
 
+#include "esedb_test_function_hooks.h"
 #include "esedb_test_libcerror.h"
 #include "esedb_test_macros.h"
 #include "esedb_test_unused.h"
@@ -48,6 +55,12 @@ int esedb_test_tools_output_initialize(
 	libcerror_error_t *error = NULL;
 	int result               = 0;
 
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+	int test_number          = 0;
+#endif
+
+	/* Test regular cases
+	 */
 	result = esedbtools_output_initialize(
 	          _IONBF,
 	          &error );
@@ -60,6 +73,35 @@ int esedb_test_tools_output_initialize(
 	ESEDB_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+#if !defined( WINAPI ) && !defined( __MINGW32__ )
+	result = esedbtools_output_initialize(
+	          _IOLBF,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = esedbtools_output_initialize(
+	          _IOFBF,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#endif /* !defined( WINAPI ) && !defined( __MINGW32__ ) */
 
 	/* Test error cases
 	 */
@@ -79,6 +121,57 @@ int esedb_test_tools_output_initialize(
 	libcerror_error_free(
 	 &error );
 
+	result = esedbtools_output_initialize(
+	          42,
+	          &error );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
+
+	/* Test esedbtools_output_initialize with setvbuf failing for stdout and stderr
+	 */
+	for( test_number = 0;
+	     test_number < 2;
+	     test_number++ )
+	{
+		esedb_test_setvbuf_attempts_before_fail = test_number;
+
+		result = esedbtools_output_initialize(
+		          _IONBF,
+		          &error );
+
+		if( esedb_test_setvbuf_attempts_before_fail != -1 )
+		{
+			esedb_test_setvbuf_attempts_before_fail = -1;
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			ESEDB_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS ) */
+
 	return( 1 );
 
 on_error:
@@ -96,14 +189,19 @@ on_error:
 int esedb_test_tools_output_copyright_fprint(
      void )
 {
-	FILE *stream = NULL;
+	char buffer[ 512 ];
 
-	/* Test NULL stream (no-op)
+	FILE *stream        = NULL;
+	void *memset_result = NULL;
+	size_t read_count   = 0;
+	int result          = 0;
+
+	/* Test error cases
 	 */
 	esedbtools_output_copyright_fprint(
 	 NULL );
 
-	/* Test regular case
+	/* Test regular cases
 	 */
 	stream = tmpfile();
 
@@ -114,11 +212,42 @@ int esedb_test_tools_output_copyright_fprint(
 	esedbtools_output_copyright_fprint(
 	 stream );
 
-	if( fclose(
-	     stream ) != 0 )
-	{
-		return( 0 );
-	}
+	rewind(
+	 stream );
+
+#if defined( __clang_analyzer__ )
+	(void) errno;
+	errno = 0;
+#endif
+	memset_result = memory_set(
+	                 buffer,
+	                 0,
+	                 sizeof( buffer ) );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
+
+	read_count = file_stream_read(
+	              stream,
+	              buffer,
+	              sizeof( buffer ) - 1 );
+
+	ESEDB_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	result = fclose(
+	          stream );
+
+	stream = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
 	return( 1 );
 
 on_error:
@@ -136,14 +265,25 @@ on_error:
 int esedb_test_tools_output_version_fprint(
      void )
 {
-	FILE *stream = NULL;
+	char buffer[ 512 ];
 
-	/* Test NULL arguments (no-op)
+	FILE *stream        = NULL;
+	void *memset_result = NULL;
+	size_t read_count   = 0;
+	int result          = 0;
+
+	/* Test error cases
 	 */
 	esedbtools_output_version_fprint(
 	 NULL,
-	 "esedbinfo" );
+	 NULL );
 
+	esedbtools_output_version_fprint(
+	 NULL,
+	 "test" );
+
+	/* Test regular cases
+	 */
 	stream = tmpfile();
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
@@ -154,17 +294,56 @@ int esedb_test_tools_output_version_fprint(
 	 stream,
 	 NULL );
 
-	/* Test regular case
-	 */
 	esedbtools_output_version_fprint(
 	 stream,
-	 "esedbinfo" );
+	 "test" );
 
-	if( fclose(
-	     stream ) != 0 )
-	{
-		return( 0 );
-	}
+	rewind(
+	 stream );
+
+#if defined( __clang_analyzer__ )
+	(void) errno;
+	errno = 0;
+#endif
+	memset_result = memory_set(
+	                 buffer,
+	                 0,
+	                 sizeof( buffer ) );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
+
+	read_count = file_stream_read(
+	              stream,
+	              buffer,
+	              sizeof( buffer ) - 1 );
+
+	ESEDB_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	result = narrow_string_compare(
+	          buffer,
+	          "test",
+	          4 );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = fclose(
+	          stream );
+
+	stream = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
 	return( 1 );
 
 on_error:
@@ -182,14 +361,25 @@ on_error:
 int esedb_test_tools_output_version_detailed_fprint(
      void )
 {
-	FILE *stream = NULL;
+	char buffer[ 512 ];
 
-	/* Test NULL arguments (no-op)
+	FILE *stream        = NULL;
+	void *memset_result = NULL;
+	size_t read_count   = 0;
+	int result          = 0;
+
+	/* Test error cases
 	 */
 	esedbtools_output_version_detailed_fprint(
 	 NULL,
-	 "esedbinfo" );
+	 NULL );
 
+	esedbtools_output_version_detailed_fprint(
+	 NULL,
+	 "test" );
+
+	/* Test regular cases
+	 */
 	stream = tmpfile();
 
 	ESEDB_TEST_ASSERT_IS_NOT_NULL(
@@ -200,17 +390,56 @@ int esedb_test_tools_output_version_detailed_fprint(
 	 stream,
 	 NULL );
 
-	/* Test regular case
-	 */
 	esedbtools_output_version_detailed_fprint(
 	 stream,
-	 "esedbinfo" );
+	 "test" );
 
-	if( fclose(
-	     stream ) != 0 )
-	{
-		return( 0 );
-	}
+	rewind(
+	 stream );
+
+#if defined( __clang_analyzer__ )
+	(void) errno;
+	errno = 0;
+#endif
+	memset_result = memory_set(
+	                 buffer,
+	                 0,
+	                 sizeof( buffer ) );
+
+	ESEDB_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
+
+	read_count = file_stream_read(
+	              stream,
+	              buffer,
+	              sizeof( buffer ) - 1 );
+
+	ESEDB_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	result = narrow_string_compare(
+	          buffer,
+	          "test",
+	          4 );
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = fclose(
+	          stream );
+
+	stream = NULL;
+
+	ESEDB_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
 	return( 1 );
 
 on_error:
@@ -258,4 +487,3 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 }
-

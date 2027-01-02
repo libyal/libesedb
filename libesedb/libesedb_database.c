@@ -1,7 +1,7 @@
 /*
  * Database functions
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -298,7 +298,7 @@ int libesedb_database_read_values_from_leaf_page(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported page - not a leaf page.",
+		 "%s: unsupporteded page - not a leaf page.",
 		 function );
 
 		goto on_error;

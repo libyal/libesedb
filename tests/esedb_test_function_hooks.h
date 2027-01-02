@@ -1,7 +1,7 @@
 /*
  * Function hooks for testing
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -42,22 +42,24 @@ extern "C" {
  */
 #if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) && !defined( __clang__ )
 
-#define ESEDB_TEST_FUNCTION_HOOKS	1
+#define HAVE_ESEDB_TEST_FUNCTION_HOOKS	1
 
 #endif /* defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) && !defined( __clang__ ) */
 #endif /* !defined( LIBESEDB_DLL_IMPORT ) && !defined( __CYGWIN__ ) */
 #endif /* defined( __aarch64__ ) || defined( __x86__ ) || defined( __x86_64__ ) */
 #endif /* defined( HAVE_MEMORY_TESTS ) */
 
-#if defined( ESEDB_TEST_FUNCTION_HOOKS )
+#if defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS )
 
 extern int esedb_test_fclose_attempts_before_fail;
 
 extern int esedb_test_fprintf_attempts_before_fail;
 
+extern int esedb_test_setvbuf_attempts_before_fail;
+
 extern int esedb_test_signal_attempts_before_fail;
 
-#endif /* defined( ESEDB_TEST_FUNCTION_HOOKS ) */
+#endif /* defined( HAVE_ESEDB_TEST_FUNCTION_HOOKS ) */
 
 #if defined( __cplusplus )
 }

@@ -1,7 +1,7 @@
 /*
  * Tools export_handle type test program
  *
- * Copyright (C) 2009-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2009-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -497,11 +497,11 @@ int esedb_test_tools_export_handle_set_export_mode(
 	 "error",
 	 error );
 
-	/* Test case with an unsupported export mode
+	/* Test case with an unsupporteded export mode
 	 */
 	result = export_handle_set_export_mode(
 	          export_handle,
-	          _SYSTEM_STRING( "unsupported" ),
+	          _SYSTEM_STRING( "unsupporteded" ),
 	          &error );
 
 	ESEDB_TEST_ASSERT_EQUAL_INT(
@@ -616,11 +616,11 @@ int esedb_test_tools_export_handle_set_ascii_codepage(
 	 "error",
 	 error );
 
-	/* Test case with an unsupported codepage string
+	/* Test case with an unsupporteded codepage string
 	 */
 	result = export_handle_set_ascii_codepage(
 	          export_handle,
-	          _SYSTEM_STRING( "unsupported" ),
+	          _SYSTEM_STRING( "unsupporteded" ),
 	          &error );
 
 	ESEDB_TEST_ASSERT_EQUAL_INT(
@@ -4074,13 +4074,16 @@ int esedb_test_tools_export_handle_export_table_functional(
 		libcerror_error_free(
 		 &error );
 	}
-	else
+	else if( result != 0 )
 	{
 		ESEDB_TEST_ASSERT_EQUAL_INT(
 		 "result",
 		 result,
 		 1 );
 	}
+	ESEDB_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
 	result = export_handle_export_index(
 	          export_handle,
 	          index,
@@ -4166,19 +4169,25 @@ int esedb_test_tools_export_handle_export_table_functional(
 				 &error );
 			}
 		}
-		else
+		else if( result == -1 )
 		{
-			ESEDB_TEST_ASSERT_EQUAL_INT(
-			 "result",
-			 result,
-			 -1 );
-
 			ESEDB_TEST_ASSERT_IS_NOT_NULL(
 			 "error",
 			 error );
 
 			libcerror_error_free(
 			 &error );
+		}
+		else
+		{
+			ESEDB_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 0 );
+
+			ESEDB_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
 		}
 	}
 	for( test_number = 0;
